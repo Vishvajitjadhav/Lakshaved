@@ -1,0 +1,309 @@
+# Roadmap: content-as-code (ADR-0006). Validated by src/features/roadmap/domain/schema.ts in CI.
+# Edit via the content-authoring skill (.claude/skills/content-authoring). Questions live in content/question-banks/.
+id: ai-engineer
+title: AI Engineer
+goal: Switch at 12–15 LPA while performing at the 20 LPA bar (India market).
+audience: Engineers with ~1 yr full-time experience, 6–8 months in AI.
+passMarks: { emerging: 70, proficient: 75, advanced: 80 }
+testMinutes: { min: 20, max: 30 }
+
+groups:
+  - id: ai-core
+    title: AI Engineering Core
+    skills:
+      - id: python
+        title: Python
+        why: The language of every AI codebase and most AI interviews.
+        levels:
+          emerging:
+            tests: 1
+            topics:
+              [
+                data types and mutability,
+                comprehensions,
+                functions and *args/**kwargs,
+                exceptions,
+                modules and venv,
+              ]
+          proficient:
+            tests: 2
+            topics:
+              [
+                OOP and dataclasses,
+                iterators and generators,
+                decorators and context managers,
+                typing and Pydantic,
+                asyncio basics,
+              ]
+          advanced:
+            tests: 2
+            topics:
+              [
+                GIL threads vs processes,
+                async concurrency patterns,
+                memory and performance profiling,
+                packaging and testing with pytest,
+              ]
+
+      - id: backend-apis
+        title: Backend & APIs
+        why: AI features ship behind APIs; interviews probe REST and HTTP fundamentals.
+        levels:
+          emerging:
+            tests: 1
+            topics:
+              [
+                HTTP methods and status codes,
+                REST resource design,
+                JSON and validation,
+                FastAPI routes and models,
+              ]
+          proficient:
+            tests: 2
+            topics:
+              [
+                auth (sessions,
+                JWT,
+                OAuth),
+                dependency injection,
+                background tasks and queues,
+                pagination and idempotency,
+                streaming responses (SSE),
+              ]
+          advanced:
+            tests: 1
+            topics: [rate limiting, caching strategies, API versioning, async workers at scale]
+
+      - id: llm-fundamentals
+        title: LLM Fundamentals
+        why: You must explain how models behave to build reliable products on them.
+        levels:
+          emerging:
+            tests: 1
+            topics:
+              [
+                tokens and context windows,
+                prompting basics,
+                temperature and sampling,
+                embeddings intuition,
+              ]
+          proficient:
+            tests: 2
+            topics:
+              [
+                structured output and tool calling,
+                prompt patterns,
+                cost and latency trade-offs,
+                hallucination causes,
+              ]
+          advanced:
+            tests: 2
+            topics:
+              [
+                transformer attention at interview depth,
+                fine-tuning vs RAG vs prompting,
+                quantisation and serving,
+                model selection,
+              ]
+
+      - id: rag
+        title: Retrieval-Augmented Generation
+        why: The most common production AI pattern; expect deep questions.
+        levels:
+          emerging:
+            tests: 1
+            topics:
+              [RAG pipeline end to end, chunking, embeddings and vector stores, similarity search]
+          proficient:
+            tests: 2
+            topics:
+              [
+                hybrid search (BM25 + vector),
+                re-ranking,
+                metadata filtering,
+                query rewriting,
+                citation and grounding,
+              ]
+          advanced:
+            tests: 3
+            topics:
+              [
+                RAG evaluation metrics,
+                agentic and graph RAG,
+                scaling indexes,
+                failure analysis and debugging,
+              ]
+
+      - id: ai-agents
+        title: AI Agents
+        why: Agents are where AI engineering roles are heading.
+        levels:
+          emerging:
+            tests: 1
+            topics: [agent loop, tools and function calling, memory types]
+          proficient:
+            tests: 2
+            topics:
+              [
+                planning patterns (ReAct,
+                plan-and-execute),
+                multi-agent orchestration,
+                MCP,
+                state and checkpoints,
+              ]
+          advanced:
+            tests: 2
+            topics: [reliability and guardrails, human-in-the-loop, cost control, agent evaluation]
+
+      - id: evals
+        title: Evals
+        why: Separates demos from products; a strong senior signal in interviews.
+        levels:
+          emerging:
+            tests: 1
+            topics: [why evals, golden datasets, exact-match vs semantic metrics]
+          proficient:
+            tests: 1
+            topics: [LLM-as-judge, regression suites in CI, RAG metrics (faithfulness, recall)]
+          advanced:
+            tests: 2
+            topics: [online vs offline evals, A/B testing, judge bias and calibration]
+
+  - id: production-ai
+    title: Production AI
+    skills:
+      - id: ai-system-design
+        title: AI System Design
+        why: Senior-bar rounds ask you to design a full AI product.
+        levels:
+          emerging:
+            tests: 1
+            topics: [components of an LLM app, latency budgets, caching responses]
+          proficient:
+            tests: 2
+            topics:
+              [designing a RAG chatbot, designing an agent platform, observability and tracing]
+          advanced:
+            tests: 2
+            topics: [multi-tenant AI systems, cost modelling at scale, fallback and model routing]
+
+      - id: ai-security
+        title: AI Security
+        why: Prompt injection and data leaks are now standard interview topics.
+        levels:
+          emerging:
+            tests: 1
+            topics: [prompt injection, data leakage, secrets handling]
+          proficient:
+            tests: 1
+            topics: [OWASP LLM Top 10, guardrails and output filtering, PII redaction]
+          advanced:
+            tests: 1
+            topics: [tool-use permissioning, red teaming, supply-chain risk for models]
+
+      - id: deployment
+        title: Deployment & MLOps
+        why: Shipping is the job; Docker and CI are expected at this level.
+        levels:
+          emerging:
+            tests: 1
+            topics: [Docker images and containers, environment config, git workflow]
+          proficient:
+            tests: 2
+            topics: [docker compose, CI/CD pipelines, cloud deploy basics, logging and monitoring]
+          advanced:
+            tests: 1
+            topics: [Kubernetes basics, GPU and model serving, scaling and autoscaling]
+
+  - id: interview-foundations
+    title: Interview Foundations
+    skills:
+      - id: dsa
+        title: Data Structures & Algorithms
+        why: Still the first filter at most product companies.
+        levels:
+          emerging:
+            tests: 2
+            topics:
+              [arrays and strings, hashing, two pointers and sliding window, complexity analysis]
+          proficient:
+            tests: 3
+            topics:
+              [
+                linked lists,
+                stacks and queues,
+                trees and BST,
+                binary search,
+                recursion and backtracking,
+              ]
+          advanced:
+            tests: 3
+            topics:
+              [graphs (BFS, DFS, shortest path), heaps, dynamic programming, tries and union-find]
+
+      - id: dbms
+        title: DBMS
+        why: Interview-perspective CS fundamentals.
+        levels:
+          emerging: { tests: 1, topics: [keys and normalisation, SQL joins and aggregates, ACID] }
+          proficient:
+            {
+              tests: 1,
+              topics: [indexing, transactions and isolation levels, query optimisation basics],
+            }
+          advanced:
+            { tests: 1, topics: [replication and sharding, SQL vs NoSQL trade-offs, CAP theorem] }
+
+      - id: cn
+        title: Computer Networks
+        why: Interview-perspective CS fundamentals.
+        levels:
+          emerging: { tests: 1, topics: [OSI and TCP/IP models, TCP vs UDP, DNS] }
+          proficient:
+            {
+              tests: 1,
+              topics: [HTTP/1.1 vs 2 vs 3, TLS handshake, what happens when you type a URL],
+            }
+          advanced:
+            { tests: 1, topics: [load balancers and proxies, CDNs, WebSockets and long polling] }
+
+      - id: os
+        title: Operating Systems
+        why: Interview-perspective CS fundamentals.
+        levels:
+          emerging: { tests: 1, topics: [processes vs threads, scheduling basics, memory basics] }
+          proficient:
+            {
+              tests: 1,
+              topics: [synchronisation (mutex, semaphore), deadlocks, virtual memory and paging],
+            }
+          advanced: { tests: 1, topics: [concurrency bugs, IPC, file systems and I/O] }
+
+      - id: oop
+        title: Object-Oriented Programming
+        why: Interview-perspective CS fundamentals.
+        levels:
+          emerging:
+            { tests: 1, topics: [four pillars, classes and objects, composition vs inheritance] }
+          proficient:
+            { tests: 1, topics: [SOLID, common design patterns, interfaces and abstract classes] }
+          advanced: { tests: 1, topics: [low-level design scenarios, pattern trade-offs] }
+
+      - id: system-design
+        title: System Design
+        why: Scalable-product fundamentals behind every AI system.
+        levels:
+          emerging:
+            tests: 1
+            topics: [client-server, vertical vs horizontal scaling, caching basics]
+          proficient:
+            tests: 2
+            topics: [load balancing, databases at scale, message queues, rate limiters]
+          advanced:
+            tests: 2
+            topics:
+              [
+                designing URL shortener / feed / chat,
+                consistency models,
+                back-of-envelope estimation,
+              ]

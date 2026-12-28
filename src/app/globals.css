@@ -1,0 +1,99 @@
+/* Design tokens — source of truth is docs/design/design-system.md (ADR-0004).
+   Use the semantic names (bg-surface, text-muted…), never raw hex in components. */
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  --bg: #f5f1e8; /* cream canvas */
+  --surface: #fbf8f1;
+  --surface-2: #eee8db;
+  --ink: #2a2620;
+  --muted: #665f53;
+  --border: #e3dccc;
+  --accent: #2f6b5e; /* deep sage-teal: the one brand colour */
+  --accent-ink: #fbf8f1;
+  --accent-soft: #dceae3;
+  --success: #3a7444;
+  --warning: #946215;
+  --danger: #a8463a;
+  --ring: #2f6b5e;
+}
+
+.dark {
+  --bg: #16140f;
+  --surface: #1e1b16;
+  --surface-2: #28241d;
+  --ink: #e4ddd0;
+  --muted: #a0988a;
+  --border: #353026;
+  --accent: #7dbba9;
+  --accent-ink: #16140f;
+  --accent-soft: #233631;
+  --success: #7cbf86;
+  --warning: #ddb060;
+  --danger: #de8a7a;
+  --ring: #7dbba9;
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-border: var(--border);
+  --color-accent: var(--accent);
+  --color-accent-ink: var(--accent-ink);
+  --color-accent-soft: var(--accent-soft);
+  --color-success: var(--success);
+  --color-warning: var(--warning);
+  --color-danger: var(--danger);
+  --color-ring: var(--ring);
+
+  --font-sans: var(--font-atkinson);
+  --font-display: var(--font-literata);
+  --font-reading: var(--font-literata);
+  --font-mono: var(--font-jetbrains);
+
+  --radius-card: 1rem;
+  --radius-control: 0.75rem;
+}
+
+html {
+  color-scheme: light;
+}
+html.dark {
+  color-scheme: dark;
+}
+
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-size: 1.0625rem; /* 17px base: comfortable for long sessions */
+  line-height: 1.65;
+  text-rendering: optimizeLegibility;
+}
+
+/* Long-form reading: notes, explanations, prep plans (design-system.md → Reading). */
+.prose-reading {
+  font-family: var(--font-reading);
+  font-size: 1.125rem;
+  line-height: 1.75;
+  max-width: 68ch;
+}
+.prose-reading > * + * {
+  margin-top: 1em;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+    animation: none !important;
+  }
+}
+
+:focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: 2px;
+}

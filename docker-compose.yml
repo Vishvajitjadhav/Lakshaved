@@ -1,0 +1,40 @@
+# One command, same versions on every laptop:  docker compose up
+# App on http://localhost:3000 with hot reload; Postgres on localhost:5432.
+services:
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile.dev
+    ports:
+      - "3000:3000"
+    env_file:
+      - path: .env
+        required: false
+    environment:
+      DATABASE_URL: postgresql://lakshaved:lakshaved@db:5432/lakshaved
+      WATCHPACK_POLLING: "true" # file-change detection through Windows/macOS bind mounts
+    volumes:
+      - .:/app
+      - /app/node_modules
+      - /app/.next
+    depends_on:
+      db:
+        condition: service_healthy
+
+  db:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_USER: lakshaved
+      POSTGRES_PASSWORD: lakshaved
+      POSTGRES_DB: lakshaved
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U lakshaved"]
+      interval: 5s
+      retries: 10
+
+volumes:
+  pgdata:

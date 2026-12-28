@@ -1,0 +1,5 @@
+# Normalise line endings across Windows/macOS/Linux laptops
+* text=auto eol=lf
+*.png binary
+*.jpg binary
+*.ico binary
