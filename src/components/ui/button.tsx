@@ -5,7 +5,7 @@ import { cn } from "@/lib/cn";
 export const buttonVariants = {
   primary: "bg-primary text-primary-ink hover:opacity-90", // graphite: the main action
   outline: "border-2 border-primary text-ink hover:bg-panel", // "Mark done", "Get the template"
-  highlight: "bg-highlight text-ink hover:opacity-90", // peach: "Retest only these", "Try again"
+  highlight: "bg-brand-soft text-ink hover:bg-panel", // soft Terracotta: "Retest only these", "Try again"
   ghost: "text-ink hover:bg-panel",
 } as const;
 

@@ -27,12 +27,12 @@ export default async function SubjectsPage() {
         </Chip>
       </div>
       <SubjectGroups roadmap={roadmap} />
-      <section className="rounded-card bg-sidebar text-sidebar-ink space-y-5 p-6 md:p-7">
+      <section className="rounded-card bg-inverse text-inverse-ink space-y-5 p-6 md:p-7">
         <h2 className="text-2xl font-semibold">Every subject opens to the same four things</h2>
         <dl className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
           {FOUR_THINGS.map(([title, text]) => (
             <div key={title} className="space-y-1">
-              <dt className="text-highlight dark:text-brand text-lg font-semibold">{title}</dt>
+              <dt className="text-inverse-accent text-lg font-semibold">{title}</dt>
               <dd className="opacity-90">{text}</dd>
             </div>
           ))}

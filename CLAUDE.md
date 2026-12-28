@@ -39,7 +39,7 @@ Next.js 16 App Router + React 19 + TypeScript strict · Tailwind 4 with design t
 ## Rules of thumb (ADR-0009, ADR-0005)
 
 - Reuse before writing; extract on the second copy. Small files, strict types, no `any`, Zod at every boundary.
-- Semantic colour tokens only; amber for wrong (never red); one graphite primary per card; eye comfort first.
+- Semantic colour tokens only; Terracotta is an accent, never an area (ADR-0014); amber for wrong (never red); one graphite primary per card; eye comfort first.
 - Every domain rule and bug fix gets a test. `npm run check` must pass; run `npm run build` for route/config changes.
 - After a task: tick the batch plan, update story status, add the test report, commit with Conventional Commits.
 - Secrets only in `.env` (never committed); add new keys to `.env.example` and `src/lib/env.ts`.

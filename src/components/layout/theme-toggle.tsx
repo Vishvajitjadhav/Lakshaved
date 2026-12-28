@@ -25,7 +25,7 @@ export function ThemeToggle() {
         applyTheme(document.documentElement.classList.contains("dark") ? "light" : "dark")
       }
       aria-label="Toggle dark mode"
-      className="rounded-control text-brand-ink dark:text-ink grid size-11 place-items-center hover:bg-black/10 dark:hover:bg-white/10"
+      className="rounded-control text-ink hover:bg-ground grid size-11 place-items-center"
     >
       <Moon className="size-5 dark:hidden" aria-hidden />
       <Sun className="hidden size-5 dark:block" aria-hidden />
@@ -46,5 +46,5 @@ export function ThemeSync({ saved }: { saved: ThemePreference }) {
   return null;
 }
 
-/** Runs before paint to avoid a flash of the wrong theme. */
-export const themeScript = `(function(){try{var t=localStorage.getItem("theme");if(t==="dark"||(!t&&matchMedia("(prefers-color-scheme: dark)").matches))document.documentElement.classList.add("dark")}catch(e){}})()`;
+/** Runs before paint: applies the saved theme and sidebar state, so nothing flashes. */
+export const themeScript = `(function(){try{var d=document.documentElement,t=localStorage.getItem("theme");if(t==="dark"||(!t&&matchMedia("(prefers-color-scheme: dark)").matches))d.classList.add("dark");if(localStorage.getItem("sidebar")==="collapsed")d.dataset.sidebar="collapsed"}catch(e){}})()`;

@@ -3,6 +3,7 @@
 - Status: Accepted
 - Date: 2026-12-28
 - Supersedes: ADR-0004
+- Partly superseded by: ADR-0014 (Terracotta replaces Tangerine; continuous top bar and white collapsible sidebar replace the graphite sidebar and orange bar)
 - Source: `docs/design/Lakshved-UI.pdf` (13 pages: brand, palette, fonts, 9 screens)
 
 ## Context

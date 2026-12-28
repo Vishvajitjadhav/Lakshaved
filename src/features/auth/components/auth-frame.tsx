@@ -5,7 +5,7 @@ import { Logo } from "@/components/layout/logo";
 export function AuthFrame({ children }: { children: ReactNode }) {
   return (
     <div className="grid min-h-dvh lg:grid-cols-[1fr_1.1fr]">
-      <section className="bg-sidebar text-sidebar-ink flex flex-col justify-between gap-10 p-8 md:p-12">
+      <section className="bg-inverse text-inverse-ink flex flex-col justify-between gap-10 p-8 md:p-12">
         <Logo />
         <div className="max-w-md space-y-4">
           <h1 className="text-4xl font-semibold md:text-5xl">One focused test a day.</h1>

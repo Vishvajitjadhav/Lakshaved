@@ -7,7 +7,7 @@ const tones: Record<ChipTone, string> = {
   cleared: "bg-success-soft text-success-ink", // Cleared
   active: "bg-brand text-brand-ink", // Working on it / This session
   idle: "bg-panel text-muted", // Not started / Later
-  level: "bg-highlight text-ink", // Level 4
+  level: "bg-brand-soft text-ink", // Level 4
 };
 
 /** Small status label. Colour is never the only signal: the text says the state. */

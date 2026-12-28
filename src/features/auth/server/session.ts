@@ -1,6 +1,7 @@
 import "server-only";
 import { headers } from "next/headers";
 import { redirect } from "next/navigation";
+import { connection } from "next/server";
 import { cache } from "react";
 import { db } from "@/lib/db";
 import { can, type Permission, type Role } from "../domain/access";
@@ -21,6 +22,7 @@ export type CurrentUser = {
  * (Cache Components). Deduplicated per request with React cache().
  */
 export const getCurrentUser = cache(async (): Promise<CurrentUser | null> => {
+  await connection(); // request-time only: Better Auth uses random values while it sets up
   const session = await auth.api.getSession({ headers: await headers() });
   if (!session) return null;
   return db.user.findUnique({

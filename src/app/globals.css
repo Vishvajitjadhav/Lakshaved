@@ -1,59 +1,63 @@
 /* Design tokens — source of truth: docs/design/design-system.md (ADR-0010).
-   Founder palette "H3 Bold". Use semantic names (bg-surface, text-muted…); never raw hex in components. */
+   Founder palette, Terracotta accent (ADR-0014). Use semantic names (bg-surface, text-muted…); never raw hex in components. */
 @import "tailwindcss";
 
 @custom-variant dark (&:where(.dark, .dark *));
+/* Collapsed sidebar (ADR-0014): set on <html> by the sidebar toggle, before paint. */
+@custom-variant collapsed (&:where([data-sidebar="collapsed"], [data-sidebar="collapsed"] *));
 
 :root {
-  --ground: #f5f5f6; /* page background */
+  --ground: #f3f3f5; /* grey work area */
   --surface: #ffffff; /* cards */
-  --panel: #e6e6ea; /* task and plan panels, tracks */
+  --panel: #e9e9ed; /* task and plan panels, bar tracks */
   --ink: #1b1c20; /* graphite: text */
   --muted: #5f6067; /* grey: secondary text */
-  --border: #e3e3e8;
+  --border: #e4e4e9;
   --primary: #1b1c20; /* graphite: main buttons */
   --primary-ink: #ffffff;
-  --sidebar: #1b1c20;
-  --sidebar-ink: #ffffff;
-  --brand: #f26f38; /* tangerine: top bar, active tab, progress */
-  --brand-ink: #1b1c20; /* text on tangerine — never white (3:1) */
-  --topbar: #f26f38;
-  --highlight: #ffc6a8; /* peach: level chip, highlighted action */
-  --hint: #ffe8db; /* soft peach: hints, wrong-answer panel */
-  --link: #b3440f; /* deep orange: links, selected controls */
+  --chrome: #ffffff; /* top bar + sidebar */
+  --brand: #c4532e; /* Terracotta: the one accent (ADR-0014) */
+  --brand-ink: #ffffff; /* white on Terracotta = 4.54:1 */
+  --brand-soft: #f7e7e2; /* active menu item, level chip, highlighted action (graphite text only) */
+  --hint: #ffe8db; /* soft peach: hints, wrong-answer explanation panel */
+  --link: #a8492a; /* text links (5.75:1) */
+  --inverse: #1b1c20; /* graphite panels in both themes: sign-in side, banners */
+  --inverse-ink: #ffffff;
+  --inverse-accent: #e08a6c;
   --success: #0b7a55; /* green: correct, cleared, ready (fills) */
   --success-ink: #086447; /* green text on tints */
   --success-soft: #d3f0e3;
-  --wrong: #b25e00; /* amber: wrong answers — never red (fills, borders) */
-  --wrong-ink: #9a5000; /* amber text on tints (≥5:1) */
+  --wrong: #b25e00; /* amber: wrong answers — never red */
+  --wrong-ink: #9a5000;
   --neutral-bar: #5f6067;
-  --ring: #b3440f;
+  --ring: #c4532e;
 }
 
 .dark {
-  --ground: #121316;
+  --ground: #0f1012;
   --surface: #1b1c20;
-  --panel: #26272c;
+  --panel: #24252a;
   --ink: #ececee;
   --muted: #a1a2aa;
-  --border: #2e2f35;
+  --border: #2a2b31;
   --primary: #ececee;
   --primary-ink: #1b1c20;
-  --sidebar: #0d0e10;
-  --sidebar-ink: #ececee;
-  --brand: #f58a5c;
+  --chrome: #16171a;
+  --brand: #d37e62; /* lighter Terracotta for dark grounds (5.6:1) */
   --brand-ink: #1b1c20;
-  --topbar: #1b1c20; /* no full-width orange band in dark: tangerine underline instead */
-  --highlight: #5a3426;
+  --brand-soft: #3a2620;
   --hint: #2e2420;
-  --link: #ff9d6e;
+  --link: #e08a6c;
+  --inverse: #24252a;
+  --inverse-ink: #ececee;
+  --inverse-accent: #e08a6c;
   --success: #4cc79a;
   --success-ink: #4cc79a;
   --success-soft: #173a2e;
   --wrong: #e8a34a;
   --wrong-ink: #e8a34a;
   --neutral-bar: #8b8c94;
-  --ring: #ff9d6e;
+  --ring: #e08a6c;
 }
 
 @theme inline {
@@ -65,14 +69,15 @@
   --color-border: var(--border);
   --color-primary: var(--primary);
   --color-primary-ink: var(--primary-ink);
-  --color-sidebar: var(--sidebar);
-  --color-sidebar-ink: var(--sidebar-ink);
+  --color-chrome: var(--chrome);
   --color-brand: var(--brand);
   --color-brand-ink: var(--brand-ink);
-  --color-topbar: var(--topbar);
-  --color-highlight: var(--highlight);
+  --color-brand-soft: var(--brand-soft);
   --color-hint: var(--hint);
   --color-link: var(--link);
+  --color-inverse: var(--inverse);
+  --color-inverse-ink: var(--inverse-ink);
+  --color-inverse-accent: var(--inverse-accent);
   --color-success: var(--success);
   --color-success-ink: var(--success-ink);
   --color-success-soft: var(--success-soft);

@@ -1,40 +1,41 @@
-# Design system — Lakshved UI ("H3 Bold")
+# Design system — Lakshved UI
 
-Source design: [Lakshved-UI.pdf](Lakshved-UI.pdf) (ADR-0010). Tokens: `src/app/globals.css`.
+Source design: [Lakshved-UI.pdf](Lakshved-UI.pdf) (ADR-0010), with Terracotta and the continuous shell from ADR-0014. Tokens: `src/app/globals.css`.
 **Use semantic tokens only** (`bg-surface`, `text-muted`, `bg-brand`…). Never raw hex, never Tailwind palette colours (`bg-red-500`).
 
 ## Feel
 
-Bold but calm: graphite structure, one tangerine accent, lots of white space on a soft grey ground.
+Calm and grown-up: white chrome, grey work area, graphite text and buttons, one Terracotta accent.
 Engineers read here for hours, so readable text and low glare come before decoration.
 
-## Colour tokens
+## Colour tokens (ADR-0014)
 
-| Token                                      | Light                       | Dark                          | Design name → use                                                                |
-| ------------------------------------------ | --------------------------- | ----------------------------- | -------------------------------------------------------------------------------- |
-| `ground`                                   | #F5F5F6                     | #121316                       | Ground → page background                                                         |
-| `surface`                                  | #FFFFFF                     | #1B1C20                       | Cards                                                                            |
-| `panel`                                    | #E6E6EA                     | #26272C                       | Panel → task and plan panels, bar tracks                                         |
-| `ink`                                      | #1B1C20                     | #ECECEE                       | Graphite → text (15.6:1)                                                         |
-| `muted`                                    | #5F6067                     | #A1A2AA                       | Grey → secondary text (≥ 5:1)                                                    |
-| `primary` / `primary-ink`                  | #1B1C20 / #FFF              | #ECECEE / #1B1C20             | Graphite → main buttons                                                          |
-| `sidebar`                                  | #1B1C20                     | #0D0E10                       | Side bar                                                                         |
-| `brand` / `brand-ink`                      | #F26F38 / #1B1C20           | #F58A5C / #1B1C20             | Tangerine → active nav, progress, today. Text on it is graphite, **never white** |
-| `topbar`                                   | #F26F38                     | #1B1C20 + tangerine underline | Top bar                                                                          |
-| `highlight`                                | #FFC6A8                     | #5A3426                       | Peach → level chip, highlighted action ("Retest only these")                     |
-| `hint`                                     | #FFE8DB                     | #2E2420                       | Soft peach → hints, wrong-answer explanation panel                               |
-| `link`                                     | #B3440F                     | #FF9D6E                       | Deep orange → links, selected controls                                           |
-| `success` / `success-ink` / `success-soft` | #0B7A55 / #086447 / #D3F0E3 | #4CC79A / same / #173A2E      | Green → correct, cleared, ready                                                  |
-| `wrong` / `wrong-ink`                      | #B25E00 / #9A5000           | #E8A34A                       | Amber → wrong answers. **Never red**                                             |
-| `neutral-bar`                              | #5F6067                     | #8B8C94                       | "Getting there" readiness bars                                                   |
+| Token                                        | Light                         | Dark                        | Use                                                                      |
+| -------------------------------------------- | ----------------------------- | --------------------------- | ------------------------------------------------------------------------ |
+| `ground`                                     | #F3F3F5                       | #0F1012                     | Grey work area                                                           |
+| `surface`                                    | #FFFFFF                       | #1B1C20                     | Cards                                                                    |
+| `panel`                                      | #E9E9ED                       | #24252A                     | Task and plan panels, bar tracks                                         |
+| `chrome`                                     | #FFFFFF                       | #16171A                     | Top bar and sidebar                                                      |
+| `ink`                                        | #1B1C20                       | #ECECEE                     | Text (graphite)                                                          |
+| `muted`                                      | #5F6067                       | #A1A2AA                     | Secondary text (≥ 5:1)                                                   |
+| `border`                                     | #E4E4E9                       | #2A2B31                     | Hairlines                                                                |
+| `primary` / `primary-ink`                    | #1B1C20 / #FFF                | #ECECEE / #1B1C20           | Main buttons                                                             |
+| `brand` / `brand-ink`                        | **Terracotta #C4532E** / #FFF | #D37E62 / #1B1C20           | The accent: active menu icon, progress, today, logo V                    |
+| `brand-soft`                                 | #F7E7E2                       | #3A2620                     | Active menu item, level chip, highlighted action. **Graphite text only** |
+| `link`                                       | #A8492A                       | #E08A6C                     | Text links                                                               |
+| `inverse` / `inverse-ink` / `inverse-accent` | #1B1C20 / #FFF / #E08A6C      | #24252A / #ECECEE / #E08A6C | Graphite panels in both themes (sign-in side, banners)                   |
+| `hint`                                       | #FFE8DB                       | #2E2420                     | Hints, wrong-answer explanation panel                                    |
+| `success` / `success-ink` / `success-soft`   | #0B7A55 / #086447 / #D3F0E3   | #4CC79A / same / #173A2E    | Correct, cleared, ready                                                  |
+| `wrong` / `wrong-ink`                        | #B25E00 / #9A5000             | #E8A34A                     | Wrong answers. **Never red**                                             |
+| `neutral-bar`                                | #5F6067                       | #8B8C94                     | "Getting there" readiness bars                                           |
 
 Rules
 
-- **One graphite primary button per card**; secondary = `outline`; emphasis-but-not-main = `highlight` (peach).
-- Status colours carry meaning only, always with text: green = correct/cleared, amber = wrong, tangerine = in progress / needs work.
-- Readiness bars: ≥ 60% green, 45–59% grey, < 45% tangerine (`readinessTone`).
-- Text on a tint uses the `-ink` variant (`success-ink`, `wrong-ink`) to stay ≥ 4.5:1.
-- New colour? Propose a token and update ADR-0010.
+- **Orange is an accent, never an area.** No orange bars, panels or full buttons except a rare emphasis.
+- One graphite primary button per card; secondary = `outline`; emphasis-but-not-main = `highlight` (soft Terracotta).
+- Status colours carry meaning only, always with text: green = correct/cleared, amber = wrong, Terracotta = in progress / needs work.
+- Readiness bars: ≥ 60% green, 45–59% grey, < 45% Terracotta (`readinessTone`).
+- Text on a tint uses `ink` or an `-ink` variant to stay ≥ 4.5:1.
 
 ## Typography
 
@@ -50,7 +51,7 @@ Rules
 
 ## Layout
 
-- Shell: sidebar 240 px (≥ `lg`), drawer below `lg`; sticky top bar 72 px; content max 1440 px, padding `px-4 md:px-6`.
+- Shell (ADR-0014): continuous white top bar 64 px across the full width, logo at its left above the sidebar; white sidebar 240 px, collapsible to 76 px icons (`collapsed:` variant, saved per browser); drawer below `lg`; grey work area; content max 1440 px, padding `px-4 md:px-8`.
 - Cards: `rounded-card` (20 px), `p-6 md:p-7`, white on ground; panels use `tone="panel"`.
 - Grid gaps `gap-6`; lists inside cards use hairline dividers (`divide-border`).
 - Controls 44–48 px tall (`h-11`/`h-12`), radius 12 px.
@@ -58,13 +59,13 @@ Rules
 
 ## Components (`src/components/ui`)
 
-| Component                                                                                     | Variants                                                      |
-| --------------------------------------------------------------------------------------------- | ------------------------------------------------------------- |
-| `Button` / `buttonClass`                                                                      | `primary` (graphite), `outline`, `highlight` (peach), `ghost` |
-| `Card`, `CardTitle`                                                                           | `tone`: `surface`, `panel`                                    |
-| `Chip`                                                                                        | `cleared`, `active`, `idle`, `level`                          |
-| `Progress`                                                                                    | `tone`: `brand`, `success`, `neutral`, `link`                 |
-| Layout: `AppShell`, `TopBar`, `SidebarNav`, `MobileNav`, `Logo`, `PageHeader`, `PlannedPage`. |
+| Component                                                                                                                                                 | Variants                                                                |
+| --------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------- |
+| `Button` / `buttonClass`                                                                                                                                  | `primary` (graphite), `outline`, `highlight` (soft Terracotta), `ghost` |
+| `Card`, `CardTitle`                                                                                                                                       | `tone`: `surface`, `panel`                                              |
+| `Chip`                                                                                                                                                    | `cleared`, `active`, `idle`, `level`                                    |
+| `Progress`                                                                                                                                                | `tone`: `brand`, `success`, `neutral`, `link`                           |
+| Layout: `AppShell`, `TopBar`, `SidebarNav`, `SidebarToggle`, `MobileNav`, `Logo`/`LogoMark`, `PageHeader`, `PlannedPage`. Avatar: `components/ui/avatar`. |
 
 ## Charts
 

@@ -1,17 +1,29 @@
 import { Search } from "lucide-react";
+import Link from "next/link";
 import type { ReactNode } from "react";
 import { Chip } from "@/components/ui/chip";
+import { Logo, LogoMark } from "./logo";
 import { ThemeToggle } from "./theme-toggle";
 
 type TopBarProps = { streakDays: number; level: number; menu: ReactNode; account: ReactNode };
 
-/** Tangerine top bar (graphite with a tangerine underline in dark mode). */
+/** One continuous white top bar; the logo sits above the sidebar and shrinks with it (ADR-0014). */
 export function TopBar({ streakDays, level, menu, account }: TopBarProps) {
   return (
-    <header className="bg-topbar dark:border-brand sticky top-0 z-40 dark:border-b-2">
-      <div className="flex h-[4.5rem] items-center gap-3 px-4 md:px-6">
+    <header className="bg-chrome border-border sticky top-0 z-40 flex h-16 items-center border-b">
+      <div className="collapsed:lg:w-[4.75rem] collapsed:lg:justify-center flex shrink-0 items-center gap-2 pl-3 lg:w-60 lg:pl-0">
         {menu}
-        <label className="rounded-control bg-surface flex h-12 w-full max-w-xl items-center gap-3 px-4">
+        <Link
+          href="/"
+          aria-label="Lakshved home"
+          className="collapsed:lg:px-0 flex items-center lg:px-5"
+        >
+          <Logo className="collapsed:lg:hidden max-sm:hidden" />
+          <LogoMark className="collapsed:lg:block hidden max-sm:block" />
+        </Link>
+      </div>
+      <div className="flex min-w-0 flex-1 items-center gap-3 px-3 md:px-6">
+        <label className="rounded-control bg-ground flex h-11 w-full max-w-xl items-center gap-3 px-4">
           <Search className="text-muted size-4 shrink-0" aria-hidden />
           <span className="sr-only">Search</span>
           <input
@@ -21,9 +33,7 @@ export function TopBar({ streakDays, level, menu, account }: TopBarProps) {
           />
         </label>
         <div className="ml-auto flex shrink-0 items-center gap-2 md:gap-4">
-          <span className="text-brand-ink dark:text-ink hidden font-semibold sm:inline">
-            {streakDays}-day streak
-          </span>
+          <span className="hidden font-semibold sm:inline">{streakDays}-day streak</span>
           <Chip tone="level" className="hidden sm:inline-flex">
             Level {level}
           </Chip>

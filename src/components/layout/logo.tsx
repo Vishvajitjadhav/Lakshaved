@@ -1,6 +1,6 @@
 import { cn } from "@/lib/cn";
 
-/** "The V of vedh, to pierce, aimed at one dot." Tangerine V + dot in currentColor. */
+/** "The V of vedh, to pierce, aimed at one dot." Terracotta V + dot in currentColor (ADR-0014). */
 export function LogoMark({ className }: { className?: string }) {
   return (
     <svg viewBox="0 0 40 44" aria-hidden className={cn("h-8 w-auto", className)}>

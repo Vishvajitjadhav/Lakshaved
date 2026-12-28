@@ -17,3 +17,5 @@
 
 Content track (alongside 3–6): write papers subject by subject with the content-authoring skill.
 Architecture page (diagrams, costs, how tests work): https://claude.ai/artifact/NvTnrP9xGADggTxSQcs9KZ (private to the founder; share from its page).
+
+Batch 2.5 (done): Terracotta accent + continuous top bar + collapsible white sidebar (ADR-0014). Options canvas: https://claude.ai/artifact/4vTLtfFGak3Nc1vsTSSgVs
