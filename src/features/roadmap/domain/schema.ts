@@ -39,24 +39,48 @@ const skillSchema = z.object({
   }),
 });
 
+const groupSchema = z.object({ id: slug, title: z.string(), skills: z.array(skillSchema).min(1) });
+
+/** content/core/<id>.yaml: subjects every target must include (ADR-0011). */
+export const coreFileSchema = z.object({
+  id: slug,
+  title: z.string(),
+  groups: z.array(groupSchema).min(1),
+});
+
+const targetFields = {
+  id: slug,
+  title: z.string(),
+  goal: z.string(),
+  audience: z.string(),
+  passMark: z.number().min(50).max(100),
+  papersToClear: z.number().int().min(1),
+  testMinutes: z.object({ min: z.number().int(), max: z.number().int().max(30) }),
+};
+
+/** content/roadmaps/<id>.yaml as written: a target's own groups plus the cores it includes. */
+export const roadmapFileSchema = z.object({
+  ...targetFields,
+  includes: z.array(slug).default([]),
+  groups: z.array(groupSchema).min(1),
+});
+
+/** A target after merging its cores. Core groups come first and carry `core: true`. */
 export const roadmapSchema = z
   .object({
-    id: slug,
-    title: z.string(),
-    goal: z.string(),
-    audience: z.string(),
-    passMark: z.number().min(50).max(100),
-    papersToClear: z.number().int().min(1),
-    testMinutes: z.object({ min: z.number().int(), max: z.number().int().max(30) }),
-    groups: z
-      .array(z.object({ id: slug, title: z.string(), skills: z.array(skillSchema).min(1) }))
-      .min(1),
+    ...targetFields,
+    groups: z.array(groupSchema.extend({ core: z.boolean().default(false) })).min(1),
   })
   .superRefine((r, ctx) => {
     const skills = r.groups.flatMap((g) => g.skills);
-    const ids = skills.map((s) => s.id);
-    const dupes = ids.filter((id, i) => ids.indexOf(id) !== i);
-    if (dupes.length) ctx.addIssue({ code: "custom", message: `duplicate skill ids: ${dupes}` });
+    for (const [kind, ids] of [
+      ["group", r.groups.map((g) => g.id)],
+      ["skill", skills.map((s) => s.id)],
+    ] as const) {
+      const dupes = ids.filter((id, i) => ids.indexOf(id) !== i);
+      if (dupes.length)
+        ctx.addIssue({ code: "custom", message: `duplicate ${kind} ids: ${dupes}` });
+    }
     for (const s of skills)
       for (const l of LEVELS)
         if (s.levels[l].papers < r.papersToClear)
@@ -66,5 +90,7 @@ export const roadmapSchema = z
           });
   });
 
+export type RoadmapFile = z.infer<typeof roadmapFileSchema>;
+export type CoreFile = z.infer<typeof coreFileSchema>;
 export type Roadmap = z.infer<typeof roadmapSchema>;
 export type Skill = Roadmap["groups"][number]["skills"][number];

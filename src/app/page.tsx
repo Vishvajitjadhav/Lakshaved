@@ -1,6 +1,5 @@
 import { Chip } from "@/components/ui/chip";
 import { Progress } from "@/components/ui/progress";
-import { Card } from "@/components/ui/card";
 import {
   DailyAnalysis,
   FixTheseNext,
@@ -52,11 +51,6 @@ export default async function DashboardPage() {
       </div>
 
       <ReadinessGrid items={d.readiness} passMark={roadmap.passMark} />
-
-      <Card className="flex flex-wrap items-center gap-x-6 gap-y-2 md:px-7">
-        <h2 className="text-xl font-semibold">AI news</h2>
-        <p className="text-muted">Your news feed arrives in a later batch.</p>
-      </Card>
     </div>
   );
 }

@@ -17,4 +17,6 @@ Goal: the app looks like `docs/design/Lakshved-UI.pdf`, with real content where 
 | 11  | BRD, user stories, master plan updated with screens 1–9                                                     | ✅                     |
 | 12  | Push to GitHub                                                                                              | ⬜ needs GitHub linked |
 
+Follow-up (0.6): core subjects split into `content/core/core.yaml`; AI news removed from the dashboard (parked).
+
 Deferred: Profile (screen 9) and Go deep (8) have no route yet (Batch 4). Search box is visual only (Batch 4–5).

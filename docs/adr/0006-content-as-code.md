@@ -9,7 +9,7 @@ Roadmaps and MCQs are the product's core content. They need review, history and 
 
 ## Decision
 
-- Roadmaps: `content/roadmaps/<id>.yaml`. Question banks: `content/question-banks/<skill>/<level>-<n>.yaml`.
+- Targets: `content/roadmaps/<id>.yaml`; shared core subjects: `content/core/<id>.yaml` (ADR-0011). Question banks: `content/question-banks/<skill>/<level>-<n>.yaml`.
 - Every file is validated by a Zod schema in its feature's `domain/`, enforced by tests in CI.
 - Content is referenced by stable ids. Changing a question's meaning → new id (attempt history stays correct).
 - The admin UI (Batch 6) writes the same schema; storage may move to the DB then, via a superseding ADR.

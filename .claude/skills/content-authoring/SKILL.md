@@ -5,7 +5,8 @@ description: Use when adding or editing roadmaps, skills, levels, tests or MCQ q
 
 # Content authoring (ADR-0006)
 
-Roadmaps: `content/roadmaps/<id>.yaml` (schema: `src/features/roadmap/domain/schema.ts`).
+Core subjects for every role (DSA, OS, CN, DBMS, OOPs): `content/core/core.yaml` (ADR-0011). Edit here, never copy into a target.
+Targets: `content/roadmaps/<id>.yaml` with `includes: [core]` (schema: `src/features/roadmap/domain/schema.ts`).
 Tests: `content/question-banks/<skill>/<level>-<n>.yaml`.
 
 ## Test file shape (schema lands in Batch 3)

@@ -33,5 +33,4 @@ export type DashboardData = {
   problemsRevisedToday: number;
   weakTopics: WeakTopic[];
   readiness: Readiness[];
-  news: { title: string; href: string }[];
 };

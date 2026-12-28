@@ -1,0 +1,87 @@
+# Core: mandatory for every target (ADR-0011). Product-based companies test these in every role.
+# Merged in front of each target's own groups by the roadmap loader.
+id: core
+title: Core for every role
+
+groups:
+  - id: dsa
+    title: DSA
+    skills:
+      - id: dsa
+        title: "Data Structures & Algorithms"
+        why: Still the first filter at most product companies.
+        levels:
+          beginner:
+            papers: 2
+            topics:
+              [arrays and strings, hashing, two pointers and sliding window, complexity analysis]
+          middle:
+            papers: 3
+            topics:
+              [
+                linked lists,
+                stacks and queues,
+                trees and BST,
+                binary search,
+                recursion and backtracking,
+              ]
+          advanced:
+            papers: 3
+            topics:
+              ["graphs: BFS, DFS, shortest path", heaps, dynamic programming, tries and union-find]
+
+  - id: cs-fundamentals
+    title: CS fundamentals
+    skills:
+      - id: os
+        title: Operating systems
+        why: Interview-perspective CS fundamentals.
+        levels:
+          beginner:
+            papers: 2
+            topics: [processes vs threads, scheduling basics, memory basics]
+          middle:
+            papers: 2
+            topics: ["synchronisation: mutex, semaphore", deadlocks, virtual memory and paging]
+          advanced:
+            papers: 2
+            topics: [concurrency bugs, IPC, file systems and I/O]
+      - id: cn
+        title: Computer networks
+        why: Interview-perspective CS fundamentals.
+        levels:
+          beginner:
+            papers: 2
+            topics: [OSI and TCP/IP models, TCP vs UDP, DNS]
+          middle:
+            papers: 2
+            topics: [HTTP/1.1 vs 2 vs 3, TLS handshake, what happens when you type a URL]
+          advanced:
+            papers: 2
+            topics: [load balancers and proxies, CDNs, WebSockets and long polling]
+      - id: dbms
+        title: SQL and DBMS
+        why: Interview-perspective CS fundamentals.
+        levels:
+          beginner:
+            papers: 2
+            topics: [keys and normalisation, SQL joins and aggregates, ACID]
+          middle:
+            papers: 2
+            topics: [indexing, transactions and isolation levels, query optimisation basics]
+          advanced:
+            papers: 2
+            topics: [replication and sharding, SQL vs NoSQL trade-offs, CAP theorem]
+      - id: oop
+        title: OOPs and SOLID
+        why: Interview-perspective CS fundamentals.
+        levels:
+          beginner:
+            papers: 2
+            topics: [four pillars, classes and objects, composition vs inheritance]
+          middle:
+            papers: 2
+            topics: [SOLID, common design patterns, interfaces and abstract classes]
+          advanced:
+            papers: 2
+            topics: [low-level design scenarios, pattern trade-offs]

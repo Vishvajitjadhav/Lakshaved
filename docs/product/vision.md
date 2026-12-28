@@ -1,6 +1,6 @@
 # Vision
 
-**Lakshaved** (_lakshya_ — target) helps working engineers reach a concrete career target through
+**Lakshved** (_lakshya_, target + _vedh_, to pierce: "the V aimed at one dot") helps working engineers reach a concrete career target through
 short daily tests, honest feedback and a visible growth record.
 
 ## Problem
@@ -9,7 +9,7 @@ Upskilling is scattered: roadmaps in one place, notes in another, no signal for 
 
 ## Who it is for
 
-1. **Now:** the founder and two friends — AI engineers (~1 yr experience) targeting 12–15 LPA.
+1. **Now:** the founder and two friends — AI engineers (~1 yr experience) targeting 12–15 LPA at **product-based companies**, where DSA and CS fundamentals are tested in every round.
 2. **Next:** other engineers in India preparing for a switch.
 3. **Later:** paid plans, more roadmaps (backend, data, frontend).
 

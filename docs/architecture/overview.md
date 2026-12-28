@@ -20,7 +20,8 @@ Browser ──► Next.js (App Router)
 ## Folder layout
 
 ```
-content/                 roadmaps/*.yaml, question-banks/<skill>/<level>-<n>.yaml
+content/                 core/*.yaml (DSA + CS fundamentals, every target), roadmaps/*.yaml (targets),
+                         question-banks/<skill>/<level>-<n>.yaml
 src/app/                 routes only (page, layout, loading, error)
 src/features/<name>/
   domain/                pure TS: types, schemas, rules (scoring, levels). No I/O. 100% unit-tested
@@ -59,6 +60,7 @@ PrepPlan(id, userId, company, role, jd, resumeText, daysLeft, hoursPerDay, outpu
 ApiKey(userId, provider, cipherText, iv, last4)
 ```
 
+Targets include the core (`includes: [core]`); `mergeRoadmap` puts core groups first (ADR-0011).
 Roadmaps, tests and questions are **content** (YAML, by stable id), not DB rows — see ADR-0006.
 Attempts reference them by id, so content edits never break history (questions are versioned by id; change meaning → new id).
 

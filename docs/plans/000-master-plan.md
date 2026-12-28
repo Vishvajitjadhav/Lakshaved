@@ -3,7 +3,7 @@
 | Batch | Goal                                                                                                                                                 | Stories           | Status |
 | ----- | ---------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------- | ------ |
 | 0     | Foundation: scaffold, docs, ADRs, Docker, CI, content                                                                                                | —                 | ✅     |
-| 0.5   | Adopt founder UI (ADR-0010): tokens, fonts, logo, shell, Dashboard UI (demo data), Subjects (real content), placeholders for other screens           | US-01, US-02 (UI) | ✅     |
+| 0.5   | Adopt founder UI (ADR-0010): tokens, fonts, logo, shell, Dashboard UI (demo data), Subjects (real content), placeholders for other screens           | US-01, US-02 (UI) | ✅     |     | 0.6 | Core subjects shared by every target (ADR-0011); AI news parked | US-02 | ✅  |
 | 1     | Database: Prisma + Postgres schema (users, attempts, stage status, notes, DSA problems, plans), migrations, seed, `lib/db`                           | —                 | ⬜     |
 | 2     | Auth & roles: Better Auth, Learner/Admin, protected routes                                                                                           | US-03             | ⬜     |
 | 3     | Tests: paper schema + first papers (Python, RAG, LLM Beginner ×2 each), question/explanation/result screens, scoring, stage clearing, Playwright E2E | US-04–07          | ⬜     |

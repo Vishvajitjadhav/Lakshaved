@@ -34,7 +34,7 @@ Next.js 16 App Router + React 19 + TypeScript strict · Tailwind 4 with design t
 - `src/features/<name>/{domain,server,components}` + `index.ts` (client-safe API) + `server.ts` (server API). Import features **only** through those two files.
 - `domain/` = pure TS rules, fully unit-tested. `server/` starts with `import "server-only"`.
 - `src/components/ui/`: design-system primitives (Button, Card, Progress). `src/lib/`: shared utils.
-- `content/`: roadmaps and question banks as YAML, validated by Zod (ADR-0006).
+- `content/`: `core/` (DSA + CS fundamentals, mandatory for every target, ADR-0011), `roadmaps/` (targets), question banks; YAML validated by Zod (ADR-0006).
 
 ## Rules of thumb (ADR-0009, ADR-0005)
 

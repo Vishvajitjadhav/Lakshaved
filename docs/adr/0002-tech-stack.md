@@ -13,9 +13,8 @@ Small team (1–3 devs), AI-heavy features, needs to run identically on Windows 
 | ---------------- | -------------------------------------------------------------- | ----------------------------------------------------------------------------------- |
 | Runtime          | Node.js 22 LTS (`.nvmrc`)                                      | Stable LTS; pinned everywhere                                                       |
 | Framework        | Next.js 16 (App Router, Turbopack, Cache Components), React 19 | Full-stack in one codebase; Server Components + Actions remove a separate API layer |
-| Language         | TypeScript, `strict`                                           | Safety across UI, server and content                                                |
-| Styling          | Tailwind CSS 4 + design tokens in CSS variables                | Fast, consistent, themeable (ADR-0004)                                              |
-| Validation       | Zod 4                                                          | One schema for forms, actions, content and LLM output                               |
+| Language         | TypeScript, `strict`                                           | Safety across UI, server and content                                                |     | Styling    | Tailwind CSS 4 + design tokens in CSS variables | Fast, consistent, themeable (ADR-0010)                |
+| Icons            | lucide-react                                                   | Consistent line icons for the design's nav                                          |     | Validation | Zod 4                                           | One schema for forms, actions, content and LLM output |
 | Database         | PostgreSQL 17 + Prisma ORM                                     | Relational data (attempts, progress); typed client; migrations                      |
 | Auth             | Better Auth (email + Google, role field)                       | TS-first, self-hosted, works with Prisma                                            |
 | LLM              | Vercel AI SDK with Groq / Gemini / OpenAI-compatible providers | Provider-agnostic, structured output, streaming (ADR-0007)                          |
