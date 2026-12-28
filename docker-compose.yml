@@ -1,5 +1,6 @@
 # One command, same versions on every laptop:  docker compose up
 # App on http://localhost:3000 with hot reload; Postgres on localhost:5432.
+# Only the database (when running the app with npm run dev):  docker compose up -d db
 services:
   app:
     build:
@@ -17,6 +18,7 @@ services:
       - .:/app
       - /app/node_modules
       - /app/.next
+      - /app/src/generated
     depends_on:
       db:
         condition: service_healthy

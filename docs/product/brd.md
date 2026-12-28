@@ -23,7 +23,7 @@
 | ID | Requirement | Screen (PDF) | Batch |
 | ----- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------- | --------------------------- || FR-1 | Target content: core + target groups → subjects → stages → topics → papers | Subjects | 0 ✅ content || FR-2 | App shell: sidebar nav, top bar with search, streak, level, avatar; light + dark | All | 0 ✅ |
 | FR-3 | Dashboard: greeting, target countdown + on-track, target covered, Three things today, daily analysis, Fix these next, How ready am I |1. Dashboard | 0 ✅ UI (demo data), 4 live |
-| FR-4 | Accounts with Learner/Admin roles | — | 2 |
+| FR-4 | Accounts with Learner/Admin roles, Google sign-in, invite-only, profile with photo and theme | 9. Profile | 2 ✅ |
 | FR-5 | Paper: one question per screen, progress, pass mark, code blocks | 4a | 3 |
 | FR-6 | Explanation right after each answer; amber for wrong, green for correct; optional "coming from X" bridge | 4b | 3 |
 | FR-7 | Result: score vs pass mark, "Learn these, then go again", fresh-shuffle retake; wrong questions come back | 4c | 3 |
@@ -32,7 +32,7 @@
 | FR-10 | My plan: multiple targets, days left, minutes/day, on-track verdict, 1/5 time reserved for revision/tests, covered so far, weekly split | 7. My plan | 4 |
 | FR-11 | Go deep: one subject for 45 min–2.5 h; target plan re-plans itself | 8. Go deep | 4 |
 | FR-12 | Profile: XP and levels, 5-week heatmap, badges, "How you earn XP" (2 / 10 / 15 / 100) | 9. Profile | 4 |
-| FR-13 | Ask my notes: upload PDFs/Markdown, cited AI answers, "Just find the page" without AI, daily AI allowance, quiz me / save to revision, open in ChatGPT/Gemini | 5. Ask my notes | 5 |
+| FR-13 | (built last, batch 8) Ask my notes: upload PDFs/Markdown, cited AI answers, "Just find the page" without AI, daily AI allowance, quiz me / save to revision, open in ChatGPT/Gemini | 5. Ask my notes | 8 (last) |
 | FR-14 | Interview Prep (from AI Interview Pilot): company, experience, resume, JD, days left, hours/day → day-by-day plan, intro, company brief, likely questions, questions to ask, salary range | — | 5 |
 | FR-15 | Bring-your-own LLM key (Groq, Gemini, OpenAI-compatible), encrypted | — | 5 |
 | FR-16 | Admin: spreadsheet template, upload, row checks (missing answer, duplicate, missing explanation = rejected), test settings, assign, bring back wrong questions | 6. Admin | 6 |

@@ -1,3 +1,4 @@
+import { Suspense } from "react";
 import { Chip } from "@/components/ui/chip";
 import { Progress } from "@/components/ui/progress";
 import {
@@ -8,6 +9,7 @@ import {
   ThreeThings,
 } from "@/features/dashboard";
 import { getDashboard } from "@/features/dashboard/server";
+import { getCurrentUser } from "@/features/auth/server/session";
 import { loadRoadmap } from "@/features/roadmap/server";
 
 /** Dashboard (US-01). Renders demo data until Batches 3–4 connect real progress. */
@@ -20,7 +22,9 @@ export default async function DashboardPage() {
       <div className="flex flex-wrap items-end justify-between gap-6 pb-2">
         <div className="space-y-1.5">
           <div className="flex items-center gap-3">
-            <Greeting firstName={d.firstName} />
+            <Suspense fallback={<Greeting firstName="" />}>
+              <UserGreeting />
+            </Suspense>
             {d.isDemo && <Chip tone="idle">Demo data</Chip>}
           </div>
           <p className="text-muted text-lg">
@@ -53,4 +57,9 @@ export default async function DashboardPage() {
       <ReadinessGrid items={d.readiness} passMark={roadmap.passMark} />
     </div>
   );
+}
+
+async function UserGreeting() {
+  const user = await getCurrentUser();
+  return <Greeting firstName={user?.name.split(" ")[0] ?? ""} />;
 }

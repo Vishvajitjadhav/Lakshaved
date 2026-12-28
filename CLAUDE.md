@@ -26,7 +26,7 @@ Vision: `docs/product/vision.md`. Docs index: `docs/README.md`.
 
 ## Stack (ADR-0002)
 
-Next.js 16 App Router + React 19 + TypeScript strict · Tailwind 4 with design tokens · lucide-react icons · Zod 4 · Vitest/Testing Library (Playwright from Batch 3) · Postgres 17 + Prisma (Batch 1) · Better Auth (Batch 2) · Vercel AI SDK with BYOK keys (Batch 5) · Node 22 · Docker Compose + devcontainer.
+Next.js 16 App Router + React 19 + TypeScript strict · Tailwind 4 with design tokens · lucide-react icons · Zod 4 · Vitest/Testing Library (Playwright from Batch 3) · Postgres 17 + Prisma 7 (ADR-0012) · Better Auth, Google, invite-only (ADR-0013) · Vercel + Neon + Blob · Vercel AI SDK with BYOK keys (Batch 5) · Node 22 · Docker Compose + devcontainer.
 
 ## Code map (ADR-0003)
 
@@ -42,11 +42,13 @@ Next.js 16 App Router + React 19 + TypeScript strict · Tailwind 4 with design t
 - Semantic colour tokens only; amber for wrong (never red); one graphite primary per card; eye comfort first.
 - Every domain rule and bug fix gets a test. `npm run check` must pass; run `npm run build` for route/config changes.
 - After a task: tick the batch plan, update story status, add the test report, commit with Conventional Commits.
-- Secrets only in `.env` (never committed); add new keys to `.env.example`.
+- Secrets only in `.env` (never committed); add new keys to `.env.example` and `src/lib/env.ts`.
+- Auth: every Server Action starts with `requireUser()`/`requirePermission()`; queries are scoped to the user (ADR-0013). Session reads go inside `<Suspense>`.
+- Schema change = `npm run db:migrate -- --name <what>`; commit the migration.
 
 ## Commands
 
-`npm run dev` (http://localhost:3000) · `npm run check` · `npm test` · `npm run build` · `npm run format` · `docker compose up`
+`npm run dev` (http://localhost:3000) · `npm run check` · `npm test` · `npm run build` · `npm run format` · `docker compose up` (app + db) · `docker compose up -d db` (db only) · `npm run db:migrate` · `npm run db:seed` · `npm run db:studio`
 
 ## Next.js 16
 

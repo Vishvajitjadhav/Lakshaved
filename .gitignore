@@ -45,3 +45,7 @@ desktop.ini
 # misc
 *.pem
 .vercel
+src/generated/
+
+# local uploads (dev storage driver)
+public/uploads/

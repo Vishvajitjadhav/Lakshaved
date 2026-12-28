@@ -46,7 +46,11 @@ src/lib/                 cn, env, db, auth, llm (as added)
 | `interview-prep` | Prep inputs, LLM plan generation, saved plans          |
 | `admin`          | Content CRUD                                           |
 
-## Data model (target, lands in Batch 1–5)
+## Data model
+
+Live now (Batch 1–2): `User` (role, dailyGoalMinutes, theme, image), `Session`, `Account`, `Verification`, `Invite`. See `prisma/schema.prisma`.
+
+Planned (added in the batch that needs each):
 
 ```
 User(id, email, name, role: LEARNER|ADMIN)

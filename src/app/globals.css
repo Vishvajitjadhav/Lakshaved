@@ -131,3 +131,19 @@ h3 {
     animation: none !important;
   }
 }
+
+/* Text inputs, selects and textareas share one look. */
+.field {
+  width: 100%;
+  min-height: 2.75rem;
+  border-radius: var(--radius-control);
+  border: 1.5px solid var(--border);
+  background: var(--surface);
+  color: var(--ink);
+  padding: 0.5rem 0.875rem;
+  font-size: 1rem;
+}
+.field:focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: 1px;
+}

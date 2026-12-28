@@ -1,16 +1,16 @@
 import { Search } from "lucide-react";
+import type { ReactNode } from "react";
 import { Chip } from "@/components/ui/chip";
-import { MobileNav } from "./mobile-nav";
 import { ThemeToggle } from "./theme-toggle";
 
-type TopBarProps = { streakDays: number; level: number; initial: string };
+type TopBarProps = { streakDays: number; level: number; menu: ReactNode; account: ReactNode };
 
 /** Tangerine top bar (graphite with a tangerine underline in dark mode). */
-export function TopBar({ streakDays, level, initial }: TopBarProps) {
+export function TopBar({ streakDays, level, menu, account }: TopBarProps) {
   return (
     <header className="bg-topbar dark:border-brand sticky top-0 z-40 dark:border-b-2">
       <div className="flex h-[4.5rem] items-center gap-3 px-4 md:px-6">
-        <MobileNav />
+        {menu}
         <label className="rounded-control bg-surface flex h-12 w-full max-w-xl items-center gap-3 px-4">
           <Search className="text-muted size-4 shrink-0" aria-hidden />
           <span className="sr-only">Search</span>
@@ -28,12 +28,7 @@ export function TopBar({ streakDays, level, initial }: TopBarProps) {
             Level {level}
           </Chip>
           <ThemeToggle />
-          <span
-            aria-label="Your profile"
-            className="bg-primary text-primary-ink font-display grid size-12 place-items-center rounded-full border-2 border-white text-xl font-semibold dark:border-transparent"
-          >
-            {initial}
-          </span>
+          {account}
         </div>
       </div>
     </header>

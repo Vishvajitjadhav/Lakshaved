@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import { Figtree, JetBrains_Mono, Outfit } from "next/font/google";
-import { AppShell } from "@/components/layout/app-shell";
 import { themeScript } from "@/components/layout/theme-toggle";
 import "./globals.css";
 
@@ -24,9 +23,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
       </head>
-      <body className="min-h-full font-sans">
-        <AppShell>{children}</AppShell>
-      </body>
+      <body className="min-h-full font-sans">{children}</body>
     </html>
   );
 }

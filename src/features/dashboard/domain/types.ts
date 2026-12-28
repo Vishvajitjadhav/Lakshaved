@@ -19,7 +19,6 @@ export type Readiness = { subject: string; pct: number };
 
 export type DashboardData = {
   isDemo: boolean;
-  firstName: string;
   target: {
     name: string;
     daysLeft: number;

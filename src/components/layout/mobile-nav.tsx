@@ -6,7 +6,7 @@ import { Logo } from "./logo";
 import { SidebarNav } from "./sidebar-nav";
 
 /** Below `lg` the sidebar becomes a drawer opened from the top bar. */
-export function MobileNav() {
+export function MobileNav({ isAdmin = false }: { isAdmin?: boolean }) {
   const [open, setOpen] = useState(false);
   return (
     <div className="lg:hidden">
@@ -33,7 +33,7 @@ export function MobileNav() {
                 <X className="size-6" aria-hidden />
               </button>
             </div>
-            <SidebarNav onNavigate={() => setOpen(false)} />
+            <SidebarNav isAdmin={isAdmin} onNavigate={() => setOpen(false)} />
           </div>
           <button
             type="button"

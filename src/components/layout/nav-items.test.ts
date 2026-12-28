@@ -11,3 +11,12 @@ describe("isActive", () => {
     expect(isActive("/tests", "/testsuite")).toBe(false);
   });
 });
+
+import { visibleNavItems } from "./nav-items";
+
+describe("visibleNavItems", () => {
+  it("hides Admin from learners", () => {
+    expect(visibleNavItems(false).map((i) => i.label)).not.toContain("Admin");
+    expect(visibleNavItems(true).map((i) => i.label)).toContain("Admin");
+  });
+});

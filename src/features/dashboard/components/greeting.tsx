@@ -19,7 +19,8 @@ export function Greeting({ firstName }: { firstName: string }) {
   );
   return (
     <h1 className="text-4xl font-semibold md:text-[2.75rem]">
-      {part ? `Good ${part}, ${firstName}` : `Hello, ${firstName}`}
+      {part ? `Good ${part}` : "Hello"}
+      {firstName ? `, ${firstName}` : ""}
     </h1>
   );
 }

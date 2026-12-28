@@ -3,15 +3,21 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { cn } from "@/lib/cn";
-import { isActive, NAV_ITEMS } from "./nav-items";
+import { isActive, visibleNavItems } from "./nav-items";
 
 /** Vertical nav for the graphite sidebar (and the mobile drawer). */
-export function SidebarNav({ onNavigate }: { onNavigate?: () => void }) {
+export function SidebarNav({
+  onNavigate,
+  isAdmin = false,
+}: {
+  onNavigate?: () => void;
+  isAdmin?: boolean;
+}) {
   const pathname = usePathname();
   return (
     <nav aria-label="Main">
       <ul className="space-y-1.5">
-        {NAV_ITEMS.map(({ href, label, icon: Icon }) => {
+        {visibleNavItems(isAdmin).map(({ href, label, icon: Icon }) => {
           const active = isActive(href, pathname);
           return (
             <li key={href}>

@@ -7,6 +7,11 @@ on:
 jobs:
   check:
     runs-on: ubuntu-latest
+    # Placeholders so the app builds without real secrets. Nothing here connects to a database.
+    env:
+      DATABASE_URL: postgresql://ci:ci@localhost:5432/ci
+      BETTER_AUTH_SECRET: ci-placeholder-secret-0123456789abcdef
+      BETTER_AUTH_URL: http://localhost:3000
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4

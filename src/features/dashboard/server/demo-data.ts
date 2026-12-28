@@ -7,7 +7,6 @@ import type { DashboardData } from "../domain/types";
  */
 export const demoDashboard: DashboardData = {
   isDemo: true,
-  firstName: "Vishvajit",
   target: {
     name: "AI engineer switch",
     daysLeft: 50,

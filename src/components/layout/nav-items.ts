@@ -22,6 +22,11 @@ export const NAV_ITEMS: NavItem[] = [
   { href: "/admin", label: "Admin", icon: SlidersHorizontal, adminOnly: true },
 ];
 
+/** Items a user sees. Hiding is for tidiness only; the server checks permissions. */
+export function visibleNavItems(isAdmin: boolean) {
+  return NAV_ITEMS.filter((i) => !i.adminOnly || isAdmin);
+}
+
 /** True when `pathname` is inside the nav item's section. */
 export function isActive(href: string, pathname: string) {
   return href === "/" ? pathname === "/" : pathname === href || pathname.startsWith(`${href}/`);
