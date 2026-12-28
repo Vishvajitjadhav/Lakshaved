@@ -1,82 +1,75 @@
-# Design system
+# Design system — Lakshved UI ("H3 Bold")
 
-Source of truth for every visual decision (ADR-0004). Tokens are implemented in `src/app/globals.css`.
-**Use semantic tokens only** (`bg-surface`, `text-muted`, `bg-accent`); never raw hex or Tailwind palette colours (`bg-green-500`).
+Source design: [Lakshved-UI.pdf](Lakshved-UI.pdf) (ADR-0010). Tokens: `src/app/globals.css`.
+**Use semantic tokens only** (`bg-surface`, `text-muted`, `bg-brand`…). Never raw hex, never Tailwind palette colours (`bg-red-500`).
 
 ## Feel
 
-Built for **long sessions** — engineers reading notes, explanations and plans for hours. Calm, warm, spacious, easy on the eyes.
-Cream paper in light mode, warm charcoal in dark mode. One brand colour (sage-teal). Whitespace is a feature: when in doubt, add space, remove borders.
-
-## Eye-comfort rules
-
-- No pure white (#FFF) or pure black (#000) anywhere: they cause glare and halation.
-- Body contrast ~13:1: well above AA (4.5:1) but softer than black-on-white (21:1). Muted text ≥ 5.5:1.
-- Dark mode is warm charcoal with off-white text, never bright white on black.
-- Body 17 px, line-height 1.65; reading text 18 px, line-height 1.75, max 68 characters per line.
-- No saturated large surfaces, no animations beyond 200 ms, honour `prefers-reduced-motion`.
+Bold but calm: graphite structure, one tangerine accent, lots of white space on a soft grey ground.
+Engineers read here for hours, so readable text and low glare come before decoration.
 
 ## Colour tokens
 
-| Token                            | Light                       | Dark                        | Use                                           |
-| -------------------------------- | --------------------------- | --------------------------- | --------------------------------------------- |
-| `bg`                             | #F5F1E8                     | #16140F                     | Page canvas                                   |
-| `surface`                        | #FBF8F1                     | #1E1B16                     | Cards, inputs                                 |
-| `surface-2`                      | #EEE8DB                     | #28241D                     | Hover, tracks, subtle fills                   |
-| `ink`                            | #2A2620                     | #E4DDD0                     | Primary text (13–14:1)                        |
-| `muted`                          | #665F53                     | #A0988A                     | Secondary text (≥ 5.6:1)                      |
-| `border`                         | #E3DCCC                     | #353026                     | Hairlines                                     |
-| `accent`                         | #2F6B5E                     | #7DBBA9                     | Primary actions, progress, focus ring         |
-| `accent-soft`                    | #DCEAE3                     | #233631                     | Badges, selected states                       |
-| `success` / `warning` / `danger` | #3A7444 / #946215 / #A8463A | #7CBF86 / #DDB060 / #DE8A7A | Results and validation **only** (all ≥ 4.9:1) |
+| Token                                      | Light                       | Dark                          | Design name → use                                                                |
+| ------------------------------------------ | --------------------------- | ----------------------------- | -------------------------------------------------------------------------------- |
+| `ground`                                   | #F5F5F6                     | #121316                       | Ground → page background                                                         |
+| `surface`                                  | #FFFFFF                     | #1B1C20                       | Cards                                                                            |
+| `panel`                                    | #E6E6EA                     | #26272C                       | Panel → task and plan panels, bar tracks                                         |
+| `ink`                                      | #1B1C20                     | #ECECEE                       | Graphite → text (15.6:1)                                                         |
+| `muted`                                    | #5F6067                     | #A1A2AA                       | Grey → secondary text (≥ 5:1)                                                    |
+| `primary` / `primary-ink`                  | #1B1C20 / #FFF              | #ECECEE / #1B1C20             | Graphite → main buttons                                                          |
+| `sidebar`                                  | #1B1C20                     | #0D0E10                       | Side bar                                                                         |
+| `brand` / `brand-ink`                      | #F26F38 / #1B1C20           | #F58A5C / #1B1C20             | Tangerine → active nav, progress, today. Text on it is graphite, **never white** |
+| `topbar`                                   | #F26F38                     | #1B1C20 + tangerine underline | Top bar                                                                          |
+| `highlight`                                | #FFC6A8                     | #5A3426                       | Peach → level chip, highlighted action ("Retest only these")                     |
+| `hint`                                     | #FFE8DB                     | #2E2420                       | Soft peach → hints, wrong-answer explanation panel                               |
+| `link`                                     | #B3440F                     | #FF9D6E                       | Deep orange → links, selected controls                                           |
+| `success` / `success-ink` / `success-soft` | #0B7A55 / #086447 / #D3F0E3 | #4CC79A / same / #173A2E      | Green → correct, cleared, ready                                                  |
+| `wrong` / `wrong-ink`                      | #B25E00 / #9A5000           | #E8A34A                       | Amber → wrong answers. **Never red**                                             |
+| `neutral-bar`                              | #5F6067                     | #8B8C94                       | "Getting there" readiness bars                                                   |
 
 Rules
 
-- **One primary button per view.** Primary = `accent`. Everything else is `secondary` or `ghost`.
-- Status colours are never decorative. Green = correct/passed, red = wrong/failed, amber = needs revision.
-- New colour needed? Propose a token + ADR update. Don't hard-code it.
-- Text contrast ≥ 4.5:1 (AA) in both themes.
+- **One graphite primary button per card**; secondary = `outline`; emphasis-but-not-main = `highlight` (peach).
+- Status colours carry meaning only, always with text: green = correct/cleared, amber = wrong, tangerine = in progress / needs work.
+- Readiness bars: ≥ 60% green, 45–59% grey, < 45% tangerine (`readinessTone`).
+- Text on a tint uses the `-ink` variant (`success-ink`, `wrong-ink`) to stay ≥ 4.5:1.
+- New colour? Propose a token and update ADR-0010.
 
 ## Typography
 
-Three families, chosen for comfort over long reading sessions:
+| Role                          | Font                      | Size                     | Weight  |
+| ----------------------------- | ------------------------- | ------------------------ | ------- |
+| Page title                    | Outfit                    | 36 → 44 px               | 600     |
+| Card title                    | Outfit                    | 24–28 px                 | 600     |
+| List item / task title        | Outfit or Figtree         | 18–20 px                 | 600     |
+| Body                          | Figtree                   | 17 px, line-height 1.6   | 400     |
+| Reading (notes, explanations) | Figtree, `.prose-reading` | 18 px, 1.75, ≤ 68ch      | 400     |
+| Meta, chips                   | Figtree                   | 14 px, never below 12 px | 500–600 |
+| Code                          | JetBrains Mono            | 15 px, on graphite block | 400     |
 
-- **Atkinson Hyperlegible Next** (`font-sans`): UI and body. Made for legibility, with distinct I/l/1 and O/0 (good for technical text) and open shapes that stay clear at small sizes.
-- **Literata** (`font-display`, `font-reading`): headings and long-form reading. Designed for hours of on-screen reading.
-- **JetBrains Mono** (`font-mono`): code, tall x-height, unambiguous glyphs.
+## Layout
 
-Atkinson draws zero with a slash (0 vs O never ambiguous). Intentional: Lakshaved is full of versions, ports, complexities and numbers.
+- Shell: sidebar 240 px (≥ `lg`), drawer below `lg`; sticky top bar 72 px; content max 1440 px, padding `px-4 md:px-6`.
+- Cards: `rounded-card` (20 px), `p-6 md:p-7`, white on ground; panels use `tone="panel"`.
+- Grid gaps `gap-6`; lists inside cards use hairline dividers (`divide-border`).
+- Controls 44–48 px tall (`h-11`/`h-12`), radius 12 px.
+- Check every screen at 390 px, 1440 px and ≥ 1920 px, in light and dark.
 
-| Role                                 | Font                          | Size (mobile → desktop)              | Weight  |
-| ------------------------------------ | ----------------------------- | ------------------------------------ | ------- |
-| Page title                           | Literata                      | 36 → 48 px (`text-4xl md:text-5xl`)  | 600     |
-| Section heading                      | Literata                      | 24 px (`text-2xl`)                   | 600     |
-| Card title                           | Atkinson                      | 18 px (`text-lg`)                    | 600     |
-| Body (default)                       | Atkinson                      | 17 px, line-height 1.65              | 400     |
-| Reading (notes, explanations, plans) | Literata via `.prose-reading` | 18 px, line-height 1.75, ≤ 68ch      | 400     |
-| Small / meta                         | Atkinson                      | 14 px (`text-sm`), never below 12 px | 400–500 |
-| Code                                 | JetBrains Mono                | 15 px                                | 400     |
+## Components (`src/components/ui`)
 
-Never use light (< 400) weights for body text; never justify text.
+| Component                                                                                     | Variants                                                      |
+| --------------------------------------------------------------------------------------------- | ------------------------------------------------------------- |
+| `Button` / `buttonClass`                                                                      | `primary` (graphite), `outline`, `highlight` (peach), `ghost` |
+| `Card`, `CardTitle`                                                                           | `tone`: `surface`, `panel`                                    |
+| `Chip`                                                                                        | `cleared`, `active`, `idle`, `level`                          |
+| `Progress`                                                                                    | `tone`: `brand`, `success`, `neutral`, `link`                 |
+| Layout: `AppShell`, `TopBar`, `SidebarNav`, `MobileNav`, `Logo`, `PageHeader`, `PlannedPage`. |
 
-## Spacing & layout
+## Charts
 
-- 4 px base. Use Tailwind steps: 2, 3, 4, 5, 6, 8, 10, 12, 14.
-- Page: `max-w-6xl`, padding `px-5 md:px-8`, vertical `py-10 md:py-14`.
-- Section gap `space-y-12`/`14`; card grid `gap-5`; card padding `p-6 md:p-8`.
-- Breakpoints: phone < 640, tablet `sm`/`md`, laptop `lg`, monitor `xl` (3-column grids).
-- Radius: cards `rounded-card` (16 px), controls `rounded-control` (12 px), pills `rounded-full`.
-- Shadows: none by default; borders + surface contrast carry depth.
+Follow the dataviz rules: single series has no legend, today in `brand`, others `panel`; hover tooltip per bar; an sr-only table; no dual axes.
 
-## Components
+## Motion and accessibility
 
-Build from `src/components/ui/*`. Existing: `Button` (primary, secondary, ghost), `Card`, `CardTitle`, `Progress`.
-Need a variant? Add it to the primitive and to this table — don't restyle at the call site.
-
-## Motion
-
-150–200 ms ease-out on colour/opacity/width only. Respect `prefers-reduced-motion`.
-
-## Accessibility
-
-Semantic HTML first, visible focus ring (`ring` token), labels on every control, progress bars with `aria-valuenow`, touch targets ≥ 44 px (`h-11`).
+≤ 200 ms colour/opacity transitions; honour `prefers-reduced-motion`. Semantic HTML, visible focus ring (`ring`), labels on all controls, `aria-current` on nav, state in text (not colour alone).

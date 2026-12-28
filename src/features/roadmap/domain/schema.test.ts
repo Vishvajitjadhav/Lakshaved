@@ -6,6 +6,8 @@ import { roadmapSchema } from "./schema";
 import { roadmapStats } from "./stats";
 
 const dir = path.join(process.cwd(), "content", "roadmaps");
+const load = (file: string) =>
+  roadmapSchema.parse(parse(readFileSync(path.join(dir, file), "utf8")));
 
 describe("roadmap content", () => {
   for (const file of readdirSync(dir).filter((f) => f.endsWith(".yaml"))) {
@@ -14,31 +16,30 @@ describe("roadmap content", () => {
       expect(result.error?.issues ?? []).toEqual([]);
     });
   }
+});
 
+describe("roadmapSchema rules", () => {
   it("rejects duplicate skill ids", () => {
-    const level = { tests: 1, topics: ["x1"] };
-    const skill = {
-      id: "a",
-      title: "A1",
-      why: "because",
-      levels: { emerging: level, proficient: level, advanced: level },
-    };
-    const bad = {
-      id: "r",
-      title: "R",
-      goal: "g",
-      audience: "a",
-      passMarks: { emerging: 70, proficient: 75, advanced: 80 },
-      testMinutes: { min: 20, max: 30 },
-      groups: [{ id: "g", title: "G", skills: [skill, skill] }],
-    };
-    expect(roadmapSchema.safeParse(bad).success).toBe(false);
+    const r = load("ai-engineer.yaml");
+    r.groups[0]!.skills.push(r.groups[0]!.skills[0]!);
+    expect(roadmapSchema.safeParse(r).success).toBe(false);
+  });
+
+  it("rejects topics split by an unquoted comma", () => {
+    const r = load("ai-engineer.yaml");
+    r.groups[0]!.skills[0]!.levels.beginner.topics = ["graphs (BFS", "DFS)"];
+    expect(roadmapSchema.safeParse(r).success).toBe(false);
+  });
+
+  it("rejects a stage with fewer papers than needed to clear it", () => {
+    const r = load("ai-engineer.yaml");
+    r.groups[0]!.skills[0]!.levels.beginner.papers = 1;
+    expect(roadmapSchema.safeParse(r).success).toBe(false);
   });
 });
 
 describe("roadmapStats", () => {
-  it("counts the AI Engineer roadmap", () => {
-    const r = roadmapSchema.parse(parse(readFileSync(path.join(dir, "ai-engineer.yaml"), "utf8")));
-    expect(roadmapStats(r)).toMatchObject({ groups: 3, skills: 15 });
+  it("counts the AI engineer roadmap", () => {
+    expect(roadmapStats(load("ai-engineer.yaml"))).toMatchObject({ groups: 4, skills: 15 });
   });
 });

@@ -1,6 +1,6 @@
 # ADR-0004: Design system and theming
 
-- Status: Accepted
+- Status: Superseded by ADR-0010
 - Date: 2026-12-28
 
 ## Context

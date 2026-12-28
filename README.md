@@ -1,7 +1,7 @@
-# Lakshaved
+# Lakshved
 
 Structured, test-driven upskilling for engineers. First roadmap: **AI Engineer (12 → 15 LPA, built to the 20 LPA bar)**.
-Daily 20–30 minute MCQ tests, weak-topic feedback with references, notes, revision and AI interview prep.
+Brand and screens: [docs/design/Lakshved-UI.pdf](docs/design/Lakshved-UI.pdf). Daily 20–30 minute MCQ tests, weak-topic feedback with references, notes, revision and AI interview prep.
 
 - Vision → [docs/product/vision.md](docs/product/vision.md)
 - Decisions → [docs/adr/](docs/adr/README.md)

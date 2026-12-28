@@ -1,62 +1,91 @@
-/* Design tokens — source of truth is docs/design/design-system.md (ADR-0004).
-   Use the semantic names (bg-surface, text-muted…), never raw hex in components. */
+/* Design tokens — source of truth: docs/design/design-system.md (ADR-0010).
+   Founder palette "H3 Bold". Use semantic names (bg-surface, text-muted…); never raw hex in components. */
 @import "tailwindcss";
 
 @custom-variant dark (&:where(.dark, .dark *));
 
 :root {
-  --bg: #f5f1e8; /* cream canvas */
-  --surface: #fbf8f1;
-  --surface-2: #eee8db;
-  --ink: #2a2620;
-  --muted: #665f53;
-  --border: #e3dccc;
-  --accent: #2f6b5e; /* deep sage-teal: the one brand colour */
-  --accent-ink: #fbf8f1;
-  --accent-soft: #dceae3;
-  --success: #3a7444;
-  --warning: #946215;
-  --danger: #a8463a;
-  --ring: #2f6b5e;
+  --ground: #f5f5f6; /* page background */
+  --surface: #ffffff; /* cards */
+  --panel: #e6e6ea; /* task and plan panels, tracks */
+  --ink: #1b1c20; /* graphite: text */
+  --muted: #5f6067; /* grey: secondary text */
+  --border: #e3e3e8;
+  --primary: #1b1c20; /* graphite: main buttons */
+  --primary-ink: #ffffff;
+  --sidebar: #1b1c20;
+  --sidebar-ink: #ffffff;
+  --brand: #f26f38; /* tangerine: top bar, active tab, progress */
+  --brand-ink: #1b1c20; /* text on tangerine — never white (3:1) */
+  --topbar: #f26f38;
+  --highlight: #ffc6a8; /* peach: level chip, highlighted action */
+  --hint: #ffe8db; /* soft peach: hints, wrong-answer panel */
+  --link: #b3440f; /* deep orange: links, selected controls */
+  --success: #0b7a55; /* green: correct, cleared, ready (fills) */
+  --success-ink: #086447; /* green text on tints */
+  --success-soft: #d3f0e3;
+  --wrong: #b25e00; /* amber: wrong answers — never red (fills, borders) */
+  --wrong-ink: #9a5000; /* amber text on tints (≥5:1) */
+  --neutral-bar: #5f6067;
+  --ring: #b3440f;
 }
 
 .dark {
-  --bg: #16140f;
-  --surface: #1e1b16;
-  --surface-2: #28241d;
-  --ink: #e4ddd0;
-  --muted: #a0988a;
-  --border: #353026;
-  --accent: #7dbba9;
-  --accent-ink: #16140f;
-  --accent-soft: #233631;
-  --success: #7cbf86;
-  --warning: #ddb060;
-  --danger: #de8a7a;
-  --ring: #7dbba9;
+  --ground: #121316;
+  --surface: #1b1c20;
+  --panel: #26272c;
+  --ink: #ececee;
+  --muted: #a1a2aa;
+  --border: #2e2f35;
+  --primary: #ececee;
+  --primary-ink: #1b1c20;
+  --sidebar: #0d0e10;
+  --sidebar-ink: #ececee;
+  --brand: #f58a5c;
+  --brand-ink: #1b1c20;
+  --topbar: #1b1c20; /* no full-width orange band in dark: tangerine underline instead */
+  --highlight: #5a3426;
+  --hint: #2e2420;
+  --link: #ff9d6e;
+  --success: #4cc79a;
+  --success-ink: #4cc79a;
+  --success-soft: #173a2e;
+  --wrong: #e8a34a;
+  --wrong-ink: #e8a34a;
+  --neutral-bar: #8b8c94;
+  --ring: #ff9d6e;
 }
 
 @theme inline {
-  --color-bg: var(--bg);
+  --color-ground: var(--ground);
   --color-surface: var(--surface);
-  --color-surface-2: var(--surface-2);
+  --color-panel: var(--panel);
   --color-ink: var(--ink);
   --color-muted: var(--muted);
   --color-border: var(--border);
-  --color-accent: var(--accent);
-  --color-accent-ink: var(--accent-ink);
-  --color-accent-soft: var(--accent-soft);
+  --color-primary: var(--primary);
+  --color-primary-ink: var(--primary-ink);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-ink: var(--sidebar-ink);
+  --color-brand: var(--brand);
+  --color-brand-ink: var(--brand-ink);
+  --color-topbar: var(--topbar);
+  --color-highlight: var(--highlight);
+  --color-hint: var(--hint);
+  --color-link: var(--link);
   --color-success: var(--success);
-  --color-warning: var(--warning);
-  --color-danger: var(--danger);
+  --color-success-ink: var(--success-ink);
+  --color-success-soft: var(--success-soft);
+  --color-wrong: var(--wrong);
+  --color-wrong-ink: var(--wrong-ink);
+  --color-neutral-bar: var(--neutral-bar);
   --color-ring: var(--ring);
 
-  --font-sans: var(--font-atkinson);
-  --font-display: var(--font-literata);
-  --font-reading: var(--font-literata);
+  --font-sans: var(--font-figtree);
+  --font-display: var(--font-outfit);
   --font-mono: var(--font-jetbrains);
 
-  --radius-card: 1rem;
+  --radius-card: 1.25rem;
   --radius-control: 0.75rem;
 }
 
@@ -68,16 +97,21 @@ html.dark {
 }
 
 body {
-  background: var(--bg);
+  background: var(--ground);
   color: var(--ink);
-  font-size: 1.0625rem; /* 17px base: comfortable for long sessions */
-  line-height: 1.65;
-  text-rendering: optimizeLegibility;
+  font-size: 1.0625rem; /* 17px: comfortable for long sessions */
+  line-height: 1.6;
 }
 
-/* Long-form reading: notes, explanations, prep plans (design-system.md → Reading). */
+h1,
+h2,
+h3 {
+  font-family: var(--font-display);
+  letter-spacing: -0.01em;
+}
+
+/* Long-form reading: notes, explanations, plans. */
 .prose-reading {
-  font-family: var(--font-reading);
   font-size: 1.125rem;
   line-height: 1.75;
   max-width: 68ch;
@@ -86,14 +120,14 @@ body {
   margin-top: 1em;
 }
 
+:focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: 2px;
+}
+
 @media (prefers-reduced-motion: reduce) {
   * {
     transition: none !important;
     animation: none !important;
   }
-}
-
-:focus-visible {
-  outline: 2px solid var(--ring);
-  outline-offset: 2px;
 }

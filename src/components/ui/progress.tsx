@@ -1,9 +1,18 @@
 import { cn } from "@/lib/cn";
 
-type ProgressProps = { value: number; label: string; className?: string };
+export type ProgressTone = "brand" | "success" | "neutral" | "link";
+
+const tones: Record<ProgressTone, string> = {
+  brand: "bg-brand",
+  success: "bg-success",
+  neutral: "bg-neutral-bar",
+  link: "bg-link",
+};
+
+type ProgressProps = { value: number; label: string; tone?: ProgressTone; className?: string };
 
 /** Accessible progress bar. `value` is 0–100 and is clamped. */
-export function Progress({ value, label, className }: ProgressProps) {
+export function Progress({ value, label, tone = "brand", className }: ProgressProps) {
   const pct = Math.min(100, Math.max(0, Math.round(value)));
   return (
     <div
@@ -12,9 +21,12 @@ export function Progress({ value, label, className }: ProgressProps) {
       aria-valuemin={0}
       aria-valuemax={100}
       aria-valuenow={pct}
-      className={cn("bg-surface-2 h-2 w-full overflow-hidden rounded-full", className)}
+      className={cn("bg-panel h-2.5 w-full overflow-hidden rounded-full", className)}
     >
-      <div className="bg-accent h-full rounded-full transition-all" style={{ width: `${pct}%` }} />
+      <div
+        className={cn("h-full rounded-full transition-all", tones[tone])}
+        style={{ width: `${pct}%` }}
+      />
     </div>
   );
 }

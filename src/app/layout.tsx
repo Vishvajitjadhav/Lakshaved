@@ -1,16 +1,16 @@
 import type { Metadata } from "next";
-import { Atkinson_Hyperlegible_Next, JetBrains_Mono, Literata } from "next/font/google";
+import { Figtree, JetBrains_Mono, Outfit } from "next/font/google";
 import { AppShell } from "@/components/layout/app-shell";
 import { themeScript } from "@/components/layout/theme-toggle";
 import "./globals.css";
 
-// Fonts chosen for long reading sessions — see docs/design/design-system.md (ADR-0004).
-const atkinson = Atkinson_Hyperlegible_Next({ variable: "--font-atkinson", subsets: ["latin"] });
-const literata = Literata({ variable: "--font-literata", subsets: ["latin"] });
+// Fonts from the founder's design (ADR-0010): Outfit headings, Figtree text, JetBrains Mono code.
+const outfit = Outfit({ variable: "--font-outfit", subsets: ["latin"] });
+const figtree = Figtree({ variable: "--font-figtree", subsets: ["latin"] });
 const jetbrains = JetBrains_Mono({ variable: "--font-jetbrains", subsets: ["latin"] });
 
 export const metadata: Metadata = {
-  title: "Lakshaved",
+  title: "Lakshved",
   description: "Structured, test-driven upskilling for engineers.",
 };
 
@@ -19,7 +19,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     <html
       lang="en"
       suppressHydrationWarning
-      className={`${atkinson.variable} ${literata.variable} ${jetbrains.variable} h-full antialiased`}
+      className={`${outfit.variable} ${figtree.variable} ${jetbrains.variable} h-full antialiased`}
     >
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />

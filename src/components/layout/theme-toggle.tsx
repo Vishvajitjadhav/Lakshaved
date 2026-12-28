@@ -1,18 +1,23 @@
 "use client";
 
-import { Button } from "@/components/ui/button";
+import { Moon, Sun } from "lucide-react";
 
-/** Flips the `dark` class on <html> and remembers the choice. Initial theme is set by ThemeScript. */
+/** Flips the `dark` class on <html> and remembers the choice. Initial theme is set by themeScript. */
 export function ThemeToggle() {
   function toggle() {
     const dark = document.documentElement.classList.toggle("dark");
     localStorage.setItem("theme", dark ? "dark" : "light");
   }
   return (
-    <Button variant="ghost" onClick={toggle} aria-label="Toggle dark mode">
-      <span className="dark:hidden">Dark</span>
-      <span className="hidden dark:inline">Light</span>
-    </Button>
+    <button
+      type="button"
+      onClick={toggle}
+      aria-label="Toggle dark mode"
+      className="rounded-control text-brand-ink dark:text-ink grid size-11 place-items-center hover:bg-black/10 dark:hover:bg-white/10"
+    >
+      <Moon className="size-5 dark:hidden" aria-hidden />
+      <Sun className="hidden size-5 dark:block" aria-hidden />
+    </button>
   );
 }
 

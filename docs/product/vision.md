@@ -20,12 +20,12 @@ Upskilling is scattered: roadmaps in one place, notes in another, no signal for 
 - **Close the loop.** Every result names weak topics, gives a short explanation and a trusted link, and offers a retake.
 - **Aim above the target.** Content is set to the 20 LPA bar so 12–15 LPA feels comfortable.
 - **One place.** Roadmap, tests, notes, revision and interview prep live together.
-- **Calm, spacious UI.** Cream and charcoal, generous whitespace, no noise.
+- **Bold, calm UI.** Graphite and tangerine, lots of white space, easy on the eyes for long sessions.
 
 ## Success (first 3 months)
 
 - All three users take ≥ 4 tests a week.
-- Each user clears Emerging in every AI-core skill.
+- Each user clears Beginner in every AI engineering subject.
 - At least one interview prepared with the Interview Prep planner.
 
 ## Non-goals (for now)

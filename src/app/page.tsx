@@ -1,42 +1,62 @@
-import { TodayDate } from "@/components/layout/today-date";
-import { Card, CardTitle } from "@/components/ui/card";
+import { Chip } from "@/components/ui/chip";
 import { Progress } from "@/components/ui/progress";
-import { roadmapStats, SkillGrid } from "@/features/roadmap";
+import { Card } from "@/components/ui/card";
+import {
+  DailyAnalysis,
+  FixTheseNext,
+  Greeting,
+  ReadinessGrid,
+  ThreeThings,
+} from "@/features/dashboard";
+import { getDashboard } from "@/features/dashboard/server";
 import { loadRoadmap } from "@/features/roadmap/server";
 
-/** "Today" dashboard (US-01). Static data until auth + attempts land (Batches 2–3). */
-export default async function TodayPage() {
-  const roadmap = await loadRoadmap("ai-engineer");
-  const stats = roadmapStats(roadmap);
+/** Dashboard (US-01). Renders demo data until Batches 3–4 connect real progress. */
+export default async function DashboardPage() {
+  const [d, roadmap] = await Promise.all([getDashboard(), loadRoadmap("ai-engineer")]);
+  const coveredPct = (d.target.topicsCovered / d.target.topicsTotal) * 100;
 
   return (
-    <div className="space-y-14">
-      <header className="space-y-3">
-        <TodayDate />
-        <h1 className="font-display text-4xl font-semibold tracking-tight md:text-5xl">
-          One focused test a day.
-        </h1>
-        <p className="text-muted max-w-2xl text-lg leading-relaxed">{roadmap.goal}</p>
-      </header>
-
-      <div className="grid gap-5 md:grid-cols-3">
-        <Card className="space-y-4 md:col-span-2">
-          <CardTitle>Today&apos;s goal</CardTitle>
-          <p className="text-muted">
-            Take one {roadmap.testMinutes.min}–{roadmap.testMinutes.max} minute test, review weak
-            topics, then retake to clear the level.
+    <div className="space-y-6">
+      <div className="flex flex-wrap items-end justify-between gap-6 pb-2">
+        <div className="space-y-1.5">
+          <div className="flex items-center gap-3">
+            <Greeting firstName={d.firstName} />
+            {d.isDemo && <Chip tone="idle">Demo data</Chip>}
+          </div>
+          <p className="text-muted text-lg">
+            {d.target.name} is {d.target.daysLeft} days away. You are on track, with{" "}
+            {d.target.spareDays} days to spare.
           </p>
-          <Progress value={0} label="Today's goal" />
-        </Card>
-        <Card className="space-y-2">
-          <CardTitle>{roadmap.title} roadmap</CardTitle>
-          <p className="text-muted text-sm">
-            {stats.skills} skills · {stats.tests} tests · 3 levels
-          </p>
-        </Card>
+        </div>
+        <div className="w-full max-w-sm space-y-2">
+          <div className="flex justify-between font-semibold">
+            <span>Target covered</span>
+            <span>
+              {d.target.topicsCovered} of {d.target.topicsTotal} topics
+            </span>
+          </div>
+          <Progress value={coveredPct} label="Target covered" />
+        </div>
       </div>
 
-      <SkillGrid roadmap={roadmap} />
+      <ThreeThings tasks={d.today} />
+
+      <div className="grid gap-6 xl:grid-cols-[1fr_20rem]">
+        <DailyAnalysis
+          week={d.week}
+          goal={d.dailyGoalMinutes}
+          problemsRevised={d.problemsRevisedToday}
+        />
+        <FixTheseNext topics={d.weakTopics} />
+      </div>
+
+      <ReadinessGrid items={d.readiness} passMark={roadmap.passMark} />
+
+      <Card className="flex flex-wrap items-center gap-x-6 gap-y-2 md:px-7">
+        <h2 className="text-xl font-semibold">AI news</h2>
+        <p className="text-muted">Your news feed arrives in a later batch.</p>
+      </Card>
     </div>
   );
 }
