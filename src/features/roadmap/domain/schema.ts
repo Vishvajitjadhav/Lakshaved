@@ -1,13 +1,13 @@
 import { z } from "zod";
 
-/** Stages of a subject, in order (design: Beginner → Middle → Advanced). */
-export const LEVELS = ["beginner", "middle", "advanced"] as const;
+/** Levels of a subject, in order (founder decision, ADR-0015): Emerging → Proficient → Advanced. */
+export const LEVELS = ["emerging", "proficient", "advanced"] as const;
 export const levelSchema = z.enum(LEVELS);
 export type Level = z.infer<typeof levelSchema>;
 
 export const LEVEL_LABEL: Record<Level, string> = {
-  beginner: "Beginner",
-  middle: "Middle",
+  emerging: "Emerging",
+  proficient: "Proficient",
   advanced: "Advanced",
 };
 
@@ -33,8 +33,8 @@ const skillSchema = z.object({
   title: z.string().min(2),
   why: z.string().min(5),
   levels: z.object({
-    beginner: levelSpecSchema,
-    middle: levelSpecSchema,
+    emerging: levelSpecSchema,
+    proficient: levelSpecSchema,
     advanced: levelSpecSchema,
   }),
 });

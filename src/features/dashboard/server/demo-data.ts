@@ -19,7 +19,7 @@ export const demoDashboard: DashboardData = {
       id: "t1",
       kind: "test",
       minutes: 20,
-      title: "Python, beginner, paper 2",
+      title: "Python · Emerging · paper 2",
       detail: "15 new questions on mutability, functions and exceptions.",
       action: { label: "Start test", href: "/tests" },
       done: false,

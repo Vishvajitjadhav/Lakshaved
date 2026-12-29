@@ -1,13 +1,13 @@
 # Lakshved — Claude guide
 
-Test-driven upskilling for engineers: targets → subjects → stages (Beginner, Middle, Advanced) → short MCQ papers (clear a stage at 80% on 2 papers) → weak topics + links → retake. Plus DSA revision, notes (Ask my notes), My plan and AI interview prep.
+Test-driven upskilling for engineers: targets → subjects → stages (Emerging, Proficient, Advanced) → short MCQ papers (clear a stage at 80% on 2 papers) → weak topics + links → retake. Plus DSA revision, notes (Ask my notes), My plan and AI interview prep.
 Vision: `docs/product/vision.md`. Docs index: `docs/README.md`.
 
 ## Before any work, read
 
-1. `docs/plans/000-master-plan.md`: which batch we're in. Resume from the batch plan file.
+1. `docs/plans/NEXT.md` (handoff) and `docs/plans/000-master-plan.md`: which batch we're in. Resume from the batch plan file.
 2. ADRs relevant to the change (`docs/adr/README.md`). **ADRs are rules**; precedence ADR > design system > architecture > plan.
-3. UI work: `docs/design/design-system.md` + the screens in `docs/design/Lakshved-UI.pdf` (ADR-0010). Data/structure work: `docs/architecture/overview.md`.
+3. UI work: `docs/design/decisions.md` (chosen look) + `docs/design/design-system.md`. Tests/content: `docs/product/assessment-design.md`. Data/structure work: `docs/architecture/overview.md`.
 
 ## Behave like a product engineer, not a yes-machine
 

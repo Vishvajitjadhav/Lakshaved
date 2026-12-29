@@ -8,7 +8,7 @@ import { auth } from "@/features/auth/server/auth";
 import { requirePermission } from "@/features/auth/server/session";
 import { db } from "@/lib/db";
 import { fileStore } from "@/lib/storage";
-import { AVATAR, avatarProblem, profileSchema } from "../domain/profile";
+import { AVATAR, avatarProblem, cropSchema, profileSchema, safeCrop } from "../domain/profile";
 
 export type ActionState = { ok: boolean; message: string; fieldErrors?: Record<string, string[]> };
 
@@ -28,7 +28,10 @@ export async function updateProfile(_prev: ActionState, form: FormData): Promise
   return { ok: true, message: "Profile saved." };
 }
 
-/** Resizes the uploaded photo to a 256×256 WebP and stores it. Replaces the previous upload. */
+/**
+ * Crops (square, from the browser's crop box), resizes to 256×256 WebP and stores the photo.
+ * The crop is re-checked here; without one, a centred square is used. Replaces the previous upload.
+ */
 export async function uploadAvatar(_prev: ActionState, form: FormData): Promise<ActionState> {
   const user = await requirePermission("profile:editOwn");
   const file = form.get("avatar");
@@ -38,8 +41,21 @@ export async function uploadAvatar(_prev: ActionState, form: FormData): Promise<
 
   let webp: Buffer;
   try {
-    webp = await sharp(Buffer.from(await file.arrayBuffer()))
-      .rotate() // respect phone camera orientation
+    // Straighten phone photos first, so crop coordinates match what the person saw.
+    const upright = await sharp(Buffer.from(await file.arrayBuffer()))
+      .rotate()
+      .toBuffer({ resolveWithObject: true });
+    const crop = cropSchema.safeParse({
+      x: form.get("cropX"),
+      y: form.get("cropY"),
+      width: form.get("cropWidth"),
+      height: form.get("cropHeight"),
+    });
+    const region = crop.success
+      ? safeCrop(crop.data, upright.info.width, upright.info.height)
+      : null;
+    const image = sharp(upright.data);
+    webp = await (region ? image.extract(region) : image)
       .resize(AVATAR.size, AVATAR.size, { fit: "cover" })
       .webp({ quality: 82 })
       .toBuffer();

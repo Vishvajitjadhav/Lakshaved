@@ -65,13 +65,13 @@ describe("roadmapSchema rules", () => {
 
   it("rejects topics split by an unquoted comma", () => {
     const r = load("ai-engineer.yaml");
-    r.groups[0]!.skills[0]!.levels.beginner.topics = ["graphs (BFS", "DFS)"];
+    r.groups[0]!.skills[0]!.levels.emerging.topics = ["graphs (BFS", "DFS)"];
     expect(roadmapSchema.safeParse(r).success).toBe(false);
   });
 
   it("rejects a stage with fewer papers than needed to clear it", () => {
     const r = load("ai-engineer.yaml");
-    r.groups[0]!.skills[0]!.levels.beginner.papers = 1;
+    r.groups[0]!.skills[0]!.levels.emerging.papers = 1;
     expect(roadmapSchema.safeParse(r).success).toBe(false);
   });
 });

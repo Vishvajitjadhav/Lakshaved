@@ -29,3 +29,27 @@ export function avatarProblem(file: { size: number; type: string }): string | nu
   if (file.size > AVATAR.maxBytes) return "Image must be 5 MB or smaller.";
   return null;
 }
+
+/** Square crop area chosen in the browser, in pixels of the (orientation-corrected) original image. */
+export const cropSchema = z.object({
+  x: z.coerce.number().finite(),
+  y: z.coerce.number().finite(),
+  width: z.coerce.number().finite().positive(),
+  height: z.coerce.number().finite().positive(),
+});
+export type Crop = z.infer<typeof cropSchema>;
+
+/**
+ * Makes a crop safe to apply: whole pixels, square, inside the image, at least 32 px.
+ * Returns null when nothing usable is left (the server then uses a centred square).
+ */
+export function safeCrop(crop: Crop, imageWidth: number, imageHeight: number) {
+  const left = Math.max(0, Math.round(crop.x));
+  const top = Math.max(0, Math.round(crop.y));
+  const side = Math.min(
+    Math.round(Math.min(crop.width, crop.height)),
+    imageWidth - left,
+    imageHeight - top,
+  );
+  return side >= 32 ? { left, top, width: side, height: side } : null;
+}

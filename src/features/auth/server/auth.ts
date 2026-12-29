@@ -29,7 +29,8 @@ export const auth = betterAuth({
           const email = normalizeEmail(user.email);
           const invite = await db.invite.findUnique({ where: { email } });
           if (!maySignUp(email, env.ADMIN_EMAILS, invite ? [email] : [])) {
-            throw new APIError("FORBIDDEN", { message: "not_invited" });
+            // `code` makes Better Auth redirect Google sign-ins to /sign-in?error=NOT_INVITED.
+            throw new APIError("FORBIDDEN", { code: "NOT_INVITED", message: "not_invited" });
           }
           return { data: { ...user, email, role: initialRole(email, env.ADMIN_EMAILS) } };
         },

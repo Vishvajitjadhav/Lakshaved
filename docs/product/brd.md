@@ -15,7 +15,7 @@
 - **Target**: a goal with a deadline (e.g. "AI engineer switch", "Infosys SP"). Owns the plan.
 - **Core** (every target, mandatory, ADR-0011): DSA + CS fundamentals (Operating systems, Computer networks, SQL and DBMS, OOPs and SOLID). Product-based companies test these in every role.
 - **Subject**: e.g. Python, RAG. A target adds role-specific groups (AI engineer: Programming language, Building software, AI engineering) on top of the core.
-- **Stage**: Beginner → Middle → Advanced. Cleared at **80% on 2 different papers**.
+- **Stage**: Emerging → Proficient → Advanced. Cleared at **80% on 2 different papers**.
 - **Paper**: a 20–30 minute MCQ test (15–25 questions, shuffled), mostly scenario-based.
 
 ## Functional requirements

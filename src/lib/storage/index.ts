@@ -24,7 +24,7 @@ const localStore: FileStore = {
   async remove(url) {
     if (!url.startsWith("/uploads/")) return;
     const file = path.join(LOCAL_DIR, url.slice("/uploads/".length));
-    if (!file.startsWith(LOCAL_DIR)) return; // never escape the uploads folder
+    if (!file.startsWith(LOCAL_DIR + path.sep)) return; // never escape the uploads folder
     await unlink(file).catch(() => {});
   },
 };

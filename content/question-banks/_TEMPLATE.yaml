@@ -1,0 +1,34 @@
+# Question template (not loaded: files starting with _ are skipped).
+# Path for real questions: content/question-banks/<subject>/<level>/<topic-id>.yaml
+# Rules: docs/product/assessment-design.md §5 and .claude/skills/content-authoring
+# Simple English. One correct option. Explanation ≤ 3 sentences. Indian example when it helps.
+
+- id: os-pro-deadlock-01
+  topic: deadlock
+  kind: scenario # concept | code | scenario | debug | compare | complexity
+  difficulty: 2 # 1 easy · 2 medium · 3 hard (within the level)
+  prompt: |
+    During Tatkal booking, thread A locks seat 21 and then waits for the payment lock.
+    Thread B locks the payment lock and then waits for seat 21. Both wait forever.
+    What is the simplest fix?
+  options:
+    - { id: a, text: "Give thread A a higher priority" }
+    - {
+        id: b,
+        text: "Make every thread take the seat lock first, then the payment lock",
+        correct: true,
+      }
+    - { id: c, text: "Add more CPU cores" }
+    - { id: d, text: "Increase the timeout" }
+  explanation: >
+    A deadlock needs a circular wait. If every thread takes locks in the same fixed order,
+    the circle can never form.
+  example: >
+    Like two people at a narrow railway footbridge: if everyone agrees to go up the left stairs
+    first, nobody blocks each other.
+  references:
+    - {
+        title: "GeeksforGeeks: Deadlock prevention",
+        url: "https://www.geeksforgeeks.org/deadlock-prevention/",
+      }
+  tags: [product, fintech]

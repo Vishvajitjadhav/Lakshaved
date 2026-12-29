@@ -17,7 +17,7 @@ groups:
         title: Python
         why: The language of every AI codebase and most AI interviews.
         levels:
-          beginner:
+          emerging:
             papers: 2
             topics:
               [
@@ -27,7 +27,7 @@ groups:
                 exceptions,
                 modules and venv,
               ]
-          middle:
+          proficient:
             papers: 2
             topics:
               [
@@ -54,7 +54,7 @@ groups:
         title: "Backend & APIs"
         why: AI features ship behind APIs; interviews probe REST and HTTP fundamentals.
         levels:
-          beginner:
+          emerging:
             papers: 2
             topics:
               [
@@ -63,7 +63,7 @@ groups:
                 JSON and validation,
                 FastAPI routes and models,
               ]
-          middle:
+          proficient:
             papers: 2
             topics:
               [
@@ -80,10 +80,10 @@ groups:
         title: "System design (LLD, HLD)"
         why: Scalable-product fundamentals behind every AI system.
         levels:
-          beginner:
+          emerging:
             papers: 2
             topics: [client-server, vertical vs horizontal scaling, caching basics]
-          middle:
+          proficient:
             papers: 2
             topics: [load balancing, databases at scale, message queues, rate limiters]
           advanced:
@@ -98,10 +98,10 @@ groups:
         title: DevOps and cloud
         why: Shipping is the job; Docker and CI are expected at this level.
         levels:
-          beginner:
+          emerging:
             papers: 2
             topics: [Docker images and containers, environment config, git workflow]
-          middle:
+          proficient:
             papers: 2
             topics: [docker compose, CI/CD pipelines, cloud deploy basics, logging and monitoring]
           advanced:
@@ -115,7 +115,7 @@ groups:
         title: LLM Fundamentals
         why: You must explain how models behave to build reliable products on them.
         levels:
-          beginner:
+          emerging:
             papers: 2
             topics:
               [
@@ -124,7 +124,7 @@ groups:
                 temperature and sampling,
                 embeddings intuition,
               ]
-          middle:
+          proficient:
             papers: 2
             topics:
               [
@@ -146,11 +146,11 @@ groups:
         title: RAG and embeddings
         why: The most common production AI pattern; expect deep questions.
         levels:
-          beginner:
+          emerging:
             papers: 2
             topics:
               [RAG pipeline end to end, chunking, embeddings and vector stores, similarity search]
-          middle:
+          proficient:
             papers: 2
             topics:
               [
@@ -173,10 +173,10 @@ groups:
         title: LLM apps and agents
         why: Agents are where AI engineering roles are heading.
         levels:
-          beginner:
+          emerging:
             papers: 2
             topics: [agent loop, tools and function calling, memory types]
-          middle:
+          proficient:
             papers: 2
             topics:
               [
@@ -192,10 +192,10 @@ groups:
         title: Evals
         why: Separates demos from products; a strong senior signal in interviews.
         levels:
-          beginner:
+          emerging:
             papers: 2
             topics: [why evals, golden datasets, exact-match vs semantic metrics]
-          middle:
+          proficient:
             papers: 2
             topics: [LLM-as-judge, regression suites in CI, "RAG metrics: faithfulness, recall"]
           advanced:
@@ -205,10 +205,10 @@ groups:
         title: AI System Design
         why: Senior-bar rounds ask you to design a full AI product.
         levels:
-          beginner:
+          emerging:
             papers: 2
             topics: [components of an LLM app, latency budgets, caching responses]
-          middle:
+          proficient:
             papers: 2
             topics:
               [designing a RAG chatbot, designing an agent platform, observability and tracing]
@@ -219,10 +219,10 @@ groups:
         title: AI Security
         why: Prompt injection and data leaks are now standard interview topics.
         levels:
-          beginner:
+          emerging:
             papers: 2
             topics: [prompt injection, data leakage, secrets handling]
-          middle:
+          proficient:
             papers: 2
             topics: [OWASP LLM Top 10, guardrails and output filtering, PII redaction]
           advanced:

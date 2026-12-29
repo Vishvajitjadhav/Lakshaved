@@ -29,3 +29,18 @@ describe("can", () => {
     expect(can("admin", "profile:editOwn")).toBe(true);
   });
 });
+
+import { safeNextPath } from "./access";
+
+describe("safeNextPath", () => {
+  it.each([
+    ["/profile", "/profile"],
+    ["/tests/python?x=1", "/tests/python?x=1"],
+    ["//evil.example", "/"],
+    ["/\\evil.example", "/"],
+    ["https://evil.example", "/"],
+    ["", "/"],
+    [undefined, "/"],
+    [["/a"], "/"],
+  ])("%o → %s", (input, expected) => expect(safeNextPath(input)).toBe(expected));
+});

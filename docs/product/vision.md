@@ -25,7 +25,7 @@ Upskilling is scattered: roadmaps in one place, notes in another, no signal for 
 ## Success (first 3 months)
 
 - All three users take ≥ 4 tests a week.
-- Each user clears Beginner in every AI engineering subject.
+- Each user clears Emerging in every AI engineering subject.
 - At least one interview prepared with the Interview Prep planner.
 
 ## Non-goals (for now)
