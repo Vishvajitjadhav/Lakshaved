@@ -7,6 +7,7 @@ Daily 20–30 minute MCQ papers, weak-topic feedback with references, DSA revisi
 - Decisions → [docs/adr/](docs/adr/README.md)
 - Plan & status → [docs/plans/000-master-plan.md](docs/plans/000-master-plan.md)
 - Brand & screens → [docs/design/Lakshved-UI.pdf](docs/design/Lakshved-UI.pdf)
+- Deploy (Vercel + Neon + Google) → [docs/guides/deploy.md](docs/guides/deploy.md)
 
 ## Setup on a new machine
 
