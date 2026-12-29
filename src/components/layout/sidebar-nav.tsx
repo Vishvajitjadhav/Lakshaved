@@ -5,20 +5,27 @@ import { usePathname } from "next/navigation";
 import { cn } from "@/lib/cn";
 import { isActive, visibleNavItems } from "./nav-items";
 
+type NavProps = { onNavigate?: () => void; isAdmin?: boolean };
+
 /** Vertical nav for the sidebar and the mobile drawer. Labels hide when the sidebar is collapsed. */
-export function SidebarNav({
+export function SidebarNav(props: NavProps) {
+  return <NavLinks {...props} pathname={usePathname()} />;
+}
+
+/**
+ * The same links without reading the URL: the prerendered fallback, so dynamic routes
+ * (e.g. /admin/questions/[subject]/[level]) don't need the pathname before streaming.
+ */
+export function NavLinks({
   onNavigate,
   isAdmin = false,
-}: {
-  onNavigate?: () => void;
-  isAdmin?: boolean;
-}) {
-  const pathname = usePathname();
+  pathname,
+}: NavProps & { pathname: string | null }) {
   return (
     <nav aria-label="Main">
       <ul className="space-y-1">
         {visibleNavItems(isAdmin).map(({ href, label, icon: Icon }) => {
-          const active = isActive(href, pathname);
+          const active = pathname !== null && isActive(href, pathname);
           return (
             <li key={href}>
               <Link

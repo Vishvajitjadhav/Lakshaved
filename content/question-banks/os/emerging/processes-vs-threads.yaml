@@ -1,0 +1,207 @@
+- id: os-em-threads-01
+  topic: processes-vs-threads
+  kind: concept
+  difficulty: 1
+  prompt: |
+    What is the difference between a program and a process?
+  options:
+    - {
+        id: a,
+        text: "A program is a file of instructions on disk; a process is that program while it runs, with its own memory and state",
+        correct: true,
+      }
+    - { id: b, text: "A program runs in kernel mode; a process runs in user mode" }
+    - { id: c, text: "They are the same thing with two names" }
+    - { id: d, text: "A process is a program that has been compiled twice" }
+  explanation: >
+    A program is passive: just code stored on disk. When you run it, the OS creates a process with
+    its own memory, registers, open files and state. One program can run as many processes at once.
+  example: >
+    A biryani recipe in a cookbook is the program. A cook actually making it, with a hot pan and
+    half-chopped onions, is the process.
+  references:
+    - {
+        title: "OSTEP: The abstraction of a process",
+        url: "https://pages.cs.wisc.edu/~remzi/OSTEP/cpu-intro.pdf",
+      }
+    - {
+        title: "Wikipedia: Process (computing)",
+        url: "https://en.wikipedia.org/wiki/Process_(computing)",
+      }
+  tags: [service]
+
+- id: os-em-threads-02
+  topic: processes-vs-threads
+  kind: concept
+  difficulty: 1
+  prompt: |
+    Threads of the same process share many things. Which one does each thread get for itself?
+  options:
+    - { id: a, text: "The heap" }
+    - { id: b, text: "Global variables" }
+    - { id: c, text: "Open files" }
+    - { id: d, text: "Its own stack and CPU registers", correct: true }
+  explanation: >
+    Threads share the process's code, heap, global data and open files. Each thread needs its own
+    stack, program counter and registers, because each one runs its own sequence of function calls.
+  references:
+    - {
+        title: "OSTEP: Concurrency and threads",
+        url: "https://pages.cs.wisc.edu/~remzi/OSTEP/threads-intro.pdf",
+      }
+    - {
+        title: "Wikipedia: Thread (computing)",
+        url: "https://en.wikipedia.org/wiki/Thread_(computing)",
+      }
+
+- id: os-em-threads-03
+  topic: processes-vs-threads
+  kind: code
+  difficulty: 2
+  prompt: |
+    How many times is "hi" printed?
+    ```c
+    #include <stdio.h>
+    #include <unistd.h>
+
+    int main(void) {
+        fork();
+        fork();
+        printf("hi\n");
+        return 0;
+    }
+    ```
+  options:
+    - { id: a, text: "2" }
+    - { id: b, text: "3" }
+    - { id: c, text: "4", correct: true }
+    - { id: d, text: "8" }
+  explanation: >
+    Each fork() copies the calling process, and both copies continue from the next line. After the
+    first fork there are 2 processes; each forks again, giving 4. All 4 print, so n forks give 2^n lines.
+  references:
+    - { title: "man7: fork(2)", url: "https://man7.org/linux/man-pages/man2/fork.2.html" }
+    - { title: "OSTEP: Process API", url: "https://pages.cs.wisc.edu/~remzi/OSTEP/cpu-api.pdf" }
+  tags: [service]
+
+- id: os-em-threads-04
+  topic: processes-vs-threads
+  kind: code
+  difficulty: 3
+  prompt: |
+    What does this print?
+    ```c
+    #include <stdio.h>
+    #include <unistd.h>
+    #include <sys/wait.h>
+
+    int x = 10;
+
+    int main(void) {
+        if (fork() == 0) {
+            x = x + 5;
+            printf("child %d\n", x);
+        } else {
+            wait(NULL);
+            printf("parent %d\n", x);
+        }
+        return 0;
+    }
+    ```
+  options:
+    - { id: a, text: "child 15, then parent 15" }
+    - { id: b, text: "child 15, then parent 10", correct: true }
+    - { id: c, text: "parent 10, then child 15" }
+    - { id: d, text: "child 10, then parent 10" }
+  explanation: >
+    After fork() the child gets its own copy of memory, so changing x in the child does not change
+    the parent's x. wait(NULL) makes the parent wait until the child ends, so the child prints first.
+    Two threads, unlike two processes, would share the same x.
+  references:
+    - { title: "man7: fork(2)", url: "https://man7.org/linux/man-pages/man2/fork.2.html" }
+    - { title: "OSTEP: Process API", url: "https://pages.cs.wisc.edu/~remzi/OSTEP/cpu-api.pdf" }
+
+- id: os-em-threads-05
+  topic: processes-vs-threads
+  kind: scenario
+  difficulty: 2
+  prompt: |
+    Google Chrome runs each tab in a separate process, not as a thread inside one process.
+    What is the main benefit of this design?
+  options:
+    - { id: a, text: "Tabs use less memory in total" }
+    - { id: b, text: "Switching between tabs needs no context switch" }
+    - { id: c, text: "Tabs can read each other's variables directly" }
+    - {
+        id: d,
+        text: "If one tab crashes, the other tabs and the browser keep running",
+        correct: true,
+      }
+  explanation: >
+    Processes have separate memory, so a crash or a bad web page in one tab cannot corrupt the others.
+    The cost is more memory and slower switching than threads. Threads share memory, so one bad
+    thread can bring down the whole process.
+  references:
+    - {
+        title: "Wikipedia: Process (computing)",
+        url: "https://en.wikipedia.org/wiki/Process_(computing)",
+      }
+  tags: [product]
+
+- id: os-em-threads-06
+  topic: processes-vs-threads
+  kind: concept
+  difficulty: 1
+  prompt: |
+    Why is creating a new thread usually cheaper than creating a new process?
+  options:
+    - { id: a, text: "Threads always run in kernel mode" }
+    - {
+        id: b,
+        text: "A new thread shares the existing memory of its process, so no new address space is set up",
+        correct: true,
+      }
+    - { id: c, text: "Threads never need the CPU scheduler" }
+    - { id: d, text: "Threads do not have a program counter" }
+  explanation: >
+    A new process needs its own address space, memory maps and OS records. A new thread only needs
+    a stack and a few registers, because it reuses the memory its process already has.
+  references:
+    - {
+        title: "Wikipedia: Thread (computing)",
+        url: "https://en.wikipedia.org/wiki/Thread_(computing)",
+      }
+
+- id: os-em-threads-07
+  topic: processes-vs-threads
+  kind: code
+  difficulty: 2
+  prompt: |
+    What does this print?
+    ```python
+    import threading
+
+    orders = []
+
+    def take_order():
+        orders.append("dosa")
+
+    workers = [threading.Thread(target=take_order) for _ in range(3)]
+    for w in workers:
+        w.start()
+    for w in workers:
+        w.join()
+
+    print(len(orders))
+    ```
+  options:
+    - { id: a, text: "0" }
+    - { id: b, text: "1" }
+    - { id: c, text: "3", correct: true }
+    - { id: d, text: "An error, because threads cannot share a list" }
+  explanation: >
+    All threads of a process share the same memory, so all three append to the same list. join()
+    waits for each thread to finish before print runs. With separate processes, each would change
+    its own copy and the parent would still see 0.
+  references:
+    - { title: "Python docs: threading", url: "https://docs.python.org/3/library/threading.html" }

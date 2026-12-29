@@ -69,7 +69,7 @@ Each topic below gets at least 3× the questions one paper needs, so "a new pape
 
 ### SOLID (and clean design)
 
-Part of the "OOPs and SOLID" subject in content; designed as its own module so it gets its own papers and badge.
+Part of the "OOPs and SOLID" subject in content: Emerging is the `SOLID basics` topic of OOPs Emerging, Proficient is `SOLID in practice`. A separate SOLID subject (own papers and badge) needs a roadmap change later.
 
 | Emerging                                             | Proficient                                                                                                                                                                                  | Advanced                                                                                                                    |
 | ---------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------- |

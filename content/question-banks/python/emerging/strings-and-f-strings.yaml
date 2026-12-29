@@ -1,0 +1,130 @@
+# Python · Emerging · strings and f-strings
+- id: py-em-strings-01
+  topic: strings-and-f-strings
+  kind: concept
+  difficulty: 1
+  prompt: You run s = "upi" and then s[0] = "U". What happens?
+  options:
+    - { id: a, text: s becomes "Upi" }
+    - { id: b, text: "TypeError, because strings are immutable", correct: true }
+    - { id: c, text: s becomes "U" }
+    - { id: d, text: "IndexError, because index 0 is reserved" }
+  explanation: >
+    Strings cannot be changed in place, so item assignment raises TypeError.
+    Build a new string instead, for example s = "U" + s[1:] or s.capitalize().
+  references:
+    - {
+        title: "Python docs: Text sequence type (str)",
+        url: "https://docs.python.org/3/library/stdtypes.html#text-sequence-type-str",
+      }
+
+- id: py-em-strings-02
+  topic: strings-and-f-strings
+  kind: code
+  difficulty: 1
+  prompt: |
+    What does this print?
+    ```python
+    name = "Ravi"
+    amount = 250.5
+    print(f"{name} paid ₹{amount:.2f}")
+    ```
+  options:
+    - { id: a, text: Ravi paid ₹250.5 }
+    - { id: b, text: Ravi paid ₹251 }
+    - { id: c, text: "{name} paid ₹{amount:.2f}" }
+    - { id: d, text: Ravi paid ₹250.50, correct: true }
+  explanation: >
+    An f-string puts the values of the expressions in braces into the text.
+    The format spec .2f shows the number with exactly two digits after the decimal point.
+  references:
+    - {
+        title: "Python docs: Formatted string literals",
+        url: "https://docs.python.org/3/tutorial/inputoutput.html#formatted-string-literals",
+      }
+
+- id: py-em-strings-03
+  topic: strings-and-f-strings
+  kind: code
+  difficulty: 2
+  prompt: |
+    What does this print?
+    ```python
+    s = "Flipkart"
+    print(s[1:4], s[-1])
+    ```
+  options:
+    - { id: a, text: lip t, correct: true }
+    - { id: b, text: lipk t }
+    - { id: c, text: Fli t }
+    - { id: d, text: lip r }
+  explanation: >
+    A slice s[1:4] takes indexes 1, 2 and 3 (the end is not included), which gives "lip".
+    s[-1] is the last character, "t", and print puts a space between its arguments.
+  references:
+    - {
+        title: "Python docs: Text (strings) in the tutorial",
+        url: "https://docs.python.org/3/tutorial/introduction.html#text",
+      }
+
+- id: py-em-strings-04
+  topic: strings-and-f-strings
+  kind: concept
+  difficulty: 2
+  prompt: You need to join 1,00,000 order ids into one comma-separated string. Which way is best?
+  options:
+    - { id: a, text: 'Start with s = "" and do s += oid + "," in a loop' }
+    - { id: b, text: Use str(order_ids) and strip the brackets }
+    - { id: c, text: 'Use ",".join(order_ids)', correct: true }
+    - { id: d, text: 'Use print(*order_ids, sep=",")' }
+  explanation: >
+    str.join builds the result in one pass, so it is fast and clean.
+    Repeated += can create many temporary strings, and print only writes to the screen, it does not return a string.
+  references:
+    - {
+        title: "Python docs: str.join",
+        url: "https://docs.python.org/3/library/stdtypes.html#str.join",
+      }
+
+- id: py-em-strings-05
+  topic: strings-and-f-strings
+  kind: concept
+  difficulty: 2
+  prompt: What is the value of f"{price:,}" when price = 1500000?
+  options:
+    - { id: a, text: "'15,00,000'" }
+    - { id: b, text: "'1500000,'" }
+    - { id: c, text: "'1.500.000'" }
+    - { id: d, text: "'1,500,000'", correct: true }
+  explanation: >
+    The , option adds a comma every three digits (the international style).
+    Python's format spec has no built-in Indian lakh grouping, so 15,00,000 needs custom code or a locale library.
+  references:
+    - {
+        title: "Python docs: Format specification mini-language",
+        url: "https://docs.python.org/3/library/string.html#format-specification-mini-language",
+      }
+
+- id: py-em-strings-06
+  topic: strings-and-f-strings
+  kind: scenario
+  difficulty: 2
+  prompt: |
+    Your OTP service stores otp = 42 as an int, but the SMS must show four digits: 0042.
+    Which expression gives "0042"?
+  options:
+    - { id: a, text: 'f"{otp:4}"' }
+    - { id: b, text: 'f"{otp:04d}"', correct: true }
+    - { id: c, text: 'f"{otp:.4f}"' }
+    - { id: d, text: "str(otp) * 2" }
+  explanation: >
+    04d means: integer, width 4, pad with zeros on the left.
+    Width 4 alone pads with spaces ("  42"), and .4f gives "42.0000".
+  example: >
+    Bank and UPI OTPs often start with 0, so dropping leading zeros would make the user's OTP wrong.
+  references:
+    - {
+        title: "Python docs: Format specification mini-language",
+        url: "https://docs.python.org/3/library/string.html#format-specification-mini-language",
+      }
+  tags: [fintech]

@@ -1,0 +1,161 @@
+- id: os-em-sched-01
+  topic: scheduling-basics
+  kind: concept
+  difficulty: 1
+  prompt: |
+    Under FCFS, one 100 ms job arrives just before several 1 ms jobs. The short jobs wait a long time
+    behind it. What is this called?
+  options:
+    - { id: a, text: "Starvation" }
+    - { id: b, text: "Convoy effect", correct: true }
+    - { id: c, text: "Thrashing" }
+    - { id: d, text: "Deadlock" }
+  explanation: >
+    In FCFS, short jobs stuck behind one long job form a convoy, so the average waiting time shoots up.
+    SJF or Round Robin avoids this.
+  example: >
+    Like a railway ticket counter where one person books for a group of 20 while everyone behind
+    them wants a single ticket.
+  references:
+    - {
+        title: "OSTEP: Scheduling introduction",
+        url: "https://pages.cs.wisc.edu/~remzi/OSTEP/cpu-sched.pdf",
+      }
+    - { title: "Wikipedia: Convoy effect", url: "https://en.wikipedia.org/wiki/Convoy_effect" }
+  tags: [service]
+
+- id: os-em-sched-02
+  topic: scheduling-basics
+  kind: concept
+  difficulty: 1
+  prompt: |
+    All jobs arrive at time 0 and their CPU burst times are known.
+    Which algorithm gives the lowest average waiting time?
+  options:
+    - { id: a, text: "First Come First Served (FCFS)" }
+    - { id: b, text: "Round Robin" }
+    - { id: c, text: "Longest Job First" }
+    - { id: d, text: "Shortest Job First (SJF)", correct: true }
+  explanation: >
+    Running the shortest job first means fewer jobs wait behind long ones. SJF is proven to give the
+    minimum average waiting time for a set of jobs that are all ready together.
+  references:
+    - {
+        title: "Wikipedia: Shortest job next",
+        url: "https://en.wikipedia.org/wiki/Shortest_job_next",
+      }
+
+- id: os-em-sched-03
+  topic: scheduling-basics
+  kind: complexity
+  difficulty: 2
+  prompt: |
+    Three processes arrive at time 0 in the order P1, P2, P3.
+    Burst times: P1 = 24 ms, P2 = 3 ms, P3 = 3 ms.
+    Using FCFS, what is the average waiting time?
+  options:
+    - { id: a, text: "3 ms" }
+    - { id: b, text: "10 ms" }
+    - { id: c, text: "17 ms", correct: true }
+    - { id: d, text: "27 ms" }
+  explanation: >
+    Gantt chart: P1 0-24, P2 24-27, P3 27-30. Waiting times are 0, 24 and 27, so the average is
+    51 / 3 = 17 ms. Running P2 and P3 first would cut it to 3 ms.
+  references:
+    - {
+        title: "OSTEP: Scheduling introduction",
+        url: "https://pages.cs.wisc.edu/~remzi/OSTEP/cpu-sched.pdf",
+      }
+
+- id: os-em-sched-04
+  topic: scheduling-basics
+  kind: complexity
+  difficulty: 2
+  prompt: |
+    Four processes arrive at time 0. Burst times: P1 = 6, P2 = 8, P3 = 7, P4 = 3 (all in ms).
+    Using non-preemptive SJF, what is the average waiting time?
+  options:
+    - { id: a, text: "7 ms", correct: true }
+    - { id: b, text: "6 ms" }
+    - { id: c, text: "10.25 ms" }
+    - { id: d, text: "13 ms" }
+  explanation: >
+    Order by burst: P4 0-3, P1 3-9, P3 9-16, P2 16-24. Waiting times are 0, 3, 9 and 16, so the
+    average is 28 / 4 = 7 ms. FCFS in the order P1 to P4 would give 10.25 ms.
+  references:
+    - {
+        title: "Wikipedia: Shortest job next",
+        url: "https://en.wikipedia.org/wiki/Shortest_job_next",
+      }
+
+- id: os-em-sched-05
+  topic: scheduling-basics
+  kind: complexity
+  difficulty: 3
+  prompt: |
+    P1, P2 and P3 arrive at time 0 in that order. Burst times: P1 = 5, P2 = 3, P3 = 1 (all in ms).
+    The OS uses Round Robin with a 2 ms time slice. Ignore context-switch time.
+    At what time does P2 finish?
+  options:
+    - { id: a, text: "4 ms" }
+    - { id: b, text: "7 ms" }
+    - { id: c, text: "8 ms", correct: true }
+    - { id: d, text: "9 ms" }
+  explanation: >
+    Gantt chart: P1 0-2, P2 2-4, P3 4-5 (done), P1 5-7, P2 7-8 (done), P1 8-9 (done).
+    P2 needs one more ms after its first slice and gets it only at time 7, so it finishes at 8 ms.
+  references:
+    - {
+        title: "Wikipedia: Round-robin scheduling",
+        url: "https://en.wikipedia.org/wiki/Round-robin_scheduling",
+      }
+    - {
+        title: "OSTEP: Scheduling introduction",
+        url: "https://pages.cs.wisc.edu/~remzi/OSTEP/cpu-sched.pdf",
+      }
+
+- id: os-em-sched-06
+  topic: scheduling-basics
+  kind: scenario
+  difficulty: 2
+  prompt: |
+    On a shared college server, students say their terminals freeze for minutes whenever a long
+    report job runs. The OS uses FCFS. Which change helps most?
+  options:
+    - { id: a, text: "Switch to non-preemptive SJF" }
+    - {
+        id: b,
+        text: "Switch to Round Robin with a small time slice, so every process gets the CPU often",
+        correct: true,
+      }
+    - { id: c, text: "Give the report job a bigger time slice" }
+    - { id: d, text: "Add more disk space" }
+  explanation: >
+    Round Robin is preemptive: the long job is paused after each slice, so interactive users get the
+    CPU quickly. Non-preemptive SJF still lets a long job that has started run to the end.
+  references:
+    - {
+        title: "Wikipedia: Round-robin scheduling",
+        url: "https://en.wikipedia.org/wiki/Round-robin_scheduling",
+      }
+
+- id: os-em-sched-07
+  topic: scheduling-basics
+  kind: concept
+  difficulty: 2
+  prompt: |
+    Which statement about Shortest Job First (SJF) is true?
+  options:
+    - { id: a, text: "It needs no idea of how long each job will run" }
+    - { id: b, text: "It always gives the worst average waiting time" }
+    - { id: c, text: "It is the same as Round Robin with a very large time slice" }
+    - { id: d, text: "Long jobs can starve if short jobs keep arriving", correct: true }
+  explanation: >
+    SJF keeps picking the shortest job, so a long job may wait forever if short ones keep coming.
+    It also needs burst times, which real systems can only estimate. Round Robin with a huge slice
+    becomes FCFS, not SJF.
+  references:
+    - {
+        title: "Wikipedia: Shortest job next",
+        url: "https://en.wikipedia.org/wiki/Shortest_job_next",
+      }

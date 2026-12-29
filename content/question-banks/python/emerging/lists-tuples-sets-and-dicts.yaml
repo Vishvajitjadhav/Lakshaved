@@ -1,0 +1,132 @@
+# Python · Emerging · list, tuple, set, dict and their costs
+- id: py-em-collections-01
+  topic: lists-tuples-sets-and-dicts
+  kind: concept
+  difficulty: 1
+  prompt: You have a list of UPI ids with repeats and only need the unique ones. Which type fits best?
+  options:
+    - { id: a, text: set, correct: true }
+    - { id: b, text: tuple }
+    - { id: c, text: list }
+    - { id: d, text: str }
+  explanation: >
+    A set keeps each value only once, so set(upi_ids) drops the repeats.
+    Note that a set has no order, so do not rely on the position of items.
+  references:
+    - {
+        title: "Python docs: Sets",
+        url: "https://docs.python.org/3/tutorial/datastructures.html#sets",
+      }
+
+- id: py-em-collections-02
+  topic: lists-tuples-sets-and-dicts
+  kind: concept
+  difficulty: 2
+  prompt: On average, how long does x in items take when items is a set, compared with a list?
+  options:
+    - { id: a, text: "O(n) for a set, O(1) for a list" }
+    - { id: b, text: "O(log n) for both" }
+    - { id: c, text: "O(1) for a set, O(n) for a list", correct: true }
+    - { id: d, text: "O(1) for both" }
+  explanation: >
+    A set uses a hash table, so it jumps straight to where x would be. A list has no index by value,
+    so it checks items one by one. For many lookups, convert the list to a set once.
+  references:
+    - { title: "Python wiki: Time complexity", url: "https://wiki.python.org/moin/TimeComplexity" }
+
+- id: py-em-collections-03
+  topic: lists-tuples-sets-and-dicts
+  kind: code
+  difficulty: 1
+  prompt: |
+    What does this print?
+    ```python
+    menu = {"tea": 10, "coffee": 20}
+    menu["tea"] = 15
+    menu["vada pav"] = 25
+    print(len(menu), menu["tea"])
+    ```
+  options:
+    - { id: a, text: "4 15" }
+    - { id: b, text: "3 10" }
+    - { id: c, text: "2 15" }
+    - { id: d, text: "3 15", correct: true }
+  explanation: >
+    Assigning to an existing key replaces its value, so "tea" becomes 15 and no new key is added.
+    "vada pav" is a new key, so the dict has 3 keys.
+  example: >
+    Like a chai stall's price board: changing the tea price does not add a new line, but adding vada pav does.
+  references:
+    - {
+        title: "Python docs: Dictionaries",
+        url: "https://docs.python.org/3/tutorial/datastructures.html#dictionaries",
+      }
+
+- id: py-em-collections-04
+  topic: lists-tuples-sets-and-dicts
+  kind: code
+  difficulty: 2
+  prompt: |
+    What does this print?
+    ```python
+    scores = [45, 12, 78]
+    result = scores.sort()
+    print(result)
+    ```
+  options:
+    - { id: a, text: "[12, 45, 78]" }
+    - { id: b, text: None, correct: true }
+    - { id: c, text: "[78, 45, 12]" }
+    - { id: d, text: "[45, 12, 78]" }
+  explanation: >
+    list.sort() sorts the list in place and returns None. Use sorted(scores) when you want a new sorted list back.
+  references:
+    - {
+        title: "Python docs: Sorting techniques",
+        url: "https://docs.python.org/3/howto/sorting.html",
+      }
+
+- id: py-em-collections-05
+  topic: lists-tuples-sets-and-dicts
+  kind: complexity
+  difficulty: 3
+  prompt: A list has 1,000,000 items. Which operation is slowest?
+  options:
+    - { id: a, text: items.append(x) }
+    - { id: b, text: items.pop() }
+    - { id: c, text: "items[-1]" }
+    - { id: d, text: items.pop(0), correct: true }
+  explanation: >
+    pop(0) removes the first item, so every other item must shift one place left: O(n).
+    append, pop() and indexing work at the end or by position, so they are O(1). For a queue, use collections.deque.
+  example: >
+    Like a long IRCTC ticket queue where the first person leaves and everyone else takes one step forward.
+  references:
+    - { title: "Python wiki: Time complexity", url: "https://wiki.python.org/moin/TimeComplexity" }
+    - {
+        title: "Python docs: Using lists as queues",
+        url: "https://docs.python.org/3/tutorial/datastructures.html#using-lists-as-queues",
+      }
+
+- id: py-em-collections-06
+  topic: lists-tuples-sets-and-dicts
+  kind: scenario
+  difficulty: 2
+  prompt: |
+    A railway app must find a booking by its PNR number very fast, many times per second.
+    How should you store the bookings?
+  options:
+    - { id: a, text: A list of bookings and loop to find the PNR }
+    - { id: b, text: A dict with the PNR as key and the booking as value, correct: true }
+    - { id: c, text: A set of bookings }
+    - { id: d, text: A tuple of bookings sorted by date }
+  explanation: >
+    A dict lookup by key takes O(1) time on average, however many bookings there are.
+    A list or tuple must be scanned, and a set can tell you only whether an item exists, not fetch it by PNR.
+  example: Like an IRCTC PNR status check that jumps straight to your booking instead of reading every ticket.
+  references:
+    - {
+        title: "Python docs: Dictionaries",
+        url: "https://docs.python.org/3/tutorial/datastructures.html#dictionaries",
+      }
+  tags: [product, service]

@@ -1,0 +1,186 @@
+- id: oop-em-access-01
+  topic: access-modifiers
+  kind: concept
+  difficulty: 1
+  prompt: |
+    Which Java access modifier is the most restrictive?
+  options:
+    - { id: a, text: "protected" }
+    - { id: b, text: "public" }
+    - { id: c, text: "default (no modifier)" }
+    - { id: d, text: "private", correct: true }
+  explanation: >
+    A private member is visible only inside its own class. From most open to most closed the
+    order is public, protected, default (package), private.
+  references:
+    - {
+        title: "Oracle Java Tutorials: Controlling access to members of a class",
+        url: "https://docs.oracle.com/javase/tutorial/java/javaOO/accesscontrol.html",
+      }
+  tags: [service]
+
+- id: oop-em-access-02
+  topic: access-modifiers
+  kind: concept
+  difficulty: 2
+  prompt: |
+    A Java method is written with no access modifier at all, like `void refund() { }`.
+    Who can call it?
+  options:
+    - { id: a, text: "Only code inside the same class" }
+    - { id: b, text: "Only classes in the same package", correct: true }
+    - { id: c, text: "Any class in any package" }
+    - { id: d, text: "Only subclasses, in any package" }
+  explanation: >
+    No modifier means package-private (default) access. Classes in the same package can use it,
+    but classes in other packages cannot, even if they are subclasses.
+  references:
+    - {
+        title: "Oracle Java Tutorials: Controlling access to members of a class",
+        url: "https://docs.oracle.com/javase/tutorial/java/javaOO/accesscontrol.html",
+      }
+  tags: [service]
+
+- id: oop-em-access-03
+  topic: access-modifiers
+  kind: code
+  difficulty: 1
+  prompt: |
+    Both classes are in the same file. Does this compile?
+    ```java
+    class Account {
+        private double balance = 500;
+    }
+
+    public class Main {
+        public static void main(String[] args) {
+            Account a = new Account();
+            System.out.println(a.balance);
+        }
+    }
+    ```
+  options:
+    - { id: a, text: "Yes, it prints 500.0" }
+    - { id: b, text: "Yes, because both classes are in the same file" }
+    - { id: c, text: "No, balance has private access in Account", correct: true }
+    - { id: d, text: "No, a double field cannot have a starting value" }
+  explanation: >
+    private means only code inside Account can read balance. Being in the same file or package
+    does not help. Main would need a public method such as getBalance().
+  references:
+    - {
+        title: "Oracle Java Tutorials: Controlling access to members of a class",
+        url: "https://docs.oracle.com/javase/tutorial/java/javaOO/accesscontrol.html",
+      }
+  tags: [fintech, service]
+
+- id: oop-em-access-04
+  topic: access-modifiers
+  kind: concept
+  difficulty: 2
+  prompt: |
+    A field in Java is marked protected. Which code can access it?
+  options:
+    - {
+        id: a,
+        text: "Classes in the same package, and subclasses in other packages",
+        correct: true,
+      }
+    - { id: b, text: "Only subclasses, never other classes in the same package" }
+    - { id: c, text: "Only the class itself" }
+    - { id: d, text: "Every class in the program" }
+  explanation: >
+    protected gives package access plus access from subclasses, even when the subclass is in a
+    different package. It is wider than default but narrower than public.
+  references:
+    - {
+        title: "Oracle Java Tutorials: Controlling access to members of a class",
+        url: "https://docs.oracle.com/javase/tutorial/java/javaOO/accesscontrol.html",
+      }
+  tags: [service]
+
+- id: oop-em-access-05
+  topic: access-modifiers
+  kind: scenario
+  difficulty: 2
+  prompt: |
+    You are writing a DebitCard class for a bank app. It stores the card PIN. Other code only
+    needs to check whether an entered PIN is right. What is the best design?
+  options:
+    - { id: a, text: "Make pin public so the ATM code can compare it" }
+    - { id: b, text: "Make pin protected so only related classes can read it" }
+    - { id: c, text: "Make pin private and add public getPin() and setPin()" }
+    - {
+        id: d,
+        text: "Make pin private and add only a public verifyPin(entered) method",
+        correct: true,
+      }
+  explanation: >
+    Keep sensitive data private and expose only the behaviour callers need. A getter would leak
+    the PIN, while verifyPin() answers yes or no without ever handing the PIN out.
+  example: >
+    A bank teller checks your signature against the record; they never photocopy the record
+    and give it to you.
+  references:
+    - {
+        title: "Oracle Java Tutorials: Controlling access to members of a class",
+        url: "https://docs.oracle.com/javase/tutorial/java/javaOO/accesscontrol.html",
+      }
+  tags: [fintech]
+
+- id: oop-em-access-06
+  topic: access-modifiers
+  kind: code
+  difficulty: 3
+  prompt: |
+    What does this print?
+    ```python
+    class Wallet:
+        def __init__(self):
+            self.__balance = 100
+
+    w = Wallet()
+    w.__balance = 0
+    print(w._Wallet__balance)
+    ```
+  options:
+    - { id: a, text: "0" }
+    - { id: b, text: "100", correct: true }
+    - { id: c, text: "AttributeError" }
+    - { id: d, text: "None" }
+  explanation: >
+    Inside a class, Python renames __balance to _Wallet__balance (name mangling). Outside the
+    class there is no renaming, so w.__balance = 0 just creates a new, separate attribute. The
+    mangled one still holds 100.
+  references:
+    - {
+        title: "Python docs: Private variables",
+        url: "https://docs.python.org/3/tutorial/classes.html#private-variables",
+      }
+  tags: [product]
+
+- id: oop-em-access-07
+  topic: access-modifiers
+  kind: concept
+  difficulty: 1
+  prompt: |
+    In Python, a class has a field written with one leading underscore, like `self._rate`.
+    What does the underscore mean?
+  options:
+    - {
+        id: a,
+        text: "It is a convention for internal use; Python does not block access",
+        correct: true,
+      }
+    - { id: b, text: "It makes the field private, and outside access raises an error" }
+    - { id: c, text: "It makes the field read-only after __init__" }
+    - { id: d, text: "It makes the field shared by all objects of the class" }
+  explanation: >
+    Python has no private keyword. One leading underscore tells other developers "this is
+    internal, please don't use it from outside", but the code still runs if they do.
+  references:
+    - {
+        title: "Python docs: Private variables",
+        url: "https://docs.python.org/3/tutorial/classes.html#private-variables",
+      }
+  tags: [product]

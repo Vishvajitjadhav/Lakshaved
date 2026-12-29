@@ -1,0 +1,169 @@
+- id: os-em-os-01
+  topic: what-an-os-does
+  kind: concept
+  difficulty: 1
+  prompt: |
+    Which statement best describes the main job of an operating system?
+  options:
+    - { id: a, text: "It translates Python or Java code into machine code" }
+    - {
+        id: b,
+        text: "It manages the hardware and gives programs a simple, safe way to use it",
+        correct: true,
+      }
+    - { id: c, text: "It stores all user files in the cloud" }
+    - { id: d, text: "It designs the screens of every app" }
+  explanation: >
+    The OS sits between programs and hardware. It shares the CPU, memory, disk and devices among
+    programs and offers services like files and networking. Translating code is the job of a
+    compiler or interpreter, which are separate programs.
+  references:
+    - {
+        title: "OSTEP: Introduction to operating systems",
+        url: "https://pages.cs.wisc.edu/~remzi/OSTEP/intro.pdf",
+      }
+    - {
+        title: "Wikipedia: Operating system",
+        url: "https://en.wikipedia.org/wiki/Operating_system",
+      }
+  tags: [service]
+
+- id: os-em-os-02
+  topic: what-an-os-does
+  kind: concept
+  difficulty: 1
+  prompt: |
+    Which of these is NOT a job of the operating system?
+  options:
+    - { id: a, text: "Deciding which process runs on the CPU next" }
+    - { id: b, text: "Giving each process its own memory" }
+    - { id: c, text: "Finding syntax errors in your C program", correct: true }
+    - { id: d, text: "Controlling devices like disks and keyboards through drivers" }
+  explanation: >
+    Finding syntax errors is the compiler's job, before the program ever runs. Scheduling the CPU,
+    managing memory and controlling devices are core OS jobs.
+  references:
+    - {
+        title: "Wikipedia: Operating system",
+        url: "https://en.wikipedia.org/wiki/Operating_system",
+      }
+  tags: [service]
+
+- id: os-em-os-03
+  topic: what-an-os-does
+  kind: concept
+  difficulty: 2
+  prompt: |
+    What is the kernel?
+  options:
+    - { id: a, text: "The graphical desktop with its icons and windows" }
+    - { id: b, text: "The command shell where you type commands" }
+    - { id: c, text: "The firmware that runs before the OS loads" }
+    - {
+        id: d,
+        text: "The core part of the OS that runs in privileged mode and manages the CPU, memory and devices",
+        correct: true,
+      }
+  explanation: >
+    The kernel is the heart of the OS. It stays in memory, runs in kernel (privileged) mode and
+    controls the CPU, memory and devices. The desktop and the shell are ordinary programs that ask
+    the kernel for help.
+  references:
+    - {
+        title: "Wikipedia: Kernel (operating system)",
+        url: "https://en.wikipedia.org/wiki/Kernel_(operating_system)",
+      }
+
+- id: os-em-os-04
+  topic: what-an-os-does
+  kind: scenario
+  difficulty: 1
+  prompt: |
+    Three people in an office click Print at the same moment on one shared printer.
+    The pages come out as three clean documents, one after another, not mixed up.
+    Which OS job made this happen?
+  options:
+    - {
+        id: a,
+        text: "Device management: the OS queues the print jobs (spooling) and sends them one at a time",
+        correct: true,
+      }
+    - { id: b, text: "Caching the documents in the CPU cache" }
+    - { id: c, text: "Round Robin scheduling of the three users' CPUs" }
+    - { id: d, text: "Compressing the files before printing" }
+  explanation: >
+    The OS stores each print job in a queue on disk, called a spool. The printer then gets one
+    complete job at a time, so pages never mix.
+  example: >
+    Like a railway ticket counter queue: everyone joins the line and the clerk serves one person
+    fully before calling the next.
+  references:
+    - { title: "Wikipedia: Spooling", url: "https://en.wikipedia.org/wiki/Spooling" }
+
+- id: os-em-os-05
+  topic: what-an-os-does
+  kind: concept
+  difficulty: 1
+  prompt: |
+    When you switch on a laptop, what is the job of the bootloader?
+  options:
+    - { id: a, text: "To load the OS kernel into memory and start it", correct: true }
+    - { id: b, text: "To scan the disk for viruses" }
+    - { id: c, text: "To install pending app updates" }
+    - { id: d, text: "To check the internet connection" }
+  explanation: >
+    At power-on, the firmware runs a small program called the bootloader. It finds the OS kernel on
+    disk, loads it into RAM and hands control to it. Only then can the OS start other programs.
+  references:
+    - { title: "Wikipedia: Booting", url: "https://en.wikipedia.org/wiki/Booting" }
+
+- id: os-em-os-06
+  topic: what-an-os-does
+  kind: scenario
+  difficulty: 2
+  prompt: |
+    Suppose your phone has only one CPU core. Yet Swiggy, Spotify and WhatsApp all seem to run
+    at the same time. How does the OS make this possible?
+  options:
+    - { id: a, text: "It runs each app on a separate hidden CPU" }
+    - { id: b, text: "It merges the three apps into one program" }
+    - {
+        id: c,
+        text: "It switches the CPU between the apps many times a second, giving each a short time slice",
+        correct: true,
+      }
+    - { id: d, text: "It runs one app to the end, then the next, then the third" }
+  explanation: >
+    This is time sharing. The OS gives each app a few milliseconds of CPU, then switches to the
+    next. The switches are so fast that all apps seem to run together.
+  example: >
+    Like one cook in a Swiggy cloud kitchen stirring three pans in turn: every dish keeps
+    progressing, though only one pan gets attention at any instant.
+  references:
+    - {
+        title: "OSTEP: The abstraction of a process",
+        url: "https://pages.cs.wisc.edu/~remzi/OSTEP/cpu-intro.pdf",
+      }
+  tags: [product]
+
+- id: os-em-os-07
+  topic: what-an-os-does
+  kind: complexity
+  difficulty: 3
+  prompt: |
+    A job spends 80% of its time waiting for I/O. With several such jobs in memory, assume the
+    chance that all n jobs are waiting at the same time is 0.8^n, so CPU use is 1 - 0.8^n.
+    With 2 such jobs in memory (multiprogramming), about how busy is the CPU?
+  options:
+    - { id: a, text: "20%" }
+    - { id: b, text: "36%", correct: true }
+    - { id: c, text: "40%" }
+    - { id: d, text: "64%" }
+  explanation: >
+    The CPU is idle only when both jobs wait at once: 0.8 x 0.8 = 0.64, so it is busy 1 - 0.64 = 36%.
+    With one job it would be busy only 20%. This is why multiprogramming keeps several jobs in memory.
+  references:
+    - {
+        title: "Wikipedia: Computer multitasking",
+        url: "https://en.wikipedia.org/wiki/Computer_multitasking",
+      }

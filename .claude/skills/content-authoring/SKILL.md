@@ -7,7 +7,7 @@ description: Use when adding or editing roadmaps, skills, levels, tests or MCQ q
 
 Core subjects for every role (DSA, OS, CN, DBMS, OOPs): `content/core/core.yaml` (ADR-0011). Edit here, never copy into a target.
 Targets: `content/roadmaps/<id>.yaml` with `includes: [core]` (schema: `src/features/roadmap/domain/schema.ts`).
-Questions: `content/question-banks/<subject>/<level>/<topic>.yaml` (papers are generated from these). Template: `content/question-banks/_TEMPLATE.yaml`. Full rules and syllabus: `docs/product/assessment-design.md`.
+Questions: `content/question-banks/<subject>/<level>/<topic>.yaml` (papers are generated from these). `<topic>` = the roadmap topic in kebab-case (`topicId`, e.g. `functions-and-args-kwargs`); schema in `src/features/assessment/domain/question.ts`, CI check in `bank.test.ts`. Template: `content/question-banks/_TEMPLATE.yaml`. Full rules and syllabus: `docs/product/assessment-design.md`.
 
 ## Older example shape (superseded by the template and assessment-design §5)
 

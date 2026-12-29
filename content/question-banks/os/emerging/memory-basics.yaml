@@ -1,0 +1,175 @@
+- id: os-em-mem-01
+  topic: memory-basics
+  kind: concept
+  difficulty: 1
+  prompt: |
+    Which list goes from fastest to slowest?
+  options:
+    - { id: a, text: "CPU registers, cache, RAM, SSD", correct: true }
+    - { id: b, text: "RAM, CPU registers, cache, SSD" }
+    - { id: c, text: "Cache, CPU registers, SSD, RAM" }
+    - { id: d, text: "SSD, RAM, cache, CPU registers" }
+  explanation: >
+    Registers sit inside the CPU and are the fastest. Cache is next, then RAM, and disks like SSDs
+    are the slowest. Faster memory is smaller and costs more per byte.
+  references:
+    - {
+        title: "Wikipedia: Memory hierarchy",
+        url: "https://en.wikipedia.org/wiki/Memory_hierarchy",
+      }
+  tags: [service]
+
+- id: os-em-mem-02
+  topic: memory-basics
+  kind: concept
+  difficulty: 1
+  prompt: |
+    You type a long message and the power goes off before you save it.
+    Where was the unsaved text, which is now lost?
+  options:
+    - { id: a, text: "On the SSD, which forgets data without power" }
+    - { id: b, text: "In ROM, which is erased at shutdown" }
+    - { id: c, text: "In RAM, which is volatile and loses data without power", correct: true }
+    - { id: d, text: "On the hard disk platter" }
+  explanation: >
+    Running programs keep their data in RAM, which is volatile: it needs power to hold data. Saving
+    writes the data to disk or SSD, which keep it without power.
+  references:
+    - { title: "Wikipedia: Volatile memory", url: "https://en.wikipedia.org/wiki/Volatile_memory" }
+
+- id: os-em-mem-03
+  topic: memory-basics
+  kind: concept
+  difficulty: 1
+  prompt: |
+    Why does a CPU have a cache?
+  options:
+    - { id: a, text: "To store files permanently" }
+    - { id: b, text: "To make the hard disk bigger" }
+    - { id: c, text: "To hold data when the power is off" }
+    - {
+        id: d,
+        text: "To keep copies of recently used data close to the CPU, so they are read much faster than from RAM",
+        correct: true,
+      }
+  explanation: >
+    RAM is far slower than the CPU. A small, fast cache keeps copies of data the CPU used recently or
+    will likely use soon, so most reads do not have to wait for RAM.
+  example: >
+    Like a chaiwala keeping sugar and tea leaves on the counter instead of walking to the storeroom
+    for every cup.
+  references:
+    - { title: "Wikipedia: CPU cache", url: "https://en.wikipedia.org/wiki/CPU_cache" }
+
+- id: os-em-mem-04
+  topic: memory-basics
+  kind: concept
+  difficulty: 2
+  prompt: |
+    In a loop that adds up prices, the variable sum is read and written in every iteration.
+    Which kind of locality does this show?
+  options:
+    - { id: a, text: "Spatial locality" }
+    - { id: b, text: "Temporal locality", correct: true }
+    - { id: c, text: "Write-back caching" }
+    - { id: d, text: "Memory fragmentation" }
+  explanation: >
+    Temporal locality means the same data is used again soon, like sum in every iteration. Spatial
+    locality means nearby addresses are used soon, like prices[i] then prices[i + 1].
+  references:
+    - {
+        title: "Wikipedia: Locality of reference",
+        url: "https://en.wikipedia.org/wiki/Locality_of_reference",
+      }
+
+- id: os-em-mem-05
+  topic: memory-basics
+  kind: code
+  difficulty: 3
+  prompt: |
+    Both loops add the same numbers. Which one is usually much faster, and why?
+    ```c
+    #define N 4096
+    static int a[N][N];
+    long sum = 0;
+
+    // Loop A
+    for (int i = 0; i < N; i++)
+        for (int j = 0; j < N; j++)
+            sum += a[i][j];
+
+    // Loop B
+    for (int j = 0; j < N; j++)
+        for (int i = 0; i < N; i++)
+            sum += a[i][j];
+    ```
+  options:
+    - {
+        id: a,
+        text: "Loop A, because C stores each row in consecutive memory, so it uses each cache line fully",
+        correct: true,
+      }
+    - { id: b, text: "Loop B, because C stores each column in consecutive memory" }
+    - { id: c, text: "Both are equally fast, since they do the same number of additions" }
+    - { id: d, text: "Loop B, because its inner loop runs fewer times" }
+  explanation: >
+    C arrays are row-major, so a[i][j] and a[i][j + 1] sit side by side. Loop A walks memory in order
+    and benefits from spatial locality. Loop B jumps 16 KB on every step and keeps missing the cache.
+  references:
+    - {
+        title: "Wikipedia: Row- and column-major order",
+        url: "https://en.wikipedia.org/wiki/Row-_and_column-major_order",
+      }
+    - {
+        title: "Wikipedia: Locality of reference",
+        url: "https://en.wikipedia.org/wiki/Locality_of_reference",
+      }
+
+- id: os-em-mem-06
+  topic: memory-basics
+  kind: complexity
+  difficulty: 2
+  prompt: |
+    A cache hit takes 2 ns, and 90% of accesses hit the cache.
+    A miss costs 100 ns in total. What is the average memory access time?
+  options:
+    - { id: a, text: "2 ns" }
+    - { id: b, text: "11.8 ns", correct: true }
+    - { id: c, text: "51 ns" }
+    - { id: d, text: "90.2 ns" }
+  explanation: >
+    Average = 0.9 x 2 + 0.1 x 100 = 1.8 + 10 = 11.8 ns. Even 10% misses dominate the cost, which is why
+    a high hit rate matters so much.
+  references:
+    - { title: "Wikipedia: CPU cache", url: "https://en.wikipedia.org/wiki/CPU_cache" }
+    - {
+        title: "Wikipedia: Memory hierarchy",
+        url: "https://en.wikipedia.org/wiki/Memory_hierarchy",
+      }
+
+- id: os-em-mem-07
+  topic: memory-basics
+  kind: scenario
+  difficulty: 2
+  prompt: |
+    A laptop with 8 GB RAM has 40 Chrome tabs and a video editor open. Everything becomes very slow
+    and the SSD is busy all the time, even though no files are being opened. What is the most likely cause?
+  options:
+    - { id: a, text: "The CPU cache is too large" }
+    - { id: b, text: "The SSD has switched off to save power" }
+    - { id: c, text: "Too many programs are using the same CPU register" }
+    - {
+        id: d,
+        text: "RAM is full, so the OS keeps moving memory to and from disk (swap), and disk is far slower than RAM",
+        correct: true,
+      }
+  explanation: >
+    When RAM runs out, the OS moves less-used memory to a swap area on disk and brings it back when
+    needed. Disk is thousands of times slower than RAM, so the whole system crawls. Closing apps or
+    adding RAM fixes it.
+  references:
+    - { title: "Wikipedia: Memory paging", url: "https://en.wikipedia.org/wiki/Memory_paging" }
+    - {
+        title: "Wikipedia: Memory hierarchy",
+        url: "https://en.wikipedia.org/wiki/Memory_hierarchy",
+      }

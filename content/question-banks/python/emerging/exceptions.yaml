@@ -1,0 +1,145 @@
+# Python · Emerging · exceptions (try/except/else/finally)
+- id: py-em-exc-01
+  topic: exceptions
+  kind: concept
+  difficulty: 1
+  prompt: In a try/except/else block, when does the else part run?
+  options:
+    - { id: a, text: Only when the try part finished without raising an exception, correct: true }
+    - { id: b, text: "Always, after the try part" }
+    - { id: c, text: Only when the except part itself fails }
+    - { id: d, text: Only when an exception was raised and caught }
+  explanation: >
+    else runs only if try raised nothing. Put the code that should run only on success there,
+    so the try block stays small and catches only the errors you expect.
+  references:
+    - {
+        title: "Python docs: Handling exceptions",
+        url: "https://docs.python.org/3/tutorial/errors.html#handling-exceptions",
+      }
+
+- id: py-em-exc-02
+  topic: exceptions
+  kind: concept
+  difficulty: 1
+  prompt: Which part of try/except/finally is the right place to always close a database connection?
+  options:
+    - { id: a, text: finally, correct: true }
+    - { id: b, text: else }
+    - { id: c, text: except }
+    - { id: d, text: The last line of try }
+  explanation: >
+    finally runs whether the try part succeeds, fails, or returns early. That makes it the place for clean-up
+    such as closing files or connections.
+  references:
+    - {
+        title: "Python docs: Defining clean-up actions",
+        url: "https://docs.python.org/3/tutorial/errors.html#defining-clean-up-actions",
+      }
+
+- id: py-em-exc-03
+  topic: exceptions
+  kind: code
+  difficulty: 1
+  prompt: |
+    What does this print?
+    ```python
+    try:
+        print(10 / 0)
+    except ZeroDivisionError:
+        print("A")
+    else:
+        print("B")
+    finally:
+        print("C")
+    ```
+  options:
+    - { id: a, text: "A, then B, then C" }
+    - { id: b, text: "A, then C", correct: true }
+    - { id: c, text: "B, then C" }
+    - { id: d, text: Only A }
+  explanation: >
+    10 / 0 raises ZeroDivisionError before anything is printed, so the except part prints A.
+    else is skipped because an error happened, and finally always prints C.
+  references:
+    - {
+        title: "Python docs: Handling exceptions",
+        url: "https://docs.python.org/3/tutorial/errors.html#handling-exceptions",
+      }
+
+- id: py-em-exc-04
+  topic: exceptions
+  kind: code
+  difficulty: 3
+  prompt: |
+    What does this print?
+    ```python
+    def f():
+        try:
+            return "try"
+        finally:
+            print("cleanup")
+
+    print(f())
+    ```
+  options:
+    - { id: a, text: "try, then cleanup" }
+    - { id: b, text: Only try }
+    - { id: c, text: "cleanup, then try", correct: true }
+    - { id: d, text: Only cleanup }
+  explanation: >
+    The return value is ready, but finally still runs before the function really exits, so cleanup prints first.
+    Then f() hands back "try" and the outer print shows it.
+  references:
+    - {
+        title: "Python docs: Defining clean-up actions",
+        url: "https://docs.python.org/3/tutorial/errors.html#defining-clean-up-actions",
+      }
+
+- id: py-em-exc-05
+  topic: exceptions
+  kind: concept
+  difficulty: 2
+  prompt: |
+    A try block has except Exception: first and except ValueError: second.
+    The try code raises ValueError. Which handler runs?
+  options:
+    - { id: a, text: Both handlers, in order }
+    - { id: b, text: "except ValueError, because it is more specific" }
+    - { id: c, text: Neither; Python raises SyntaxError }
+    - { id: d, text: "except Exception, because handlers are checked top to bottom", correct: true }
+  explanation: >
+    Python uses the first except clause that matches, and ValueError is a kind of Exception.
+    Put specific exceptions first and broad ones last, or the specific handler never runs.
+  references:
+    - {
+        title: "Python docs: Handling exceptions",
+        url: "https://docs.python.org/3/tutorial/errors.html#handling-exceptions",
+      }
+    - {
+        title: "Python docs: Exception hierarchy",
+        url: "https://docs.python.org/3/library/exceptions.html#exception-hierarchy",
+      }
+
+- id: py-em-exc-06
+  topic: exceptions
+  kind: scenario
+  difficulty: 1
+  prompt: |
+    In a recharge form, the user types "abc" in the amount box and your code runs int(amount).
+    Which exception should you catch to show a friendly message?
+  options:
+    - { id: a, text: TypeError }
+    - { id: b, text: KeyError }
+    - { id: c, text: ValueError, correct: true }
+    - { id: d, text: SyntaxError }
+  explanation: >
+    int() gets a str, which is the right type, but its value cannot be read as a number, so it raises ValueError.
+    Catch ValueError and ask the user to enter digits only.
+  example: Like a UPI app saying "Enter a valid amount" instead of crashing when you type letters.
+  references:
+    - {
+        title: "Python docs: Built-in exceptions (ValueError)",
+        url: "https://docs.python.org/3/library/exceptions.html#ValueError",
+      }
+  tags: [fintech]

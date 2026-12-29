@@ -1,0 +1,123 @@
+# Python · Emerging · comprehensions
+- id: py-em-comp-01
+  topic: comprehensions
+  kind: code
+  difficulty: 1
+  prompt: |
+    What does this print?
+    ```python
+    print([x * x for x in range(4)])
+    ```
+  options:
+    - { id: a, text: "[1, 4, 9, 16]" }
+    - { id: b, text: "[0, 1, 4, 9, 16]" }
+    - { id: c, text: "[0, 1, 4, 9]", correct: true }
+    - { id: d, text: "[0, 2, 4, 6]" }
+  explanation: >
+    range(4) gives 0, 1, 2 and 3 (it stops before 4). Squaring each gives 0, 1, 4 and 9.
+  references:
+    - {
+        title: "Python docs: List comprehensions",
+        url: "https://docs.python.org/3/tutorial/datastructures.html#list-comprehensions",
+      }
+
+- id: py-em-comp-02
+  topic: comprehensions
+  kind: code
+  difficulty: 3
+  prompt: |
+    What does this print?
+    ```python
+    print([(i, j) for i in range(3) for j in range(i)])
+    ```
+  options:
+    - { id: a, text: "[(1, 0), (2, 0), (2, 1)]", correct: true }
+    - { id: b, text: "[(0, 0), (1, 1), (2, 2)]" }
+    - { id: c, text: "[(1, 0), (2, 1)]" }
+    - { id: d, text: "[]" }
+  explanation: >
+    The for clauses run like nested loops, outer one first. For i = 0, range(0) is empty;
+    i = 1 gives (1, 0); i = 2 gives (2, 0) and (2, 1).
+  references:
+    - {
+        title: "Python docs: List comprehensions",
+        url: "https://docs.python.org/3/tutorial/datastructures.html#list-comprehensions",
+      }
+
+- id: py-em-comp-03
+  topic: comprehensions
+  kind: concept
+  difficulty: 2
+  prompt: What does (x * 2 for x in nums) create?
+  options:
+    - { id: a, text: A tuple }
+    - { id: b, text: A list }
+    - { id: c, text: A set }
+    - { id: d, text: A generator object that makes values one at a time, correct: true }
+  explanation: >
+    Round brackets make a generator expression, not a tuple. It produces values lazily, one at a time,
+    which saves memory. Use tuple(...) if you really want a tuple.
+  references:
+    - {
+        title: "Python docs: Generator expressions",
+        url: "https://docs.python.org/3/tutorial/classes.html#generator-expressions",
+      }
+
+- id: py-em-comp-04
+  topic: comprehensions
+  kind: concept
+  difficulty: 1
+  prompt: Which line builds a dict that maps each name in names to its length?
+  options:
+    - { id: a, text: "[name: len(name) for name in names]" }
+    - { id: b, text: "{name: len(name) for name in names}", correct: true }
+    - { id: c, text: "{len(name) for name in names}" }
+    - { id: d, text: "dict(name, len(name) for name in names)" }
+  explanation: >
+    A dict comprehension uses curly braces with key: value. Curly braces without a colon make a set comprehension.
+  references:
+    - {
+        title: "Python docs: Dictionaries",
+        url: "https://docs.python.org/3/tutorial/datastructures.html#dictionaries",
+      }
+
+- id: py-em-comp-05
+  topic: comprehensions
+  kind: concept
+  difficulty: 2
+  prompt: You want negative numbers replaced by 0 and other numbers kept. Which line is valid Python?
+  options:
+    - { id: a, text: "[x for x in nums if x > 0 else 0]" }
+    - { id: b, text: "[for x in nums: x if x > 0 else 0]" }
+    - { id: c, text: "[x if x > 0 else 0 for x in nums]", correct: true }
+    - { id: d, text: "[x for x in nums else 0]" }
+  explanation: >
+    An if/else that chooses the value goes before for. An if alone after for only filters items out and cannot have an else.
+  references:
+    - {
+        title: "Python docs: List comprehensions",
+        url: "https://docs.python.org/3/tutorial/datastructures.html#list-comprehensions",
+      }
+
+- id: py-em-comp-06
+  topic: comprehensions
+  kind: scenario
+  difficulty: 2
+  prompt: |
+    orders is a list of dicts like {"id": "S101", "amount": 640}.
+    You need the ids of all orders above ₹500. Which line does it?
+  options:
+    - { id: a, text: '[o["id"] if o["amount"] > 500 for o in orders]' }
+    - { id: b, text: '[o["id"] for o in orders if o["amount"] > 500]', correct: true }
+    - { id: c, text: '[o for o in orders if o["amount"] > 500]' }
+    - { id: d, text: '{o["id"]: o["amount"] > 500 for o in orders}' }
+  explanation: >
+    A filter-only if goes at the end, after the for clause, and cannot sit before for without an else.
+    Collecting o gives whole dicts instead of ids.
+  example: Like Swiggy listing only the order numbers that qualify for free delivery.
+  references:
+    - {
+        title: "Python docs: List comprehensions",
+        url: "https://docs.python.org/3/tutorial/datastructures.html#list-comprehensions",
+      }
+  tags: [product]

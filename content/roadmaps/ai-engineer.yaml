@@ -22,10 +22,14 @@ groups:
             topics:
               [
                 data types and mutability,
+                strings and f-strings,
+                "lists, tuples, sets and dicts",
                 comprehensions,
                 "functions and *args/**kwargs",
+                scope (LEGB),
                 exceptions,
-                modules and venv,
+                "modules, pip and venv",
+                files and with,
               ]
           proficient:
             papers: 2

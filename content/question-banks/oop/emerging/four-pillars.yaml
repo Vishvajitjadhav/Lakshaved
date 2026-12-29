@@ -1,0 +1,225 @@
+- id: oop-em-pillars-01
+  topic: four-pillars
+  kind: concept
+  difficulty: 1
+  prompt: |
+    Which list gives the four pillars of object-oriented programming?
+  options:
+    - { id: a, text: "Encapsulation, Compilation, Inheritance, Polymorphism" }
+    - { id: b, text: "Classes, Objects, Methods, Variables" }
+    - { id: c, text: "Abstraction, Recursion, Inheritance, Interfaces" }
+    - { id: d, text: "Encapsulation, Abstraction, Inheritance, Polymorphism", correct: true }
+  explanation: >
+    The four pillars are encapsulation (protect data), abstraction (hide complexity),
+    inheritance (reuse a parent's features) and polymorphism (one call, many behaviours).
+    Classes and objects are the building blocks, not pillars.
+  references:
+    - {
+        title: "Wikipedia: Object-oriented programming",
+        url: "https://en.wikipedia.org/wiki/Object-oriented_programming",
+      }
+  tags: [service, fintech]
+
+- id: oop-em-pillars-02
+  topic: four-pillars
+  kind: concept
+  difficulty: 1
+  prompt: |
+    PhonePe, Google Pay and Paytm classes each have a pay(amount) method. The checkout code
+    calls payment.pay(499) without knowing which app it is. Which OOP idea is this?
+  options:
+    - { id: a, text: "Encapsulation" }
+    - { id: b, text: "Inheritance only" }
+    - { id: c, text: "Polymorphism", correct: true }
+    - { id: d, text: "Abstraction only" }
+  explanation: >
+    The same call does different work depending on the actual object. That is polymorphism,
+    which means "many forms".
+  example: >
+    At a kirana store you just say "pay by UPI"; whether it goes through PhonePe or GPay, the
+    shopkeeper's counter works the same way.
+  references:
+    - {
+        title: "Oracle Java Tutorials: Polymorphism",
+        url: "https://docs.oracle.com/javase/tutorial/java/IandI/polymorphism.html",
+      }
+  tags: [fintech, product]
+
+- id: oop-em-pillars-03
+  topic: four-pillars
+  kind: scenario
+  difficulty: 2
+  prompt: |
+    In a banking app, BankAccount keeps balance private. Other code can change it only through
+    deposit() and withdraw(), and withdraw() refuses if the balance would go below zero.
+    Which pillar does this show best?
+  options:
+    - { id: a, text: "Encapsulation", correct: true }
+    - { id: b, text: "Inheritance" }
+    - { id: c, text: "Polymorphism" }
+    - { id: d, text: "Method overloading" }
+  explanation: >
+    Encapsulation bundles data with the methods that use it and blocks direct access. Because
+    balance is private, every change goes through methods that can check the rules.
+  references:
+    - {
+        title: "Wikipedia: Encapsulation (computer programming)",
+        url: "https://en.wikipedia.org/wiki/Encapsulation_(computer_programming)",
+      }
+  tags: [fintech]
+
+- id: oop-em-pillars-04
+  topic: four-pillars
+  kind: concept
+  difficulty: 1
+  prompt: |
+    At an ATM you press "Withdraw", type an amount and get cash. You never see how the machine
+    talks to the bank server. Which OOP idea does this match?
+  options:
+    - { id: a, text: "Inheritance" }
+    - { id: b, text: "Abstraction", correct: true }
+    - { id: c, text: "Overloading" }
+    - { id: d, text: "Composition" }
+  explanation: >
+    Abstraction shows only what the user needs and hides how it works inside. In code, an
+    interface or abstract class gives callers simple methods and hides the details.
+  references:
+    - {
+        title: "Wikipedia: Abstraction (computer science)",
+        url: "https://en.wikipedia.org/wiki/Abstraction_(computer_science)",
+      }
+  tags: [fintech, service]
+
+- id: oop-em-pillars-05
+  topic: four-pillars
+  kind: code
+  difficulty: 2
+  prompt: |
+    What does this print?
+    ```java
+    class Payment {
+        void pay() { System.out.println("Generic payment"); }
+    }
+
+    class Upi extends Payment {
+        @Override
+        void pay() { System.out.println("UPI payment"); }
+    }
+
+    public class Main {
+        public static void main(String[] args) {
+            Payment p = new Upi();
+            p.pay();
+        }
+    }
+    ```
+  options:
+    - { id: a, text: "Generic payment" }
+    - { id: b, text: "Generic payment, then UPI payment" }
+    - { id: c, text: "Compile error: p is declared as Payment" }
+    - { id: d, text: "UPI payment", correct: true }
+  explanation: >
+    Java picks an overridden method by the actual object at run time, not by the variable's
+    type. p points to an Upi object, so Upi's pay() runs.
+  references:
+    - {
+        title: "Oracle Java Tutorials: Polymorphism",
+        url: "https://docs.oracle.com/javase/tutorial/java/IandI/polymorphism.html",
+      }
+  tags: [fintech]
+
+- id: oop-em-pillars-06
+  topic: four-pillars
+  kind: code
+  difficulty: 2
+  prompt: |
+    Does this compile?
+    ```java
+    class Account { }
+    class Rewards { }
+
+    class CreditCard extends Account, Rewards { }
+    ```
+  options:
+    - { id: a, text: "Yes, CreditCard gets members of both classes" }
+    - { id: b, text: "No, a Java class can extend only one class", correct: true }
+    - { id: c, text: "Yes, but only if both parents are empty" }
+    - { id: d, text: "No, because Account and Rewards are not abstract" }
+  explanation: >
+    Java does not allow multiple inheritance of classes, so a class can extend only one class.
+    To get behaviour from several types, a class can implement many interfaces instead.
+  references:
+    - {
+        title: "Oracle Java Tutorials: Inheritance",
+        url: "https://docs.oracle.com/javase/tutorial/java/IandI/subclasses.html",
+      }
+  tags: [service]
+
+- id: oop-em-pillars-07
+  topic: four-pillars
+  kind: compare
+  difficulty: 2
+  prompt: |
+    Which line best explains the difference between abstraction and encapsulation?
+  options:
+    - { id: a, text: "They are the same; encapsulation is just the Java word for abstraction" }
+    - { id: b, text: "Abstraction is about inheritance; encapsulation is about interfaces" }
+    - {
+        id: c,
+        text: "Abstraction hides how something works; encapsulation bundles data with its methods and controls access to it",
+        correct: true,
+      }
+    - { id: d, text: "Abstraction makes fields private; encapsulation makes methods public" }
+  explanation: >
+    Abstraction is about design: show a simple outside, hide the inner steps. Encapsulation is
+    about protection: keep data and its methods together and stop direct changes, usually with
+    private fields.
+  example: >
+    A Zomato order button is abstraction (you don't see the restaurant and rider steps). Your
+    saved card details being locked inside the app is encapsulation.
+  references:
+    - {
+        title: "Wikipedia: Encapsulation (computer programming)",
+        url: "https://en.wikipedia.org/wiki/Encapsulation_(computer_programming)",
+      }
+  tags: [service, fintech]
+
+- id: oop-em-pillars-08
+  topic: four-pillars
+  kind: code
+  difficulty: 3
+  prompt: |
+    What does this print?
+    ```java
+    class A {
+        String name = "A";
+        String get() { return "A"; }
+    }
+
+    class B extends A {
+        String name = "B";
+        @Override
+        String get() { return "B"; }
+    }
+
+    public class Main {
+        public static void main(String[] args) {
+            A obj = new B();
+            System.out.println(obj.name + obj.get());
+        }
+    }
+    ```
+  options:
+    - { id: a, text: "AB", correct: true }
+    - { id: b, text: "BB" }
+    - { id: c, text: "AA" }
+    - { id: d, text: "BA" }
+  explanation: >
+    Methods are polymorphic: obj.get() runs B's version because the object is a B. Fields are
+    not: obj.name uses the declared type A, so it reads A's name. B's name only hides A's field.
+  references:
+    - {
+        title: "Oracle Java Tutorials: Hiding fields",
+        url: "https://docs.oracle.com/javase/tutorial/java/IandI/hidevariables.html",
+      }
+  tags: [product]

@@ -1,0 +1,145 @@
+# Python · Emerging · scope (LEGB)
+- id: py-em-scope-01
+  topic: scope-legb
+  kind: concept
+  difficulty: 1
+  prompt: In what order does Python look up a name (the LEGB rule)?
+  options:
+    - { id: a, text: "Local, Enclosing, Global, Built-in", correct: true }
+    - { id: b, text: "Global, Local, Enclosing, Built-in" }
+    - { id: c, text: "Built-in, Global, Enclosing, Local" }
+    - { id: d, text: "Local, External, Global, Base" }
+  explanation: >
+    Python first checks the current function (Local), then any outer functions (Enclosing),
+    then the module (Global), and finally Python's built-in names. The first match wins.
+  example: >
+    Like looking for your keys: first your pocket, then your bag, then the house, and only then the society's lost-and-found.
+  references:
+    - {
+        title: "Python docs: Python scopes and namespaces",
+        url: "https://docs.python.org/3/tutorial/classes.html#python-scopes-and-namespaces",
+      }
+
+- id: py-em-scope-02
+  topic: scope-legb
+  kind: code
+  difficulty: 2
+  prompt: |
+    What does this print?
+    ```python
+    x = 10
+
+    def show():
+        x = 20
+        print(x)
+
+    show()
+    print(x)
+    ```
+  options:
+    - { id: a, text: "20, then 20" }
+    - { id: b, text: "10, then 10" }
+    - { id: c, text: "10, then 20" }
+    - { id: d, text: "20, then 10", correct: true }
+  explanation: >
+    Assigning x inside show() creates a new local x that hides the global one.
+    The global x is never changed, so the second print shows 10.
+  references:
+    - {
+        title: "Python docs: Python scopes and namespaces",
+        url: "https://docs.python.org/3/tutorial/classes.html#python-scopes-and-namespaces",
+      }
+
+- id: py-em-scope-03
+  topic: scope-legb
+  kind: code
+  difficulty: 3
+  prompt: |
+    What happens when this runs?
+    ```python
+    count = 0
+
+    def add():
+        count += 1
+
+    add()
+    print(count)
+    ```
+  options:
+    - { id: a, text: It prints 1 }
+    - { id: b, text: It prints 0 }
+    - { id: c, text: It raises UnboundLocalError, correct: true }
+    - { id: d, text: It raises SyntaxError }
+  explanation: >
+    Because count is assigned inside add(), Python treats it as local in the whole function.
+    count += 1 reads that local before it has a value, so it fails. Add global count to change the module variable.
+  references:
+    - {
+        title: "Python FAQ: Why am I getting an UnboundLocalError?",
+        url: "https://docs.python.org/3/faq/programming.html#why-am-i-getting-an-unboundlocalerror-when-the-variable-has-a-value",
+      }
+
+- id: py-em-scope-04
+  topic: scope-legb
+  kind: concept
+  difficulty: 1
+  prompt: Which keyword lets a function assign to a variable defined at module level?
+  options:
+    - { id: a, text: nonlocal }
+    - { id: b, text: global, correct: true }
+    - { id: c, text: static }
+    - { id: d, text: extern }
+  explanation: >
+    global name tells Python that assignments to name inside the function change the module-level variable.
+    Python has no static or extern keywords.
+  references:
+    - {
+        title: "Python docs: The global statement",
+        url: "https://docs.python.org/3/reference/simple_stmts.html#the-global-statement",
+      }
+
+- id: py-em-scope-05
+  topic: scope-legb
+  kind: concept
+  difficulty: 2
+  prompt: |
+    An inner function wants to change a variable of the outer function that contains it
+    (not a global). Which keyword does it use?
+  options:
+    - { id: a, text: global }
+    - { id: b, text: outer }
+    - { id: c, text: nonlocal, correct: true }
+    - { id: d, text: self }
+  explanation: >
+    nonlocal points the name to the nearest enclosing function's variable.
+    global would skip the enclosing function and go straight to the module.
+  references:
+    - {
+        title: "Python docs: The nonlocal statement",
+        url: "https://docs.python.org/3/reference/simple_stmts.html#the-nonlocal-statement",
+      }
+
+- id: py-em-scope-06
+  topic: scope-legb
+  kind: scenario
+  difficulty: 2
+  prompt: |
+    At the top of a script someone wrote list = ["chai", "coffee"].
+    Later, list("abc") fails with TypeError: 'list' object is not callable. Why?
+  options:
+    - {
+        id: a,
+        text: "The global name list now hides the built-in list, because Global is checked before Built-in",
+        correct: true,
+      }
+    - { id: b, text: Strings cannot be turned into lists }
+    - { id: c, text: list() needs an import from collections }
+    - { id: d, text: The list() function was removed in Python 3.12 }
+  explanation: >
+    By the LEGB rule, the global variable list is found before the built-in list type.
+    Avoid naming variables list, dict, str, id or input.
+  references:
+    - {
+        title: "Python docs: Python scopes and namespaces",
+        url: "https://docs.python.org/3/tutorial/classes.html#python-scopes-and-namespaces",
+      }

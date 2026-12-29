@@ -1,0 +1,141 @@
+# Python · Emerging · functions, *args/**kwargs, default-argument trap
+- id: py-em-args-01
+  topic: functions-and-args-kwargs
+  kind: code
+  difficulty: 2
+  prompt: |
+    What does the second print show?
+    ```python
+    def add_topping(topping, toppings=[]):
+        toppings.append(topping)
+        return toppings
+
+    print(add_topping("cheese"))
+    print(add_topping("olives"))
+    ```
+  options:
+    - { id: a, text: "['olives']" }
+    - { id: b, text: "['olives', 'cheese']" }
+    - { id: c, text: "['cheese']" }
+    - { id: d, text: "['cheese', 'olives']", correct: true }
+  explanation: >
+    A default value is created once, when the def line runs, not on every call.
+    Both calls share the same list, so "olives" is added after "cheese".
+  example: >
+    Like a pizza counter that reuses the last customer's order slip: your pizza arrives with their cheese on it.
+  references:
+    - {
+        title: "Python docs: Default argument values",
+        url: "https://docs.python.org/3/tutorial/controlflow.html#default-argument-values",
+      }
+
+- id: py-em-args-02
+  topic: functions-and-args-kwargs
+  kind: code
+  difficulty: 1
+  prompt: |
+    What does this print?
+    ```python
+    def show(*args, **kwargs):
+        print(args, kwargs)
+
+    show(1, 2, city="Pune")
+    ```
+  options:
+    - { id: a, text: "(1, 2) {'city': 'Pune'}", correct: true }
+    - { id: b, text: "[1, 2] {'city': 'Pune'}" }
+    - { id: c, text: "(1, 2, 'Pune') {}" }
+    - { id: d, text: "(1, 2) ['city', 'Pune']" }
+  explanation: >
+    *args collects extra positional arguments into a tuple.
+    **kwargs collects extra keyword arguments into a dict.
+  references:
+    - {
+        title: "Python docs: Arbitrary argument lists",
+        url: "https://docs.python.org/3/tutorial/controlflow.html#arbitrary-argument-lists",
+      }
+
+- id: py-em-args-03
+  topic: functions-and-args-kwargs
+  kind: concept
+  difficulty: 1
+  prompt: Inside def total(*amounts), what is the type of amounts?
+  options:
+    - { id: a, text: list }
+    - { id: b, text: dict }
+    - { id: c, text: tuple, correct: true }
+    - { id: d, text: set }
+  explanation: >
+    The starred parameter packs all extra positional arguments into a tuple.
+    It is a tuple even when only one value, or none, is passed.
+  references:
+    - {
+        title: "Python docs: Arbitrary argument lists",
+        url: "https://docs.python.org/3/tutorial/controlflow.html#arbitrary-argument-lists",
+      }
+
+- id: py-em-args-04
+  topic: functions-and-args-kwargs
+  kind: concept
+  difficulty: 2
+  prompt: Given def book(train, seat, berth="lower"), which call is a SyntaxError?
+  options:
+    - { id: a, text: 'book("12951", 21)' }
+    - { id: b, text: 'book(seat=21, "12951")', correct: true }
+    - { id: c, text: 'book("12951", seat=21)' }
+    - { id: d, text: 'book(train="12951", seat=21, berth="upper")' }
+  explanation: >
+    Positional arguments must come before keyword arguments in a call.
+    Once you write seat=21, every argument after it must also be a keyword argument.
+  references:
+    - {
+        title: "Python docs: Keyword arguments",
+        url: "https://docs.python.org/3/tutorial/controlflow.html#keyword-arguments",
+      }
+
+- id: py-em-args-05
+  topic: functions-and-args-kwargs
+  kind: concept
+  difficulty: 3
+  prompt: In def pay(amount, *, upi_id), what does the lone * mean?
+  options:
+    - { id: a, text: upi_id collects any number of extra arguments }
+    - { id: b, text: amount must be passed by keyword }
+    - { id: c, text: upi_id is optional }
+    - {
+        id: d,
+        text: 'upi_id must be passed by keyword, like pay(100, upi_id="ravi@okhdfc")',
+        correct: true,
+      }
+  explanation: >
+    Parameters after a bare * are keyword-only. pay(100, "ravi@okhdfc") raises TypeError,
+    which stops callers from mixing up the order of important values.
+  references:
+    - {
+        title: "Python docs: Special parameters",
+        url: "https://docs.python.org/3/tutorial/controlflow.html#special-parameters",
+      }
+  tags: [fintech]
+
+- id: py-em-args-06
+  topic: functions-and-args-kwargs
+  kind: scenario
+  difficulty: 2
+  prompt: |
+    Your shop code has def add_item(item, cart=[]). Items from one customer start showing in the
+    next customer's cart. What is the standard fix?
+  options:
+    - { id: a, text: Call cart.clear() at the start of the function }
+    - { id: b, text: "Use cart=() so the default is a tuple" }
+    - { id: c, text: "Use cart=None and create a new list inside when cart is None", correct: true }
+    - { id: d, text: Make cart a global variable }
+  explanation: >
+    None is immutable, so it is safe as a default. Inside, write if cart is None: cart = [] to get a fresh list per call.
+    Clearing would wipe a cart the caller passed in on purpose.
+  example: Like a Flipkart sale where every shopper must get an empty cart, not the last shopper's leftovers.
+  references:
+    - {
+        title: "Python docs: Default argument values",
+        url: "https://docs.python.org/3/tutorial/controlflow.html#default-argument-values",
+      }
+  tags: [product]

@@ -1,5 +1,5 @@
 import "server-only";
-import { readFile } from "node:fs/promises";
+import { readdir, readFile } from "node:fs/promises";
 import path from "node:path";
 import { parse } from "yaml";
 import { mergeRoadmap } from "../domain/merge";
@@ -23,4 +23,14 @@ export async function loadRoadmap(id: string): Promise<Roadmap> {
     cores[coreId] = coreFileSchema.parse(await readYaml("core", `${coreId}.yaml`));
   }
   return mergeRoadmap(target, cores);
+}
+
+/** Ids of every target in content/roadmaps (files starting with "_" are skipped). */
+export async function listRoadmapIds(): Promise<string[]> {
+  "use cache";
+  const files = await readdir(path.join(CONTENT, "roadmaps"));
+  return files
+    .filter((f) => f.endsWith(".yaml") && !f.startsWith("_"))
+    .map((f) => f.replace(/\.yaml$/, ""))
+    .sort();
 }
