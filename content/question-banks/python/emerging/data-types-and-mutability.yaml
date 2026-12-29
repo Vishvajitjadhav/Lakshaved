@@ -1,0 +1,147 @@
+# Python · Emerging · data types and mutability
+- id: py-em-mutability-01
+  topic: data-types-and-mutability
+  kind: concept
+  difficulty: 1
+  prompt: Which of these built-in types is immutable (cannot be changed after it is created)?
+  options:
+    - { id: a, text: list }
+    - { id: b, text: dict }
+    - { id: c, text: tuple, correct: true }
+    - { id: d, text: set }
+  explanation: >
+    A tuple cannot be changed after it is made: you cannot add, remove or replace items.
+    Lists, dicts and sets are mutable, so they can be changed in place.
+  references:
+    - {
+        title: "Python docs: Tuples and sequences",
+        url: "https://docs.python.org/3/tutorial/datastructures.html#tuples-and-sequences",
+      }
+
+- id: py-em-mutability-02
+  topic: data-types-and-mutability
+  kind: code
+  difficulty: 1
+  prompt: |
+    What does this print?
+    ```python
+    a = [1, 2, 3]
+    b = a
+    b.append(4)
+    print(a)
+    ```
+  options:
+    - { id: a, text: "[1, 2, 3, 4]", correct: true }
+    - { id: b, text: "[1, 2, 3]" }
+    - { id: c, text: "[4]" }
+    - { id: d, text: AttributeError }
+  explanation: >
+    b = a does not copy the list. Both names point to the same list object, so a change
+    through b is seen through a. Use a.copy() or list(a) to get a separate list.
+  example: >
+    Like two family members sharing one Swiggy cart: if one adds samosas, the other sees them too.
+  references:
+    - {
+        title: "Python FAQ: Why did changing list y also change list x?",
+        url: "https://docs.python.org/3/faq/programming.html#why-did-changing-list-y-also-change-list-x",
+      }
+
+- id: py-em-mutability-03
+  topic: data-types-and-mutability
+  kind: code
+  difficulty: 2
+  prompt: |
+    What does this print?
+    ```python
+    s = "chai"
+    t = s
+    t += " latte"
+    print(s)
+    ```
+  options:
+    - { id: a, text: chai latte }
+    - { id: b, text: latte }
+    - { id: c, text: TypeError }
+    - { id: d, text: chai, correct: true }
+  explanation: >
+    Strings are immutable. t += " latte" builds a new string and points t at it.
+    s still points to the original "chai".
+  references:
+    - {
+        title: "Python FAQ: Why did changing list y also change list x?",
+        url: "https://docs.python.org/3/faq/programming.html#why-did-changing-list-y-also-change-list-x",
+      }
+
+- id: py-em-mutability-04
+  topic: data-types-and-mutability
+  kind: concept
+  difficulty: 2
+  prompt: Why does d[[1, 2]] = "x" raise TypeError when d is a dict?
+  options:
+    - { id: a, text: Dict keys must be strings or numbers only }
+    - { id: b, text: "A list is mutable, so it is not hashable and cannot be a key", correct: true }
+    - { id: c, text: A dict cannot store more than one value per key }
+    - { id: d, text: Lists are too large to be used as keys }
+  explanation: >
+    Dict keys must be hashable: their hash must never change. A list can change, so it has no hash.
+    Use a tuple such as (1, 2) as the key instead.
+  references:
+    - {
+        title: "Python glossary: hashable",
+        url: "https://docs.python.org/3/glossary.html#term-hashable",
+      }
+    - {
+        title: "Python docs: Dictionaries",
+        url: "https://docs.python.org/3/tutorial/datastructures.html#dictionaries",
+      }
+
+- id: py-em-mutability-05
+  topic: data-types-and-mutability
+  kind: concept
+  difficulty: 3
+  prompt: Given t = (1, [2, 3]), which statement is true?
+  options:
+    - { id: a, text: "t[1].append(4) raises TypeError because tuples are immutable" }
+    - { id: b, text: "t[1] = [9] works and replaces the list" }
+    - { id: c, text: "t[1].append(4) works and t becomes (1, [2, 3, 4])", correct: true }
+    - { id: d, text: A tuple is not allowed to hold a list }
+  explanation: >
+    The tuple only fixes which objects it holds, not what is inside them.
+    The list inside is still mutable, so append works, but t[1] = ... is not allowed.
+  references:
+    - {
+        title: "Python docs: Objects, values and types",
+        url: "https://docs.python.org/3/reference/datamodel.html#objects-values-and-types",
+      }
+
+- id: py-em-mutability-06
+  topic: data-types-and-mutability
+  kind: scenario
+  difficulty: 2
+  prompt: |
+    In a wallet app, 0.10 + 0.20 == 0.30 returns False, so a refund check fails.
+    What is the right way to handle money amounts?
+  options:
+    - {
+        id: a,
+        text: "Use decimal.Decimal (built from strings) or store amounts in paise as int",
+        correct: true,
+      }
+    - { id: b, text: Convert the amounts to str and compare the strings }
+    - { id: c, text: Use float with more decimal places }
+    - { id: d, text: Wrap both sides in int() before comparing }
+  explanation: >
+    Floats are stored in binary, so 0.1 and 0.2 are a tiny bit off and their sum is not exactly 0.3.
+    Decimal("0.10") keeps exact decimal values, and whole paise as int are always exact.
+  example: >
+    UPI and payment apps usually store ₹10.50 as 1050 paise, so no rounding surprise can creep in.
+  references:
+    - {
+        title: "Python docs: Floating-point arithmetic issues",
+        url: "https://docs.python.org/3/tutorial/floatingpoint.html",
+      }
+    - {
+        title: "Python docs: decimal module",
+        url: "https://docs.python.org/3/library/decimal.html",
+      }
+  tags: [fintech]

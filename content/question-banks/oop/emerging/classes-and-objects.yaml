@@ -1,0 +1,220 @@
+- id: oop-em-class-01
+  topic: classes-and-objects
+  kind: concept
+  difficulty: 1
+  prompt: |
+    An interviewer asks you to explain simply: what is the difference between a class and an object?
+  options:
+    - { id: a, text: "A class is a running program; an object is the source file" }
+    - {
+        id: b,
+        text: "A class is a blueprint; an object is a real instance made from it",
+        correct: true,
+      }
+    - { id: c, text: "A class stores data; an object stores only methods" }
+    - { id: d, text: "They are two names for the same thing" }
+  explanation: >
+    A class describes what data and behaviour things of a kind have. An object is one actual
+    thing created from that class, with its own values. One class can create many objects.
+  example: >
+    The Ola "Ride" design is the class; your ride from Andheri to Bandra at 9 pm is one object.
+  references:
+    - {
+        title: "Oracle Java Tutorials: What is an object?",
+        url: "https://docs.oracle.com/javase/tutorial/java/concepts/object.html",
+      }
+    - {
+        title: "Oracle Java Tutorials: What is a class?",
+        url: "https://docs.oracle.com/javase/tutorial/java/concepts/class.html",
+      }
+  tags: [service, fintech]
+
+- id: oop-em-class-02
+  topic: classes-and-objects
+  kind: code
+  difficulty: 2
+  prompt: |
+    Does this compile?
+    ```java
+    class Order {
+        int id;
+        Order(int id) { this.id = id; }
+    }
+
+    public class Main {
+        public static void main(String[] args) {
+            Order o = new Order();
+            System.out.println(o.id);
+        }
+    }
+    ```
+  options:
+    - { id: a, text: "Yes, it prints 0" }
+    - { id: b, text: "Yes, it prints null" }
+    - { id: c, text: "No, there is no constructor Order() with no arguments", correct: true }
+    - { id: d, text: "No, because the field id is not private" }
+  explanation: >
+    Java adds a default no-argument constructor only when a class declares no constructor at all.
+    Order declares Order(int id), so new Order() has nothing to call and the code does not compile.
+  references:
+    - {
+        title: "Oracle Java Tutorials: Providing constructors",
+        url: "https://docs.oracle.com/javase/tutorial/java/javaOO/constructors.html",
+      }
+  tags: [service]
+
+- id: oop-em-class-03
+  topic: classes-and-objects
+  kind: code
+  difficulty: 1
+  prompt: |
+    What does this print?
+    ```java
+    class Wallet {
+        int balance;
+        String owner;
+    }
+
+    public class Main {
+        public static void main(String[] args) {
+            Wallet w = new Wallet();
+            System.out.println(w.balance + " " + w.owner);
+        }
+    }
+    ```
+  options:
+    - { id: a, text: "0 null", correct: true }
+    - { id: b, text: "0 (empty string)" }
+    - { id: c, text: "Compile error: variables might not be initialised" }
+    - { id: d, text: "NullPointerException" }
+  explanation: >
+    Fields of an object get default values: 0 for int and null for object types like String.
+    Only local variables inside a method must be set before use. Printing a null reference
+    with string concatenation just prints "null".
+  references:
+    - {
+        title: "Oracle Java Tutorials: Primitive data types (default values)",
+        url: "https://docs.oracle.com/javase/tutorial/java/nutsandbolts/datatypes.html",
+      }
+  tags: [service]
+
+- id: oop-em-class-04
+  topic: classes-and-objects
+  kind: code
+  difficulty: 2
+  prompt: |
+    What does this print?
+    ```java
+    class Cart {
+        int items;
+    }
+
+    public class Main {
+        public static void main(String[] args) {
+            Cart a = new Cart();
+            a.items = 2;
+            Cart b = a;
+            b.items = 5;
+            System.out.println(a.items);
+        }
+    }
+    ```
+  options:
+    - { id: a, text: "2" }
+    - { id: b, text: "7" }
+    - { id: c, text: "0" }
+    - { id: d, text: "5", correct: true }
+  explanation: >
+    Cart b = a does not copy the object. It copies the reference, so a and b point to the same
+    Cart. Changing items through b changes the one shared object.
+  example: >
+    Like two family members sharing one Swiggy cart on the same account: an item added from
+    either phone shows up for both.
+  references:
+    - {
+        title: "Oracle Java Tutorials: Creating objects",
+        url: "https://docs.oracle.com/javase/tutorial/java/javaOO/objectcreation.html",
+      }
+  tags: [product, service]
+
+- id: oop-em-class-05
+  topic: classes-and-objects
+  kind: concept
+  difficulty: 1
+  prompt: |
+    Which statement about a constructor in Java is correct?
+  options:
+    - { id: a, text: "It must return void" }
+    - { id: b, text: "It can have any name as long as it is public" }
+    - { id: c, text: "It is called only when you call it by name, like obj.Order()" }
+    - {
+        id: d,
+        text: "It has the same name as the class, has no return type and runs when new creates an object",
+        correct: true,
+      }
+  explanation: >
+    A constructor has the class name and no return type, not even void. It runs automatically
+    when you create an object with new, and it sets up the object's starting values.
+  references:
+    - {
+        title: "Oracle Java Tutorials: Providing constructors",
+        url: "https://docs.oracle.com/javase/tutorial/java/javaOO/constructors.html",
+      }
+  tags: [service]
+
+- id: oop-em-class-06
+  topic: classes-and-objects
+  kind: code
+  difficulty: 2
+  prompt: |
+    What does this print?
+    ```python
+    class Account:
+        bank = "SBI"
+
+        def __init__(self, name):
+            self.name = name
+
+    a = Account("Ravi")
+    b = Account("Priya")
+    Account.bank = "HDFC"
+    print(a.bank, b.name)
+    ```
+  options:
+    - { id: a, text: "SBI Priya" }
+    - { id: b, text: "SBI Ravi" }
+    - { id: c, text: "HDFC Priya", correct: true }
+    - { id: d, text: "AttributeError" }
+  explanation: >
+    bank is a class attribute, shared by every object of Account. Changing Account.bank changes
+    what all objects see, unless an object has its own bank attribute. name is an instance
+    attribute, so b.name is "Priya".
+  references:
+    - {
+        title: "Python docs: Class and instance variables",
+        url: "https://docs.python.org/3/tutorial/classes.html#class-and-instance-variables",
+      }
+  tags: [product]
+
+- id: oop-em-class-07
+  topic: classes-and-objects
+  kind: scenario
+  difficulty: 1
+  prompt: |
+    In an IRCTC-style app you write a Booking class with fields pnr, passengerName and seat.
+    Three passengers book tickets, and the app creates a Booking for each.
+    How many classes and objects are there?
+  options:
+    - { id: a, text: "1 class and 3 objects", correct: true }
+    - { id: b, text: "3 classes and 1 object" }
+    - { id: c, text: "3 classes and 3 objects" }
+    - { id: d, text: "1 class and 1 object with 3 copies of each field" }
+  explanation: >
+    The class is written once. Each booking is a separate object created from it, with its own
+    pnr, passengerName and seat values.
+  references:
+    - {
+        title: "Oracle Java Tutorials: What is a class?",
+        url: "https://docs.oracle.com/javase/tutorial/java/concepts/class.html",
+      }
+  tags: [service]

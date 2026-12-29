@@ -1,0 +1,171 @@
+- id: os-em-ctx-01
+  topic: context-switch
+  kind: concept
+  difficulty: 1
+  prompt: |
+    What is a context switch?
+  options:
+    - { id: a, text: "Moving a program from disk into RAM" }
+    - {
+        id: b,
+        text: "Saving the CPU state of the running process and loading the saved state of another",
+        correct: true,
+      }
+    - { id: c, text: "Changing from one user account to another" }
+    - { id: d, text: "Restarting the CPU after a crash" }
+  explanation: >
+    The OS saves the registers and program counter of the current process into its PCB. It then
+    loads another process's saved values, so that process continues exactly where it stopped.
+  example: >
+    Like a bank cashier who notes where they stopped counting one customer's cash, serves the next
+    customer, and later resumes from that note.
+  references:
+    - { title: "Wikipedia: Context switch", url: "https://en.wikipedia.org/wiki/Context_switch" }
+  tags: [service]
+
+- id: os-em-ctx-02
+  topic: context-switch
+  kind: code
+  difficulty: 2
+  prompt: |
+    Which line is most likely to make the OS switch this process off the CPU by itself,
+    not because a timer fired?
+    ```c
+    int total = 0;
+    for (int i = 0; i < 100; i++)      // line 1
+        total += i;                    // line 2
+    int n = read(sock, buf, 1024);     // line 3: no data has arrived yet
+    total = total * 2;                 // line 4
+    ```
+  options:
+    - { id: a, text: "Line 1" }
+    - { id: b, text: "Line 2" }
+    - { id: c, text: "Line 3", correct: true }
+    - { id: d, text: "Line 4" }
+  explanation: >
+    A blocking read() on a socket with no data cannot finish yet, so the process goes to the waiting
+    state and the OS switches to another process. Loops and arithmetic run in user mode without
+    asking the OS for anything.
+  references:
+    - { title: "man7: read(2)", url: "https://man7.org/linux/man-pages/man2/read.2.html" }
+
+- id: os-em-ctx-03
+  topic: context-switch
+  kind: concept
+  difficulty: 1
+  prompt: |
+    Why is a context switch called overhead?
+  options:
+    - {
+        id: a,
+        text: "During the switch, the CPU does no useful work for any user program",
+        correct: true,
+      }
+    - { id: b, text: "It deletes the data of the old process" }
+    - { id: c, text: "It needs the disk to be formatted" }
+    - { id: d, text: "It can happen only once per second" }
+  explanation: >
+    Saving and loading state is pure bookkeeping. After the switch, the caches also hold the old
+    process's data, so the new one runs slower for a while.
+  references:
+    - { title: "Wikipedia: Context switch", url: "https://en.wikipedia.org/wiki/Context_switch" }
+
+- id: os-em-ctx-04
+  topic: context-switch
+  kind: concept
+  difficulty: 2
+  prompt: |
+    Why is switching between two threads of the same process usually faster than switching
+    between two processes?
+  options:
+    - { id: a, text: "Threads have no registers to save" }
+    - { id: b, text: "Threads always run on different CPU cores" }
+    - { id: c, text: "A thread switch never involves the OS" }
+    - {
+        id: d,
+        text: "The threads share one address space, so the memory mappings do not change",
+        correct: true,
+      }
+  explanation: >
+    Both threads use the same memory map, so the OS swaps only registers and the stack pointer. A
+    process switch must also change the memory map, and cached address translations and data become
+    less useful, so it costs more.
+  references:
+    - { title: "Wikipedia: Context switch", url: "https://en.wikipedia.org/wiki/Context_switch" }
+    - {
+        title: "OSTEP: Concurrency and threads",
+        url: "https://pages.cs.wisc.edu/~remzi/OSTEP/threads-intro.pdf",
+      }
+
+- id: os-em-ctx-05
+  topic: context-switch
+  kind: scenario
+  difficulty: 2
+  prompt: |
+    A team sets the Round Robin time slice to a tiny value, like 0.01 ms, hoping for faster response.
+    What problem appears?
+  options:
+    - { id: a, text: "Some processes starve forever" }
+    - {
+        id: b,
+        text: "The CPU spends a large share of its time on context switches instead of real work",
+        correct: true,
+      }
+    - { id: c, text: "Round Robin starts behaving exactly like FCFS" }
+    - { id: d, text: "The system runs out of RAM" }
+  explanation: >
+    Every time slice ends with a context switch. If the slice is about as short as the switch itself,
+    much of the CPU time goes to switching. A very large slice has the opposite problem: Round Robin
+    turns into FCFS.
+  references:
+    - {
+        title: "OSTEP: Scheduling introduction",
+        url: "https://pages.cs.wisc.edu/~remzi/OSTEP/cpu-sched.pdf",
+      }
+
+- id: os-em-ctx-06
+  topic: context-switch
+  kind: complexity
+  difficulty: 2
+  prompt: |
+    Round Robin uses a 4 ms time slice, and each context switch takes 1 ms.
+    Every process always uses its full slice. What share of CPU time is useful work?
+  options:
+    - { id: a, text: "20%" }
+    - { id: b, text: "75%" }
+    - { id: c, text: "80%", correct: true }
+    - { id: d, text: "96%" }
+  explanation: >
+    Each cycle is 4 ms of work plus 1 ms of switching, 5 ms in total. Useful share = 4 / 5 = 80%.
+    The other 20% is overhead.
+  references:
+    - {
+        title: "Wikipedia: Round-robin scheduling",
+        url: "https://en.wikipedia.org/wiki/Round-robin_scheduling",
+      }
+
+- id: os-em-ctx-07
+  topic: context-switch
+  kind: scenario
+  difficulty: 3
+  prompt: |
+    A Java order service on a 4-core server runs 3,000 busy threads. CPU is near 100%, but most of it
+    is kernel (system) time, and vmstat shows a huge number of context switches per second.
+    What is the best first fix?
+  options:
+    - { id: a, text: "Add more threads so the work finishes sooner" }
+    - { id: b, text: "Add more RAM to the server" }
+    - { id: c, text: "Change the OS scheduler to FCFS" }
+    - {
+        id: d,
+        text: "Use a fixed-size thread pool with far fewer threads, sized to the cores and the I/O wait",
+        correct: true,
+      }
+  explanation: >
+    Thousands of runnable threads fight for 4 cores, so the OS keeps switching between them and
+    spends its time on switching, not work. A small thread pool cuts the switches and lets each
+    thread do more real work per turn.
+  references:
+    - { title: "Wikipedia: Thread pool", url: "https://en.wikipedia.org/wiki/Thread_pool" }
+    - { title: "Wikipedia: Context switch", url: "https://en.wikipedia.org/wiki/Context_switch" }
+  tags: [product, fintech]

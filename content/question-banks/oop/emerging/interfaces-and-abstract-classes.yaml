@@ -1,0 +1,209 @@
+- id: oop-em-iface-01
+  topic: interfaces-and-abstract-classes
+  kind: compare
+  difficulty: 1
+  prompt: |
+    Which is a real difference between an interface and an abstract class in Java?
+  options:
+    - { id: a, text: "An abstract class cannot have any method bodies" }
+    - { id: b, text: "An interface can have constructors; an abstract class cannot" }
+    - {
+        id: c,
+        text: "A class can implement many interfaces but extend only one abstract class",
+        correct: true,
+      }
+    - { id: d, text: "Objects can be created from an interface but not from an abstract class" }
+  explanation: >
+    Java allows one parent class but many interfaces. An abstract class can also hold instance
+    fields and constructors, while an interface mainly declares what a class must do.
+  references:
+    - {
+        title: "Oracle Java Tutorials: Abstract methods and classes",
+        url: "https://docs.oracle.com/javase/tutorial/java/IandI/abstract.html",
+      }
+  tags: [service, fintech]
+
+- id: oop-em-iface-02
+  topic: interfaces-and-abstract-classes
+  kind: code
+  difficulty: 1
+  prompt: |
+    Does this compile?
+    ```java
+    abstract class Vehicle {
+        abstract void start();
+    }
+
+    public class Main {
+        public static void main(String[] args) {
+            Vehicle v = new Vehicle();
+        }
+    }
+    ```
+  options:
+    - { id: a, text: "No, Vehicle is abstract and cannot be instantiated", correct: true }
+    - { id: b, text: "Yes, but calling v.start() throws an error" }
+    - { id: c, text: "Yes, start() gets an empty body by default" }
+    - { id: d, text: "No, an abstract class must have at least one concrete method" }
+  explanation: >
+    You cannot create an object of an abstract class with new. You create an object of a
+    concrete subclass that gives start() a body, such as new Bike().
+  references:
+    - {
+        title: "Oracle Java Tutorials: Abstract methods and classes",
+        url: "https://docs.oracle.com/javase/tutorial/java/IandI/abstract.html",
+      }
+  tags: [service]
+
+- id: oop-em-iface-03
+  topic: interfaces-and-abstract-classes
+  kind: concept
+  difficulty: 2
+  prompt: |
+    In Java, you write `int MAX_RETRIES = 3;` inside an interface. What is this field, by default?
+  options:
+    - { id: a, text: "private, and each implementing class gets its own copy" }
+    - { id: b, text: "public static final, a shared constant", correct: true }
+    - { id: c, text: "protected and changeable by implementing classes" }
+    - { id: d, text: "A compile error, because interfaces cannot have fields" }
+  explanation: >
+    Every field declared in an interface is implicitly public, static and final. So it is a
+    constant shared by all, and no class can change it.
+  references:
+    - {
+        title: "Oracle Java Tutorials: Defining an interface",
+        url: "https://docs.oracle.com/javase/tutorial/java/IandI/interfaceDef.html",
+      }
+  tags: [service]
+
+- id: oop-em-iface-04
+  topic: interfaces-and-abstract-classes
+  kind: code
+  difficulty: 2
+  prompt: |
+    What does this print?
+    ```java
+    interface Notifier {
+        void send(String msg);
+
+        default void sendTwice(String msg) {
+            send(msg);
+            send(msg);
+        }
+    }
+
+    class Sms implements Notifier {
+        public void send(String msg) { System.out.print("SMS:" + msg + " "); }
+    }
+
+    public class Main {
+        public static void main(String[] args) {
+            new Sms().sendTwice("OTP");
+        }
+    }
+    ```
+  options:
+    - { id: a, text: "SMS:OTP" }
+    - { id: b, text: "Compile error: interfaces cannot have method bodies" }
+    - { id: c, text: "SMS:OTP SMS:OTP", correct: true }
+    - { id: d, text: "Compile error: Sms must also implement sendTwice()" }
+  explanation: >
+    Since Java 8, an interface can have default methods with a body. Sms inherits sendTwice(),
+    which calls Sms's own send() two times.
+  references:
+    - {
+        title: "Oracle Java Tutorials: Default methods",
+        url: "https://docs.oracle.com/javase/tutorial/java/IandI/defaultmethods.html",
+      }
+  tags: [fintech, product]
+
+- id: oop-em-iface-05
+  topic: interfaces-and-abstract-classes
+  kind: scenario
+  difficulty: 2
+  prompt: |
+    You add UPI providers to a payments app. Every provider needs the same validateVpa() code
+    and a shared transactionCount field, but each provider has its own pay() logic.
+    What is the best fit?
+  options:
+    - {
+        id: a,
+        text: "An abstract class with validateVpa() written once and pay() declared abstract",
+        correct: true,
+      }
+    - { id: b, text: "An interface with only pay(), and copy validateVpa() into each provider" }
+    - { id: c, text: "One concrete class with an if/else on the provider name inside pay()" }
+    - { id: d, text: "A static utility class with all providers' pay() methods" }
+  explanation: >
+    An abstract class can hold shared code and state (fields) while forcing each subclass to
+    write its own pay(). An interface cannot hold instance fields like transactionCount.
+  example: >
+    PhonePe and GPay both check that a VPA looks like name@bank the same way; only the actual
+    payment call differs.
+  references:
+    - {
+        title: "Oracle Java Tutorials: Abstract methods and classes",
+        url: "https://docs.oracle.com/javase/tutorial/java/IandI/abstract.html",
+      }
+  tags: [fintech]
+
+- id: oop-em-iface-06
+  topic: interfaces-and-abstract-classes
+  kind: code
+  difficulty: 3
+  prompt: |
+    Does this compile?
+    ```java
+    interface Shape {
+        double area();
+    }
+
+    class Square implements Shape {
+        double side = 2;
+        double area() { return side * side; }
+    }
+    ```
+  options:
+    - { id: a, text: "Yes, area() returns 4.0" }
+    - { id: b, text: "Yes, interface methods are package-private by default" }
+    - { id: c, text: "No, side must be declared final" }
+    - {
+        id: d,
+        text: "No, area() must be public because interface methods are public",
+        correct: true,
+      }
+  explanation: >
+    Interface methods are implicitly public. An implementing method cannot have weaker access,
+    so Square's area() without public is a compile error. Writing public double area() fixes it.
+  references:
+    - {
+        title: "Oracle Java Tutorials: Defining an interface",
+        url: "https://docs.oracle.com/javase/tutorial/java/IandI/interfaceDef.html",
+      }
+  tags: [service]
+
+- id: oop-em-iface-07
+  topic: interfaces-and-abstract-classes
+  kind: scenario
+  difficulty: 2
+  prompt: |
+    SmartWatch already extends a Device class. It must also support tap-to-pay and step
+    tracking, and the payment code should accept any payable gadget. What is the cleanest design?
+  options:
+    - { id: a, text: "Make SmartWatch also extend PaymentDevice and Tracker classes" }
+    - { id: b, text: "Copy the payment and tracking code into Device so every device has it" }
+    - {
+        id: c,
+        text: "Create Payable and Trackable interfaces and have SmartWatch implement both",
+        correct: true,
+      }
+    - { id: d, text: "Make Device an interface and delete the Device class" }
+  explanation: >
+    A Java class can extend only one class but implement many interfaces. Payable and Trackable
+    add the two abilities, and payment code can accept any Payable without caring what it is.
+  references:
+    - {
+        title: "Oracle Java Tutorials: Interfaces",
+        url: "https://docs.oracle.com/javase/tutorial/java/IandI/createinterface.html",
+      }
+  tags: [fintech]

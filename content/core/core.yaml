@@ -39,7 +39,16 @@ groups:
         levels:
           emerging:
             papers: 2
-            topics: [processes vs threads, scheduling basics, memory basics]
+            topics:
+              [
+                what an OS does,
+                processes vs threads,
+                process states and PCB,
+                context switch,
+                user vs kernel mode and system calls,
+                scheduling basics,
+                memory basics,
+              ]
           proficient:
             papers: 2
             topics: ["synchronisation: mutex, semaphore", deadlocks, virtual memory and paging]
@@ -78,10 +87,24 @@ groups:
         levels:
           emerging:
             papers: 2
-            topics: [four pillars, classes and objects, composition vs inheritance]
+            topics:
+              [
+                classes and objects,
+                four pillars,
+                access modifiers,
+                overloading vs overriding,
+                interfaces and abstract classes,
+                composition vs inheritance,
+                SOLID basics,
+              ]
           proficient:
             papers: 2
-            topics: [SOLID, common design patterns, interfaces and abstract classes]
+            topics:
+              [
+                SOLID in practice,
+                common design patterns,
+                "association, aggregation and composition",
+              ]
           advanced:
             papers: 2
             topics: [low-level design scenarios, pattern trade-offs]

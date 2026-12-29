@@ -1,0 +1,186 @@
+- id: oop-em-compose-01
+  topic: composition-vs-inheritance
+  kind: concept
+  difficulty: 1
+  prompt: |
+    "A Car has an Engine." Which relationship is this, and how is it usually coded?
+  options:
+    - { id: a, text: "Inheritance: class Car extends Engine" }
+    - { id: b, text: "Composition: Car holds an Engine as a field", correct: true }
+    - { id: c, text: "Inheritance: class Engine extends Car" }
+    - { id: d, text: "Polymorphism: Car overrides Engine's methods" }
+  explanation: >
+    "Has-a" means composition: one object contains another as a field. "Is-a" means
+    inheritance. A car is not an engine, so Car should not extend Engine.
+  references:
+    - {
+        title: "Wikipedia: Composition over inheritance",
+        url: "https://en.wikipedia.org/wiki/Composition_over_inheritance",
+      }
+  tags: [fintech, service]
+
+- id: oop-em-compose-02
+  topic: composition-vs-inheritance
+  kind: scenario
+  difficulty: 2
+  prompt: |
+    A fintech interviewer asks: "Design a Car. Every car has an engine. Sedan and SUV are
+    models of car." Which class design is best?
+  options:
+    - { id: a, text: "Engine extends Car; Sedan and SUV extend Engine" }
+    - { id: b, text: "Car extends Engine; Sedan and SUV extend Car" }
+    - { id: c, text: "Sedan and SUV extend Car; Car has an Engine field", correct: true }
+    - { id: d, text: "One Car class with boolean fields isSedan, isSuv and hasEngine" }
+  explanation: >
+    A Sedan is a Car, so inheritance fits there. A Car has an Engine, so the engine is a field
+    (composition). This also lets you swap a petrol engine for an electric one without new car
+    classes.
+  references:
+    - {
+        title: "Wikipedia: Composition over inheritance",
+        url: "https://en.wikipedia.org/wiki/Composition_over_inheritance",
+      }
+  tags: [fintech]
+
+- id: oop-em-compose-03
+  topic: composition-vs-inheritance
+  kind: concept
+  difficulty: 2
+  prompt: |
+    Why do many teams say "favour composition over inheritance"?
+  options:
+    - {
+        id: a,
+        text: "Composition keeps classes loosely coupled and lets you swap parts, even at run time",
+        correct: true,
+      }
+    - { id: b, text: "Inheritance is not supported in modern Java" }
+    - { id: c, text: "Composition always runs faster than inheritance" }
+    - { id: d, text: "Composition lets one class extend many classes" }
+  explanation: >
+    With inheritance, a child is tied to every detail of its parent, and changes to the parent
+    can break it. With composition you hold a part behind an interface and can replace it
+    without touching the class.
+  references:
+    - {
+        title: "Wikipedia: Composition over inheritance",
+        url: "https://en.wikipedia.org/wiki/Composition_over_inheritance",
+      }
+  tags: [product]
+
+- id: oop-em-compose-04
+  topic: composition-vs-inheritance
+  kind: scenario
+  difficulty: 3
+  prompt: |
+    To get storage for free, a developer writes `class OrderQueue extends ArrayList<Order>`.
+    Orders must be served strictly first-in, first-out. What is the main problem?
+  options:
+    - { id: a, text: "ArrayList cannot store custom objects like Order" }
+    - { id: b, text: "OrderQueue will use more memory than ArrayList" }
+    - { id: c, text: "Java does not allow extending library classes" }
+    - {
+        id: d,
+        text: "Callers can use any ArrayList method, like add(0, order) or remove(i), and break the FIFO rule",
+        correct: true,
+      }
+  explanation: >
+    Inheriting exposes every public method of the parent, including ones that break the
+    queue's rules. Holding a private list and offering only enqueue() and dequeue() keeps the
+    rules safe.
+  example: >
+    Like a Zomato order queue where anyone could push their order to the front: the kitchen's
+    first-come, first-served rule is gone.
+  references:
+    - {
+        title: "Wikipedia: Composition over inheritance",
+        url: "https://en.wikipedia.org/wiki/Composition_over_inheritance",
+      }
+  tags: [product]
+
+- id: oop-em-compose-05
+  topic: composition-vs-inheritance
+  kind: code
+  difficulty: 1
+  prompt: |
+    What does this print?
+    ```java
+    class Engine {
+        String start() { return "Engine on"; }
+    }
+
+    class Car {
+        private final Engine engine = new Engine();
+        String start() { return engine.start() + ", car moving"; }
+    }
+
+    public class Main {
+        public static void main(String[] args) {
+            System.out.println(new Car().start());
+        }
+    }
+    ```
+  options:
+    - { id: a, text: "car moving" }
+    - { id: b, text: "Engine on, car moving", correct: true }
+    - { id: c, text: "Compile error: Car does not extend Engine" }
+    - { id: d, text: "Engine on" }
+  explanation: >
+    Car holds an Engine and passes part of the work to it (delegation). No inheritance is
+    needed: Car calls engine.start() and adds its own text.
+  references:
+    - {
+        title: "Wikipedia: Composition over inheritance",
+        url: "https://en.wikipedia.org/wiki/Composition_over_inheritance",
+      }
+  tags: [fintech]
+
+- id: oop-em-compose-06
+  topic: composition-vs-inheritance
+  kind: concept
+  difficulty: 1
+  prompt: |
+    Which pair is a good fit for inheritance (an "is-a" relationship)?
+  options:
+    - { id: a, text: "Order and DeliveryAddress" }
+    - { id: b, text: "Car and Engine" }
+    - { id: c, text: "SavingsAccount and Account", correct: true }
+    - { id: d, text: "Customer and Wallet" }
+  explanation: >
+    A savings account is an account, so SavingsAccount extends Account makes sense. The other
+    pairs are "has-a": an order has an address, a car has an engine, a customer has a wallet.
+  references:
+    - {
+        title: "Oracle Java Tutorials: Inheritance",
+        url: "https://docs.oracle.com/javase/tutorial/java/IandI/subclasses.html",
+      }
+  tags: [fintech, service]
+
+- id: oop-em-compose-07
+  topic: composition-vs-inheritance
+  kind: scenario
+  difficulty: 2
+  prompt: |
+    A food delivery Order must notify the customer. Today it is SMS; soon some users will pick
+    WhatsApp or push notifications, and they can switch any time. Which design is best?
+  options:
+    - {
+        id: a,
+        text: "Order holds a Notifier interface field, and SmsNotifier, WhatsAppNotifier etc. implement it",
+        correct: true,
+      }
+    - { id: b, text: "Create SmsOrder, WhatsAppOrder and PushOrder subclasses of Order" }
+    - { id: c, text: "Make Order extend SmsSender, and add WhatsApp later with another extends" }
+    - { id: d, text: "Put an if/else on a channel string inside every Order method" }
+  explanation: >
+    With composition, Order just calls notifier.send() and the real channel can be swapped per
+    user, even at run time. Subclasses per channel would multiply classes and could not change
+    once the order object exists.
+  example: >
+    Swiggy can message you on SMS today and WhatsApp tomorrow without changing how an order works.
+  references:
+    - {
+        title: "Wikipedia: Composition over inheritance",
+        url: "https://en.wikipedia.org/wiki/Composition_over_inheritance",
+      }
+  tags: [product]

@@ -1,0 +1,210 @@
+- id: oop-em-overload-01
+  topic: overloading-vs-overriding
+  kind: compare
+  difficulty: 1
+  prompt: |
+    Which statement correctly compares method overloading and method overriding?
+  options:
+    - {
+        id: a,
+        text: "Overloading: same name, different parameters, decided at compile time. Overriding: subclass redefines the same signature, decided at run time.",
+        correct: true,
+      }
+    - {
+        id: b,
+        text: "Overloading: subclass redefines a method. Overriding: same name with different parameters in one class.",
+      }
+    - { id: c, text: "Both need inheritance and are decided at run time" }
+    - {
+        id: d,
+        text: "Overloading changes only the return type; overriding changes only the parameters",
+      }
+  explanation: >
+    Overloading gives one class several methods with the same name but different parameter
+    lists; the compiler picks one. Overriding lets a subclass replace a parent method with the
+    same signature; the JVM picks by the real object at run time.
+  references:
+    - {
+        title: "Oracle Java Tutorials: Defining methods (overloading)",
+        url: "https://docs.oracle.com/javase/tutorial/java/javaOO/methods.html",
+      }
+    - {
+        title: "Oracle Java Tutorials: Overriding and hiding methods",
+        url: "https://docs.oracle.com/javase/tutorial/java/IandI/override.html",
+      }
+  tags: [service, fintech]
+
+- id: oop-em-overload-02
+  topic: overloading-vs-overriding
+  kind: code
+  difficulty: 2
+  prompt: |
+    Does this compile?
+    ```java
+    class Calc {
+        int total(int a, int b) { return a + b; }
+        double total(int a, int b) { return a + b; }
+    }
+    ```
+  options:
+    - { id: a, text: "Yes, Java picks the version by the return type you need" }
+    - { id: b, text: "Yes, but only the double version can be called" }
+    - { id: c, text: "Yes, this is valid overloading" }
+    - { id: d, text: "No, the method total(int, int) is already defined", correct: true }
+  explanation: >
+    Overloads must differ in their parameter lists. The return type is not part of the method
+    signature, so these two methods clash and the code does not compile.
+  references:
+    - {
+        title: "Oracle Java Tutorials: Defining methods (overloading)",
+        url: "https://docs.oracle.com/javase/tutorial/java/javaOO/methods.html",
+      }
+  tags: [service]
+
+- id: oop-em-overload-03
+  topic: overloading-vs-overriding
+  kind: code
+  difficulty: 3
+  prompt: |
+    What does this print?
+    ```java
+    public class Main {
+        static void show(int x)    { System.out.println("int"); }
+        static void show(double x) { System.out.println("double"); }
+        static void show(Object x) { System.out.println("Object"); }
+
+        public static void main(String[] args) {
+            show(10L);
+        }
+    }
+    ```
+  options:
+    - { id: a, text: "int" }
+    - { id: b, text: "double", correct: true }
+    - { id: c, text: "Object" }
+    - { id: d, text: "Compile error: no show(long) method" }
+  explanation: >
+    Java first looks for a match without boxing. A long cannot narrow to int, but it can widen
+    to double, so show(double) wins. Boxing to Long for show(Object) is tried only if no
+    widening match exists.
+  references:
+    - {
+        title: "Oracle Java Tutorials: Defining methods (overloading)",
+        url: "https://docs.oracle.com/javase/tutorial/java/javaOO/methods.html",
+      }
+  tags: [product]
+
+- id: oop-em-overload-04
+  topic: overloading-vs-overriding
+  kind: scenario
+  difficulty: 1
+  prompt: |
+    In a Swiggy app, DeliveryFee has calculate(km) and calculate(km, isRaining) in the same
+    class. A subclass GoldMemberFee writes its own calculate(km) that returns 0.
+    Which terms describe these two things, in order?
+  options:
+    - { id: a, text: "Overriding, then overloading" }
+    - { id: b, text: "Encapsulation, then inheritance" }
+    - { id: c, text: "Overloading, then overriding", correct: true }
+    - { id: d, text: "Overloading both times" }
+  explanation: >
+    Two calculate methods with different parameters in one class are overloads. A subclass
+    giving its own body for the same calculate(km) signature is overriding.
+  example: >
+    Gold members see free delivery for the same order that costs others Rs 30: same question
+    (what's the fee?), different answer by member type.
+  references:
+    - {
+        title: "Oracle Java Tutorials: Overriding and hiding methods",
+        url: "https://docs.oracle.com/javase/tutorial/java/IandI/override.html",
+      }
+  tags: [product]
+
+- id: oop-em-overload-05
+  topic: overloading-vs-overriding
+  kind: concept
+  difficulty: 2
+  prompt: |
+    A parent class has `static void info()` and a subclass declares its own `static void info()`.
+    What is this called in Java?
+  options:
+    - { id: a, text: "Overriding, so the call is decided at run time" }
+    - { id: b, text: "Method hiding; the call is decided by the reference type", correct: true }
+    - { id: c, text: "Overloading, because static methods are different" }
+    - { id: d, text: "A compile error; subclasses cannot reuse static method names" }
+  explanation: >
+    Static methods belong to the class, not the object, so they cannot be overridden. A static
+    method with the same signature in a subclass hides the parent's one, and the compiler
+    chooses based on the declared type.
+  references:
+    - {
+        title: "Oracle Java Tutorials: Overriding and hiding methods",
+        url: "https://docs.oracle.com/javase/tutorial/java/IandI/override.html",
+      }
+  tags: [service]
+
+- id: oop-em-overload-06
+  topic: overloading-vs-overriding
+  kind: concept
+  difficulty: 1
+  prompt: |
+    What does the @Override annotation do in Java?
+  options:
+    - { id: a, text: "It makes the method run faster" }
+    - { id: b, text: "It lets a subclass override a final method" }
+    - { id: c, text: "It turns an overload into an override at run time" }
+    - {
+        id: d,
+        text: "It asks the compiler to check that the method really overrides a parent method",
+        correct: true,
+      }
+  explanation: >
+    @Override is a safety check. If you misspell the name or change the parameters, the
+    compiler gives an error instead of quietly creating a new method.
+  references:
+    - {
+        title: "Oracle Java Tutorials: Overriding and hiding methods",
+        url: "https://docs.oracle.com/javase/tutorial/java/IandI/override.html",
+      }
+  tags: [service]
+
+- id: oop-em-overload-07
+  topic: overloading-vs-overriding
+  kind: code
+  difficulty: 2
+  prompt: |
+    What does this print?
+    ```java
+    class Fee {
+        int amount() { return 20; }
+    }
+
+    class RainFee extends Fee {
+        @Override
+        int amount() { return super.amount() + 10; }
+    }
+
+    public class Main {
+        public static void main(String[] args) {
+            Fee f = new RainFee();
+            System.out.println(f.amount());
+        }
+    }
+    ```
+  options:
+    - { id: a, text: "20" }
+    - { id: b, text: "30", correct: true }
+    - { id: c, text: "10" }
+    - { id: d, text: "StackOverflowError" }
+  explanation: >
+    f points to a RainFee, so RainFee's overriding amount() runs. Inside it, super.amount()
+    calls the parent's version, which returns 20, and 10 is added to give 30.
+  example: >
+    Like a delivery app adding a rain surcharge on top of the normal fee instead of rewriting
+    the whole fee rule.
+  references:
+    - {
+        title: "Oracle Java Tutorials: Using the keyword super",
+        url: "https://docs.oracle.com/javase/tutorial/java/IandI/super.html",
+      }
+  tags: [product]

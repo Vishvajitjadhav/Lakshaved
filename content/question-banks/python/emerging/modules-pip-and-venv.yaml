@@ -1,0 +1,125 @@
+# Python · Emerging · modules, pip and virtual environments
+- id: py-em-modules-01
+  topic: modules-pip-and-venv
+  kind: concept
+  difficulty: 1
+  prompt: What problem does a virtual environment (venv) solve?
+  options:
+    - { id: a, text: It makes Python code run faster }
+    - { id: b, text: It gives each project its own Python packages and versions, correct: true }
+    - { id: c, text: It compiles Python into a .exe file }
+    - { id: d, text: It hides your source code from other users }
+  explanation: >
+    A venv is a separate folder of installed packages for one project.
+    Project A can use Django 4 and project B Django 5 on the same laptop without conflict.
+  example: Like separate tiffin boxes for each family member, so one person's pickle does not spill into another's rice.
+  references:
+    - {
+        title: "Python docs: Virtual environments and packages",
+        url: "https://docs.python.org/3/tutorial/venv.html",
+      }
+
+- id: py-em-modules-02
+  topic: modules-pip-and-venv
+  kind: concept
+  difficulty: 1
+  prompt: Which command creates a virtual environment in a folder named .venv?
+  options:
+    - { id: a, text: pip install venv .venv }
+    - { id: b, text: python venv create .venv }
+    - { id: c, text: pip -m venv .venv }
+    - { id: d, text: python -m venv .venv, correct: true }
+  explanation: >
+    venv is a standard library module, so you run it with python -m venv followed by the folder name.
+    Then activate it before installing packages.
+  references:
+    - { title: "Python docs: venv module", url: "https://docs.python.org/3/library/venv.html" }
+
+- id: py-em-modules-03
+  topic: modules-pip-and-venv
+  kind: code
+  difficulty: 2
+  prompt: |
+    utils.py contains:
+    ```python
+    print(__name__)
+    ```
+    main.py contains import utils. What does the terminal show when you run python main.py?
+  options:
+    - { id: a, text: utils, correct: true }
+    - { id: b, text: __main__ }
+    - { id: c, text: main }
+    - { id: d, text: utils.py }
+  explanation: >
+    When a file is imported, __name__ is set to its module name, here "utils".
+    Only the file you run directly gets __name__ == "__main__", which is why scripts use that check.
+  references:
+    - { title: "Python docs: __main__", url: "https://docs.python.org/3/library/__main__.html" }
+
+- id: py-em-modules-04
+  topic: modules-pip-and-venv
+  kind: scenario
+  difficulty: 1
+  prompt: |
+    You shared a requirements.txt made with pip freeze. A new teammate has created and activated a venv.
+    Which command installs the exact same package versions?
+  options:
+    - { id: a, text: pip install requirements.txt }
+    - { id: b, text: pip freeze requirements.txt }
+    - { id: c, text: pip install -r requirements.txt, correct: true }
+    - { id: d, text: python requirements.txt }
+  explanation: >
+    The -r flag tells pip to read package names and pinned versions from the file.
+    pip freeze only writes the list of installed packages; it does not install anything.
+  references:
+    - {
+        title: "Python docs: Managing packages with pip",
+        url: "https://docs.python.org/3/tutorial/venv.html#managing-packages-with-pip",
+      }
+  tags: [service]
+
+- id: py-em-modules-05
+  topic: modules-pip-and-venv
+  kind: code
+  difficulty: 3
+  prompt: |
+    config.py has print("loaded") at the top. main.py runs import config two times, on two lines.
+    How many times is "loaded" printed?
+  options:
+    - { id: a, text: Two times }
+    - { id: b, text: "Zero times, because imports never run code" }
+    - { id: c, text: "It raises ImportError on the second import" }
+    - { id: d, text: "Once, because Python caches imported modules in sys.modules", correct: true }
+  explanation: >
+    The first import runs the module's code and stores the module in sys.modules.
+    Later imports find it there and reuse it without running the code again.
+  references:
+    - {
+        title: "Python docs: More on modules",
+        url: "https://docs.python.org/3/tutorial/modules.html#more-on-modules",
+      }
+
+- id: py-em-modules-06
+  topic: modules-pip-and-venv
+  kind: scenario
+  difficulty: 2
+  prompt: |
+    You save your practice script as random.py. Inside it, import random and then random.randint(1, 6)
+    fails with AttributeError. What is the cause?
+  options:
+    - { id: a, text: The random module was removed in Python 3.12 }
+    - {
+        id: b,
+        text: "Your own random.py is imported instead of the standard one, because the script's folder is searched first",
+        correct: true,
+      }
+    - { id: c, text: randint needs pip install random first }
+    - { id: d, text: You must write from random import * to use randint }
+  explanation: >
+    The script's folder comes first in sys.path, so Python imports your file, which has no randint.
+    Never name your files after standard modules such as random, json or math.
+  references:
+    - {
+        title: "Python docs: The module search path",
+        url: "https://docs.python.org/3/tutorial/modules.html#the-module-search-path",
+      }

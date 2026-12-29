@@ -1,0 +1,161 @@
+- id: os-em-pcb-01
+  topic: process-states-and-pcb
+  kind: concept
+  difficulty: 1
+  prompt: |
+    Which of these is NOT stored in a Process Control Block (PCB)?
+  options:
+    - { id: a, text: "Process ID and current state" }
+    - { id: b, text: "Saved program counter and CPU registers" }
+    - { id: c, text: "The full source code of the program", correct: true }
+    - { id: d, text: "The list of open files" }
+  explanation: >
+    The PCB is the kernel's record for one process: its ID, state, saved registers and program
+    counter, memory details, open files and scheduling info. The program's code lives in the
+    process's memory, not in the PCB, and source code is not kept at all.
+  example: >
+    Like an IRCTC PNR record: it tracks your status, seat and journey details, not the train itself.
+  references:
+    - {
+        title: "Wikipedia: Process control block",
+        url: "https://en.wikipedia.org/wiki/Process_control_block",
+      }
+  tags: [service]
+
+- id: os-em-pcb-02
+  topic: process-states-and-pcb
+  kind: code
+  difficulty: 1
+  prompt: |
+    The user has not typed anything yet. In which state is this process while it waits at input()?
+    ```python
+    name = input("Enter your name: ")
+    print("Thanks,", name)
+    ```
+  options:
+    - { id: a, text: "Waiting (blocked)", correct: true }
+    - { id: b, text: "Running" }
+    - { id: c, text: "Ready" }
+    - { id: d, text: "Terminated" }
+  explanation: >
+    The process cannot continue until the keyboard gives data, so the OS puts it in the waiting
+    (blocked) state and runs something else. When input arrives, it moves to ready, not straight to running.
+  references:
+    - { title: "Wikipedia: Process state", url: "https://en.wikipedia.org/wiki/Process_state" }
+
+- id: os-em-pcb-03
+  topic: process-states-and-pcb
+  kind: concept
+  difficulty: 1
+  prompt: |
+    A process is running when its time slice ends and a timer interrupt fires.
+    Which state does the OS move it to?
+  options:
+    - { id: a, text: "Waiting" }
+    - { id: b, text: "Terminated" }
+    - { id: c, text: "New" }
+    - { id: d, text: "Ready", correct: true }
+  explanation: >
+    The process still has work and needs only the CPU, so it goes back to the ready queue. A process
+    moves to waiting only when it must wait for an event, such as I/O.
+  references:
+    - {
+        title: "OSTEP: The abstraction of a process",
+        url: "https://pages.cs.wisc.edu/~remzi/OSTEP/cpu-intro.pdf",
+      }
+
+- id: os-em-pcb-04
+  topic: process-states-and-pcb
+  kind: concept
+  difficulty: 2
+  prompt: |
+    In the basic process state model, which state change does NOT happen?
+  options:
+    - { id: a, text: "Waiting to Running", correct: true }
+    - { id: b, text: "Ready to Running" }
+    - { id: c, text: "Running to Waiting" }
+    - { id: d, text: "Waiting to Ready" }
+  explanation: >
+    When the event a waiting process needs is done, it moves to ready. Only the scheduler moves a
+    process from ready to running, so waiting never jumps straight to running.
+  references:
+    - { title: "Wikipedia: Process state", url: "https://en.wikipedia.org/wiki/Process_state" }
+    - {
+        title: "OSTEP: The abstraction of a process",
+        url: "https://pages.cs.wisc.edu/~remzi/OSTEP/cpu-intro.pdf",
+      }
+
+- id: os-em-pcb-05
+  topic: process-states-and-pcb
+  kind: scenario
+  difficulty: 2
+  prompt: |
+    An IRCTC server process asks the disk for a passenger's booking record and is blocked.
+    The disk read now finishes. In the basic five-state model, what happens to the process next?
+  options:
+    - { id: a, text: "It starts running at once, stopping whatever is on the CPU" }
+    - {
+        id: b,
+        text: "It moves to the ready queue and waits for the scheduler to give it the CPU",
+        correct: true,
+      }
+    - { id: c, text: "It is terminated because its I/O is complete" }
+    - { id: d, text: "It stays waiting until the user refreshes the page" }
+  explanation: >
+    I/O completion moves the process from waiting to ready. The scheduler then decides when it
+    actually runs, so it does not grab the CPU by itself.
+  references:
+    - { title: "Wikipedia: Process state", url: "https://en.wikipedia.org/wiki/Process_state" }
+  tags: [service]
+
+- id: os-em-pcb-06
+  topic: process-states-and-pcb
+  kind: concept
+  difficulty: 2
+  prompt: |
+    On Linux, a parent process exits while its child is still running. What happens to the child?
+  options:
+    - { id: a, text: "The child is killed at once" }
+    - { id: b, text: "The child becomes a zombie immediately" }
+    - {
+        id: c,
+        text: "The child keeps running and is adopted by init (PID 1) or a subreaper",
+        correct: true,
+      }
+    - { id: d, text: "The child becomes part of the kernel" }
+  explanation: >
+    A child whose parent has died is an orphan. The kernel gives it a new parent, init or a
+    subreaper process, which will collect its exit status when it ends.
+  references:
+    - { title: "Wikipedia: Orphan process", url: "https://en.wikipedia.org/wiki/Orphan_process" }
+
+- id: os-em-pcb-07
+  topic: process-states-and-pcb
+  kind: code
+  difficulty: 3
+  prompt: |
+    While the parent sleeps, how does `ps` show the child?
+    ```c
+    #include <stdlib.h>
+    #include <unistd.h>
+
+    int main(void) {
+        pid_t pid = fork();
+        if (pid == 0) {
+            exit(0);      // child ends at once
+        }
+        sleep(60);        // parent never calls wait()
+        return 0;
+    }
+    ```
+  options:
+    - { id: a, text: "Running" }
+    - { id: b, text: "Orphan, adopted by init" }
+    - { id: c, text: "Sleeping, waiting for I/O" }
+    - { id: d, text: "Zombie (defunct)", correct: true }
+  explanation: >
+    The child has finished, but its parent has not read its exit status with wait(). The kernel keeps
+    a small entry for it until then, and ps shows it as Z or defunct. Calling wait() removes it.
+  references:
+    - { title: "Wikipedia: Zombie process", url: "https://en.wikipedia.org/wiki/Zombie_process" }
+    - { title: "man7: wait(2)", url: "https://man7.org/linux/man-pages/man2/wait.2.html" }

@@ -1,0 +1,276 @@
+- id: oop-em-srp-01
+  topic: solid-basics
+  kind: concept
+  difficulty: 1
+  prompt: |
+    What does the S in SOLID, the Single Responsibility Principle, say?
+  options:
+    - { id: a, text: "A class should have only one reason to change", correct: true }
+    - { id: b, text: "A class should have only one method" }
+    - { id: c, text: "A program should create only one object of each class" }
+    - { id: d, text: "Each class should be written by a single developer" }
+  explanation: >
+    SRP means a class does one job, so only one kind of change should force you to edit it.
+    It does not limit the number of methods; all of them just serve that one job.
+  references:
+    - {
+        title: "Wikipedia: Single-responsibility principle",
+        url: "https://en.wikipedia.org/wiki/Single-responsibility_principle",
+      }
+    - { title: "Wikipedia: SOLID", url: "https://en.wikipedia.org/wiki/SOLID" }
+  tags: [product, fintech]
+
+- id: oop-em-srp-02
+  topic: solid-basics
+  kind: scenario
+  difficulty: 2
+  prompt: |
+    An Invoice class calculates the GST total, saves the invoice to the database and emails a
+    PDF to the customer. Which principle does this break, and what is the simple fix?
+  options:
+    - { id: a, text: "Open/Closed; make Invoice final" }
+    - { id: b, text: "Liskov Substitution; add a subclass for each customer type" }
+    - {
+        id: c,
+        text: "Single Responsibility; split into InvoiceCalculator, InvoiceRepository and InvoiceMailer",
+        correct: true,
+      }
+    - { id: d, text: "Interface Segregation; rename the methods to be shorter" }
+  explanation: >
+    Tax rules, database changes and email changes are three different reasons to edit one
+    class. Splitting them gives each class one job, so a change in email code cannot break the
+    GST calculation.
+  references:
+    - {
+        title: "Wikipedia: Single-responsibility principle",
+        url: "https://en.wikipedia.org/wiki/Single-responsibility_principle",
+      }
+  tags: [fintech, service]
+
+- id: oop-em-ocp-01
+  topic: solid-basics
+  kind: concept
+  difficulty: 1
+  prompt: |
+    The O in SOLID is the Open/Closed Principle. What does it mean?
+  options:
+    - { id: a, text: "Classes should be public (open) and fields private (closed)" }
+    - { id: b, text: "A file should be closed after it is opened" }
+    - { id: c, text: "Code should be open source and closed to paid users" }
+    - {
+        id: d,
+        text: "Code should be open for extension but closed for modification",
+        correct: true,
+      }
+  explanation: >
+    You should be able to add new behaviour by adding new code, such as a new class, without
+    editing code that already works and is tested.
+  references:
+    - {
+        title: "Wikipedia: Open–closed principle",
+        url: "https://en.wikipedia.org/wiki/Open%E2%80%93closed_principle",
+      }
+  tags: [product]
+
+- id: oop-em-ocp-02
+  topic: solid-basics
+  kind: scenario
+  difficulty: 2
+  prompt: |
+    A shopping app's applyDiscount() has a growing if/else chain: Diwali offer, bank card offer,
+    first-order offer. Every new offer means editing and re-testing this method.
+    Which change follows the Open/Closed Principle?
+  options:
+    - { id: a, text: "Move the if/else chain into a bigger utility class" }
+    - {
+        id: b,
+        text: "Create a DiscountRule interface with one class per offer, and add new offers as new classes",
+        correct: true,
+      }
+    - { id: c, text: "Replace the if/else chain with a switch statement" }
+    - { id: d, text: "Copy applyDiscount() for each festival season" }
+  explanation: >
+    With one class per offer behind a common interface, a new offer is a new class. The
+    existing, tested offers and the checkout code stay untouched.
+  example: >
+    During a Big Billion Days sale, adding an HDFC card offer should not risk breaking the
+    Diwali offer that is already live.
+  references:
+    - {
+        title: "Wikipedia: Open–closed principle",
+        url: "https://en.wikipedia.org/wiki/Open%E2%80%93closed_principle",
+      }
+  tags: [product]
+
+- id: oop-em-lsp-01
+  topic: solid-basics
+  kind: concept
+  difficulty: 2
+  prompt: |
+    The L in SOLID is the Liskov Substitution Principle. Which statement matches it?
+  options:
+    - {
+        id: a,
+        text: "Objects of a subclass should work anywhere the parent class is expected, without breaking the program",
+        correct: true,
+      }
+    - { id: b, text: "A subclass must override every method of its parent" }
+    - { id: c, text: "A class should never have more than one subclass" }
+    - { id: d, text: "Subclasses should be stored in a separate package from the parent" }
+  explanation: >
+    If code works with a parent type, it must keep working when given any subclass object. A
+    subclass may add behaviour, but it must not break the promises the parent makes.
+  references:
+    - {
+        title: "Wikipedia: Liskov substitution principle",
+        url: "https://en.wikipedia.org/wiki/Liskov_substitution_principle",
+      }
+  tags: [product]
+
+- id: oop-em-lsp-02
+  topic: solid-basics
+  kind: code
+  difficulty: 3
+  prompt: |
+    Code that calls fly() on any Bird now crashes when it gets a Penguin.
+    Which SOLID principle does this design break?
+    ```java
+    class Bird {
+        void fly() { System.out.println("Flying"); }
+    }
+
+    class Penguin extends Bird {
+        @Override
+        void fly() { throw new UnsupportedOperationException("Cannot fly"); }
+    }
+    ```
+  options:
+    - { id: a, text: "Single Responsibility" }
+    - { id: b, text: "Open/Closed" }
+    - { id: c, text: "Dependency Inversion" }
+    - { id: d, text: "Liskov Substitution", correct: true }
+  explanation: >
+    A Penguin cannot replace a Bird safely, because Bird promises fly() works. A better model
+    puts fly() only on a FlyingBird type, so Penguin never makes that promise.
+  references:
+    - {
+        title: "Wikipedia: Liskov substitution principle",
+        url: "https://en.wikipedia.org/wiki/Liskov_substitution_principle",
+      }
+  tags: [product, service]
+
+- id: oop-em-isp-01
+  topic: solid-basics
+  kind: concept
+  difficulty: 1
+  prompt: |
+    The I in SOLID is the Interface Segregation Principle. What does it say?
+  options:
+    - { id: a, text: "Every class must implement at least one interface" }
+    - { id: b, text: "Interfaces should be kept in a separate module from classes" }
+    - {
+        id: c,
+        text: "Clients should not be forced to depend on methods they do not use",
+        correct: true,
+      }
+    - { id: d, text: "An interface should have exactly one method" }
+  explanation: >
+    Prefer several small, focused interfaces over one big one. Then a class implements only
+    what it really needs. Small does not have to mean exactly one method.
+  references:
+    - {
+        title: "Wikipedia: Interface segregation principle",
+        url: "https://en.wikipedia.org/wiki/Interface_segregation_principle",
+      }
+  tags: [product]
+
+- id: oop-em-isp-02
+  topic: solid-basics
+  kind: scenario
+  difficulty: 2
+  prompt: |
+    A basic printer class is forced to implement this interface, and it throws an exception
+    from scan() and fax() because it cannot do them. What is the best fix?
+    ```java
+    interface Machine {
+        void print();
+        void scan();
+        void fax();
+    }
+    ```
+  options:
+    - {
+        id: a,
+        text: "Split it into Printer, Scanner and Fax interfaces; each class implements only what it supports",
+        correct: true,
+      }
+    - { id: b, text: "Keep Machine and leave scan() and fax() empty in the basic printer" }
+    - { id: c, text: "Add a boolean canScan to Machine and check it everywhere" }
+    - { id: d, text: "Make Machine an abstract class instead of an interface" }
+  explanation: >
+    This is a fat interface, which breaks Interface Segregation. Small interfaces let a basic
+    printer implement only Printer, while an all-in-one machine implements all three.
+  references:
+    - {
+        title: "Wikipedia: Interface segregation principle",
+        url: "https://en.wikipedia.org/wiki/Interface_segregation_principle",
+      }
+  tags: [service]
+
+- id: oop-em-dip-01
+  topic: solid-basics
+  kind: concept
+  difficulty: 2
+  prompt: |
+    The D in SOLID is the Dependency Inversion Principle. What does it say?
+  options:
+    - { id: a, text: "Low-level classes should create the high-level classes they serve" }
+    - {
+        id: b,
+        text: "High-level code should depend on abstractions (interfaces), not on concrete low-level classes",
+        correct: true,
+      }
+    - { id: c, text: "Every class should depend on as few other classes as possible, ideally none" }
+    - { id: d, text: "Dependencies should be listed in reverse order in the build file" }
+  explanation: >
+    Business logic should talk to an interface, such as PaymentGateway, not to a specific
+    class like RazorpayClient. Then the real implementation can be swapped or faked in tests.
+  references:
+    - {
+        title: "Wikipedia: Dependency inversion principle",
+        url: "https://en.wikipedia.org/wiki/Dependency_inversion_principle",
+      }
+  tags: [fintech, product]
+
+- id: oop-em-dip-02
+  topic: solid-basics
+  kind: scenario
+  difficulty: 2
+  prompt: |
+    The team wants to move from MySQL to Postgres and to test OrderService without a real
+    database. Which change follows the Dependency Inversion Principle?
+    ```java
+    class OrderService {
+        private final MySqlDatabase db = new MySqlDatabase();
+        // uses db.save(order) ...
+    }
+    ```
+  options:
+    - { id: a, text: "Make MySqlDatabase a static class so it is easy to call" }
+    - { id: b, text: "Make OrderService extend MySqlDatabase" }
+    - { id: c, text: "Add an if/else in OrderService to pick MySQL or Postgres" }
+    - {
+        id: d,
+        text: "Define a Database interface and pass an implementation into OrderService's constructor",
+        correct: true,
+      }
+  explanation: >
+    OrderService should depend on a Database interface and receive the real object from
+    outside. Then Postgres, MySQL or a fake test database can be plugged in without changing
+    OrderService.
+  references:
+    - {
+        title: "Wikipedia: Dependency inversion principle",
+        url: "https://en.wikipedia.org/wiki/Dependency_inversion_principle",
+      }
+  tags: [fintech, service]

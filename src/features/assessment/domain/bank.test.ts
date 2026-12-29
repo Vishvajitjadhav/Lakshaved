@@ -135,7 +135,8 @@ describe("isBankFile", () => {
 describe("subjectTopics", () => {
   it("turns roadmap topics into ids", () => {
     const s = realSubjects();
-    expect(s.os?.emerging).toEqual(["processes-vs-threads", "scheduling-basics", "memory-basics"]);
+    expect(s.os?.emerging).toContain("user-vs-kernel-mode-and-system-calls");
+    expect(s.oop?.emerging).toContain("solid-basics");
     expect(s.python?.emerging).toContain("functions-and-args-kwargs");
   });
 });

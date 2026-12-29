@@ -1,0 +1,176 @@
+- id: os-em-syscall-01
+  topic: user-vs-kernel-mode-and-system-calls
+  kind: concept
+  difficulty: 1
+  prompt: |
+    What is a system call?
+  options:
+    - {
+        id: a,
+        text: "A request from a program to the OS kernel for a service, such as reading a file",
+        correct: true,
+      }
+    - { id: b, text: "A function call between two user programs" }
+    - { id: c, text: "An interrupt sent by the hardware timer" }
+    - { id: d, text: "A library call that never enters the kernel" }
+  explanation: >
+    Programs cannot touch disks, the network or other hardware directly. They ask the kernel through
+    system calls such as read(), write(), fork() and open().
+  references:
+    - { title: "Wikipedia: System call", url: "https://en.wikipedia.org/wiki/System_call" }
+    - { title: "man7: syscalls(2)", url: "https://man7.org/linux/man-pages/man2/syscalls.2.html" }
+  tags: [service]
+
+- id: os-em-syscall-02
+  topic: user-vs-kernel-mode-and-system-calls
+  kind: concept
+  difficulty: 1
+  prompt: |
+    Why does the CPU have separate user mode and kernel mode?
+  options:
+    - { id: a, text: "To make programs run faster in user mode" }
+    - { id: b, text: "So that two users can log in at once" }
+    - {
+        id: c,
+        text: "So a buggy or harmful program cannot directly touch the hardware or other programs' memory",
+        correct: true,
+      }
+    - { id: d, text: "To save electricity when the system is idle" }
+  explanation: >
+    In user mode, risky instructions like direct device access are blocked. Only the kernel runs in
+    kernel mode, so one bad program cannot crash the whole machine or read another's data.
+  example: >
+    Like a bank branch: customers fill slips at the counter, but only staff can open the vault.
+  references:
+    - {
+        title: "OSTEP: Limited direct execution",
+        url: "https://pages.cs.wisc.edu/~remzi/OSTEP/cpu-mechanisms.pdf",
+      }
+    - { title: "Wikipedia: Protection ring", url: "https://en.wikipedia.org/wiki/Protection_ring" }
+
+- id: os-em-syscall-03
+  topic: user-vs-kernel-mode-and-system-calls
+  kind: code
+  difficulty: 1
+  prompt: |
+    Which line makes a system call?
+    ```c
+    int a = 5 + 3;              // line 1
+    size_t len = strlen(name);  // line 2
+    write(1, "hi\n", 3);        // line 3
+    int m = a > 2 ? a : 2;      // line 4
+    ```
+  options:
+    - { id: a, text: "Line 1" }
+    - { id: b, text: "Line 2" }
+    - { id: c, text: "Line 3", correct: true }
+    - { id: d, text: "Line 4" }
+  explanation: >
+    write() asks the kernel to write bytes to file descriptor 1, the standard output. strlen() is a
+    plain library function that only reads memory in user mode, and arithmetic never needs the kernel.
+  references:
+    - { title: "man7: write(2)", url: "https://man7.org/linux/man-pages/man2/write.2.html" }
+
+- id: os-em-syscall-04
+  topic: user-vs-kernel-mode-and-system-calls
+  kind: concept
+  difficulty: 2
+  prompt: |
+    A program running in user mode tries to run a privileged instruction, such as turning off
+    interrupts. What happens?
+  options:
+    - { id: a, text: "The instruction runs normally" }
+    - {
+        id: b,
+        text: "The CPU raises an exception (a trap), and the OS usually ends the program",
+        correct: true,
+      }
+    - { id: c, text: "The CPU quietly switches the program to kernel mode" }
+    - { id: d, text: "The computer restarts" }
+  explanation: >
+    The hardware checks the mode bit before privileged instructions. In user mode it raises a trap,
+    the kernel takes over, and it normally kills the offending program.
+  references:
+    - {
+        title: "OSTEP: Limited direct execution",
+        url: "https://pages.cs.wisc.edu/~remzi/OSTEP/cpu-mechanisms.pdf",
+      }
+
+- id: os-em-syscall-05
+  topic: user-vs-kernel-mode-and-system-calls
+  kind: code
+  difficulty: 2
+  prompt: |
+    Which statement about printf() in this program is correct?
+    ```c
+    #include <stdio.h>
+
+    int main(void) {
+        printf("Namaste\n");
+        return 0;
+    }
+    ```
+  options:
+    - { id: a, text: "printf() is itself a system call" }
+    - { id: b, text: "printf() runs entirely in kernel mode" }
+    - { id: c, text: "printf() puts text on the screen without ever entering the kernel" }
+    - {
+        id: d,
+        text: "printf() is a C library function that formats and buffers the text, then uses the write() system call",
+        correct: true,
+      }
+  explanation: >
+    printf() runs in user mode inside the C library. It builds the text in a buffer and, when the
+    buffer is flushed, calls write(), which is the actual system call.
+  references:
+    - { title: "man7: printf(3)", url: "https://man7.org/linux/man-pages/man3/printf.3.html" }
+    - { title: "man7: write(2)", url: "https://man7.org/linux/man-pages/man2/write.2.html" }
+
+- id: os-em-syscall-06
+  topic: user-vs-kernel-mode-and-system-calls
+  kind: scenario
+  difficulty: 3
+  prompt: |
+    A log parser reads a 2 GB file with read(fd, &c, 1), one byte per call. It is very slow even
+    though the disk is fast. What is the main reason?
+  options:
+    - {
+        id: a,
+        text: "Every byte costs a full system call, with a switch into the kernel and back, about two billion times",
+        correct: true,
+      }
+    - { id: b, text: "read() works only on text files" }
+    - { id: c, text: "Kernel mode always runs slower than user mode" }
+    - { id: d, text: "The CPU cache is turned off during read()" }
+  explanation: >
+    Each system call has a fixed cost for entering and leaving the kernel. Reading in large chunks,
+    for example 64 KB, or using buffered I/O like fread() moves many bytes per call and is far faster.
+  references:
+    - { title: "man7: read(2)", url: "https://man7.org/linux/man-pages/man2/read.2.html" }
+    - { title: "Wikipedia: System call", url: "https://en.wikipedia.org/wiki/System_call" }
+  tags: [service]
+
+- id: os-em-syscall-07
+  topic: user-vs-kernel-mode-and-system-calls
+  kind: concept
+  difficulty: 2
+  prompt: |
+    During a system call, what moves the CPU from user mode into kernel mode?
+  options:
+    - {
+        id: a,
+        text: "A special trap instruction (such as syscall) that switches mode and jumps to a fixed kernel entry point",
+        correct: true,
+      }
+    - { id: b, text: "The program sets the mode bit itself with a normal instruction" }
+    - { id: c, text: "The OS checks every program once a second" }
+    - { id: d, text: "The program jumps straight to any kernel function it likes" }
+  explanation: >
+    User code cannot change the mode bit. A trap instruction raises the privilege level and jumps
+    only to handlers the kernel set up at boot, so programs cannot run arbitrary kernel code. A
+    return-from-trap goes back to user mode.
+  references:
+    - {
+        title: "OSTEP: Limited direct execution",
+        url: "https://pages.cs.wisc.edu/~remzi/OSTEP/cpu-mechanisms.pdf",
+      }
