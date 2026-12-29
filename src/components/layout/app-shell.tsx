@@ -3,7 +3,7 @@ import { Suspense, type ReactNode } from "react";
 import { Avatar } from "@/components/ui/avatar";
 import { getCurrentUser } from "@/features/auth/server/session";
 import { MobileNav } from "./mobile-nav";
-import { SidebarNav } from "./sidebar-nav";
+import { NavLinks, SidebarNav } from "./sidebar-nav";
 import { SidebarToggle } from "./sidebar-toggle";
 import { ThemeSync } from "./theme-toggle";
 import { TopBar } from "./top-bar";
@@ -29,7 +29,7 @@ export function AppShell({ children }: { children: ReactNode }) {
       />
       <div className="flex flex-1">
         <aside className="bg-chrome border-border collapsed:w-[4.75rem] sticky top-16 hidden h-[calc(100dvh-4rem)] w-60 shrink-0 flex-col border-r p-3 pt-5 transition-[width] lg:flex">
-          <Suspense fallback={<SidebarNav />}>
+          <Suspense fallback={<NavLinks pathname={null} />}>
             <UserSidebarNav />
           </Suspense>
           <div className="mt-auto">

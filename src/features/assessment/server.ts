@@ -1,2 +1,2 @@
 // Server-only entry point of the assessment feature.
-export { loadQuestionBank } from "./server/load-bank";
+export { loadBank, loadQuestionBank, type Bank } from "./server/load-bank";

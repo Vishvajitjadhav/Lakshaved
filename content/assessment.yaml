@@ -1,0 +1,10 @@
+# Paper settings per level (docs/product/assessment-design.md §2).
+# Edit here to change paper size or how deep a bank should be; no code change needed.
+
+# A level's bank should hold this many papers' worth of questions, so "a new paper" is really new.
+bankDepth: 3
+
+levels:
+  emerging: { questions: 15, minutes: 20 }
+  proficient: { questions: 15, minutes: 25 }
+  advanced: { questions: 20, minutes: 30 }
